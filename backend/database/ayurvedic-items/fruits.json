@@ -1,0 +1,340 @@
+{
+  "fruits": [
+    {
+      "id": "fruit_001",
+      "name": "Mango (Aam)",
+      "scientificName": "Mangifera indica",
+      "category": "Tropical Fruit",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet", "Sour"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Rasayana", "Balya", "Pittashamaka"],
+        "modernBenefits": ["Vitamin A rich", "Immune support", "Eye health"]
+      },
+      "nutritionalProfile": {
+        "calories": 60,
+        "protein": 0.8,
+        "carbs": 15,
+        "fiber": 1.6,
+        "vitamins": ["Vitamin A", "Vitamin C", "Folate", "Potassium"]
+      },
+      "usage": {
+        "dosage": "100-200g daily",
+        "preparation": ["Fresh", "Juice", "Smoothie"],
+        "contraindications": ["Diabetes (ripe fruit)", "Kapha excess"]
+      }
+    },
+    {
+      "id": "fruit_002",
+      "name": "Apple (Seb)",
+      "scientificName": "Malus domestica",
+      "category": "Pome Fruit",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Hridya", "Pittashamaka", "Grahi"],
+        "modernBenefits": ["Fiber rich", "Heart health", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 52,
+        "protein": 0.3,
+        "carbs": 13.8,
+        "fiber": 2.4,
+        "vitamins": ["Vitamin C", "Potassium", "Vitamin K", "Pectin"]
+      },
+      "usage": {
+        "dosage": "1-2 medium daily",
+        "preparation": ["Fresh", "Cooked", "Juice"],
+        "contraindications": ["None known"]
+      }
+    },
+    {
+      "id": "fruit_003",
+      "name": "Banana (Kela)",
+      "scientificName": "Musa acuminata",
+      "category": "Tropical Fruit",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Balya", "Brinhana", "Pittashamaka"],
+        "modernBenefits": ["Potassium rich", "Energy source", "Digestive health"]
+      },
+      "nutritionalProfile": {
+        "calories": 89,
+        "protein": 1.1,
+        "carbs": 22.8,
+        "fiber": 2.6,
+        "vitamins": ["Potassium", "Vitamin B6", "Vitamin C", "Magnesium"]
+      },
+      "usage": {
+        "dosage": "1-2 medium daily",
+        "preparation": ["Fresh", "Smoothie", "Cooked"],
+        "contraindications": ["Diabetes (ripe)", "Cold conditions"]
+      }
+    },
+    {
+      "id": "fruit_004",
+      "name": "Orange (Santra)",
+      "scientificName": "Citrus sinensis",
+      "category": "Citrus Fruit",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet", "Sour"],
+      "virya": "Heating",
+      "vipaka": "Sour",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Deepana", "Kaphaghna", "Kanthya"],
+        "modernBenefits": ["Vitamin C rich", "Immune support", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 47,
+        "protein": 0.9,
+        "carbs": 11.8,
+        "fiber": 2.4,
+        "vitamins": ["Vitamin C", "Folate", "Potassium", "Thiamine"]
+      },
+      "usage": {
+        "dosage": "1-2 medium daily",
+        "preparation": ["Fresh", "Juice", "Zest"],
+        "contraindications": ["Acid reflux", "Pitta excess"]
+      }
+    },
+    {
+      "id": "fruit_005",
+      "name": "Grapes (Angoor)",
+      "scientificName": "Vitis vinifera",
+      "category": "Berry",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet", "Sour"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Rasayana", "Pittashamaka", "Hridya"],
+        "modernBenefits": ["Resveratrol", "Heart health", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 62,
+        "protein": 0.6,
+        "carbs": 16.8,
+        "fiber": 0.9,
+        "vitamins": ["Vitamin C", "Vitamin K", "Potassium", "Resveratrol"]
+      },
+      "usage": {
+        "dosage": "100-150g daily",
+        "preparation": ["Fresh", "Juice", "Raisins"],
+        "contraindications": ["Diabetes (in excess)"]
+      }
+    },
+    {
+      "id": "fruit_006",
+      "name": "Pomegranate (Anar)",
+      "scientificName": "Punica granatum",
+      "category": "Berry",
+      "origin": "Indian",
+      "dosha": ["Pitta", "Vata"],
+      "rasa": ["Sweet", "Sour", "Astringent"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Raktavardhaka", "Hridya", "Grahi"],
+        "modernBenefits": ["Antioxidant rich", "Heart health", "Anti-inflammatory"]
+      },
+      "nutritionalProfile": {
+        "calories": 83,
+        "protein": 1.7,
+        "carbs": 18.7,
+        "fiber": 4,
+        "vitamins": ["Vitamin C", "Vitamin K", "Folate", "Potassium"]
+      },
+      "usage": {
+        "dosage": "100-150g daily",
+        "preparation": ["Fresh seeds", "Juice", "Dried"],
+        "contraindications": ["Blood thinners", "Low blood pressure"]
+      }
+    },
+    {
+      "id": "fruit_007",
+      "name": "Papaya (Papita)",
+      "scientificName": "Carica papaya",
+      "category": "Tropical Fruit",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Deepana", "Pachana", "Krimighna"],
+        "modernBenefits": ["Digestive enzymes", "Vitamin C", "Anti-inflammatory"]
+      },
+      "nutritionalProfile": {
+        "calories": 43,
+        "protein": 0.5,
+        "carbs": 10.8,
+        "fiber": 1.7,
+        "vitamins": ["Vitamin C", "Vitamin A", "Folate", "Potassium"]
+      },
+      "usage": {
+        "dosage": "100-200g daily",
+        "preparation": ["Fresh", "Juice", "Salad"],
+        "contraindications": ["Pregnancy (unripe)", "Blood thinners"]
+      }
+    },
+    {
+      "id": "fruit_008",
+      "name": "Watermelon (Tarbooz)",
+      "scientificName": "Citrullus lanatus",
+      "category": "Melon",
+      "origin": "International",
+      "dosha": ["Pitta", "Vata"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Pittashamaka", "Mutrala", "Trishnahara"],
+        "modernBenefits": ["Hydrating", "Lycopene", "Low calorie"]
+      },
+      "nutritionalProfile": {
+        "calories": 30,
+        "protein": 0.6,
+        "carbs": 7.6,
+        "fiber": 0.4,
+        "vitamins": ["Vitamin C", "Vitamin A", "Potassium", "Lycopene"]
+      },
+      "usage": {
+        "dosage": "200-300g daily",
+        "preparation": ["Fresh", "Juice", "Salad"],
+        "contraindications": ["Diabetes (in excess)", "Digestive weakness"]
+      }
+    },
+    {
+      "id": "fruit_009",
+      "name": "Pineapple (Ananas)",
+      "scientificName": "Ananas comosus",
+      "category": "Tropical Fruit",
+      "origin": "International",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Sweet", "Sour"],
+      "virya": "Heating",
+      "vipaka": "Sour",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Deepana", "Pachana", "Kaphaghna"],
+        "modernBenefits": ["Bromelain enzyme", "Anti-inflammatory", "Digestive aid"]
+      },
+      "nutritionalProfile": {
+        "calories": 50,
+        "protein": 0.5,
+        "carbs": 13.1,
+        "fiber": 1.4,
+        "vitamins": ["Vitamin C", "Manganese", "Vitamin B6", "Copper"]
+      },
+      "usage": {
+        "dosage": "100-150g daily",
+        "preparation": ["Fresh", "Juice", "Grilled"],
+        "contraindications": ["Blood thinners", "Acid reflux"]
+      }
+    },
+    {
+      "id": "fruit_010",
+      "name": "Coconut (Nariyal)",
+      "scientificName": "Cocos nucifera",
+      "category": "Drupe",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Balya", "Brinhana", "Pittashamaka"],
+        "modernBenefits": ["Electrolyte balance", "MCT oils", "Hydrating"]
+      },
+      "nutritionalProfile": {
+        "calories": 354,
+        "protein": 3.3,
+        "carbs": 15.2,
+        "fiber": 9,
+        "vitamins": ["Manganese", "Copper", "Iron", "Selenium"]
+      },
+      "usage": {
+        "dosage": "50-100g daily",
+        "preparation": ["Fresh meat", "Water", "Oil"],
+        "contraindications": ["Tree nut allergy"]
+      }
+    },
+    {
+      "id": "fruit_011",
+      "name": "Lemon (Nimbu)",
+      "scientificName": "Citrus limon",
+      "category": "Citrus Fruit",
+      "origin": "International",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Sour"],
+      "virya": "Heating",
+      "vipaka": "Sour",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Deepana", "Rochana", "Kaphaghna"],
+        "modernBenefits": ["Vitamin C rich", "Detoxifying", "Immune support"]
+      },
+      "nutritionalProfile": {
+        "calories": 29,
+        "protein": 1.1,
+        "carbs": 9.3,
+        "fiber": 2.8,
+        "vitamins": ["Vitamin C", "Citric acid", "Potassium", "Folate"]
+      },
+      "usage": {
+        "dosage": "1-2 lemons daily",
+        "preparation": ["Juice", "Zest", "Water"],
+        "contraindications": ["Acid reflux", "Dental erosion"]
+      }
+    },
+    {
+      "id": "fruit_012",
+      "name": "Guava (Amrood)",
+      "scientificName": "Psidium guajava",
+      "category": "Tropical Fruit",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Grahi", "Deepana", "Krimighna"],
+        "modernBenefits": ["Vitamin C rich", "Fiber source", "Blood sugar control"]
+      },
+      "nutritionalProfile": {
+        "calories": 68,
+        "protein": 2.6,
+        "carbs": 14.3,
+        "fiber": 5.4,
+        "vitamins": ["Vitamin C", "Vitamin A", "Folate", "Potassium"]
+      },
+      "usage": {
+        "dosage": "100-150g daily",
+        "preparation": ["Fresh", "Juice", "Leaves tea"],
+        "contraindications": ["Constipation (excess)"]
+      }
+    }
+  ]
+}

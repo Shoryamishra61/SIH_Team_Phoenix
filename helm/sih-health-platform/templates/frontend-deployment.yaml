@@ -1,0 +1,521 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-frontend
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+spec:
+  {{- if not .Values.frontend.autoscaling.enabled }}
+  replicas: {{ .Values.frontend.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: frontend
+  template:
+    metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/frontend-configmap.yaml") . | sha256sum }}
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9113"
+        prometheus.io/path: "/metrics"
+      labels:
+        {{- include "sih-health-platform.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: frontend
+        version: {{ .Values.frontend.image.tag | quote }}
+    spec:
+      {{- with .Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "sih-health-platform.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.frontend.securityContext | nindent 8 }}
+      
+      containers:
+        # Main Nginx container serving React app
+        - name: frontend
+          image: "{{ .Values.global.imageRegistry }}{{ .Values.frontend.image.registry }}/{{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }}"
+          imagePullPolicy: {{ .Values.frontend.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.frontend.service.targetPort }}
+              protocol: TCP
+          
+          # Environment variables for React app
+          env:
+            - name: REACT_APP_API_URL
+              value: {{ .Values.frontend.env.REACT_APP_API_URL | quote }}
+            - name: REACT_APP_WS_URL
+              value: {{ .Values.frontend.env.REACT_APP_WS_URL | quote }}
+            - name: REACT_APP_ENVIRONMENT
+              value: {{ .Values.frontend.env.REACT_APP_ENVIRONMENT | quote }}
+            - name: REACT_APP_VERSION
+              value: {{ .Values.frontend.env.REACT_APP_VERSION | quote }}
+            - name: REACT_APP_SENTRY_DSN
+              value: {{ .Values.frontend.env.REACT_APP_SENTRY_DSN | quote }}
+            - name: REACT_APP_GA_TRACKING_ID
+              value: {{ .Values.externalServices.analytics.google.trackingId | quote }}
+            - name: REACT_APP_MIXPANEL_TOKEN
+              value: {{ .Values.externalServices.analytics.mixpanel.token | quote }}
+            - name: REACT_APP_GOOGLE_MAPS_API_KEY
+              value: {{ .Values.externalServices.maps.apiKey | quote }}
+            - name: REACT_APP_FEATURE_REAL_TIME
+              value: {{ .Values.featureFlags.realTime.enabled | quote }}
+            - name: REACT_APP_FEATURE_AI
+              value: {{ .Values.featureFlags.aiFeatures.enabled | quote }}
+            - name: REACT_APP_FEATURE_ANALYTICS
+              value: {{ .Values.featureFlags.analytics.enabled | quote }}
+            - name: REACT_APP_FEATURE_SOCIAL
+              value: {{ .Values.featureFlags.social.enabled | quote }}
+          
+          # Health checks
+          livenessProbe:
+            {{- toYaml .Values.frontend.livenessProbe | nindent 12 }}
+          
+          readinessProbe:
+            {{- toYaml .Values.frontend.readinessProbe | nindent 12 }}
+          
+          # Startup probe
+          startupProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 10
+          
+          # Resource limits
+          resources:
+            {{- toYaml .Values.frontend.resources | nindent 12 }}
+          
+          # Security context
+          securityContext:
+            {{- toYaml .Values.frontend.securityContext | nindent 12 }}
+          
+          # Volume mounts
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+              readOnly: true
+            - name: nginx-default-config
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: var-cache
+              mountPath: /var/cache/nginx
+            - name: var-run
+              mountPath: /var/run
+        
+        # Nginx Prometheus Exporter sidecar
+        - name: nginx-exporter
+          image: nginx/nginx-prometheus-exporter:0.11.0
+          imagePullPolicy: IfNotPresent
+          args:
+            - -nginx.scrape-uri=http://localhost:8080/nginx_status
+            - -web.listen-address=:9113
+          ports:
+            - name: metrics
+              containerPort: 9113
+              protocol: TCP
+          resources:
+            requests:
+              memory: "32Mi"
+              cpu: "10m"
+            limits:
+              memory: "64Mi"
+              cpu: "50m"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          livenessProbe:
+            httpGet:
+              path: /metrics
+              port: 9113
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /metrics
+              port: 9113
+            initialDelaySeconds: 5
+            periodSeconds: 5
+      
+      # Volumes
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: {{ include "sih-health-platform.fullname" . }}-frontend-config
+            items:
+              - key: nginx.conf
+                path: nginx.conf
+        - name: nginx-default-config
+          configMap:
+            name: {{ include "sih-health-platform.fullname" . }}-frontend-config
+            items:
+              - key: default.conf
+                path: default.conf
+        - name: tmp
+          emptyDir: {}
+        - name: var-cache
+          emptyDir: {}
+        - name: var-run
+          emptyDir: {}
+      
+      # Node selection
+      {{- with .Values.frontend.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      
+      # Affinity rules
+      {{- with .Values.frontend.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- else }}
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: app.kubernetes.io/component
+                      operator: In
+                      values:
+                        - frontend
+                topologyKey: kubernetes.io/hostname
+      {{- end }}
+      
+      # Tolerations
+      {{- with .Values.frontend.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      
+      # Priority class
+      priorityClassName: {{ .Values.priorityClasses.normal.name }}
+      
+      # Termination grace period
+      terminationGracePeriodSeconds: 30
+      
+      # DNS policy
+      dnsPolicy: ClusterFirst
+      
+      # Restart policy
+      restartPolicy: Always
+
+---
+# Frontend Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-frontend
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+  {{- with .Values.frontend.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ .Values.frontend.service.type }}
+  ports:
+    - port: {{ .Values.frontend.service.port }}
+      targetPort: {{ .Values.frontend.service.targetPort }}
+      protocol: TCP
+      name: http
+    - port: 9113
+      targetPort: 9113
+      protocol: TCP
+      name: metrics
+  selector:
+    {{- include "sih-health-platform.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+  sessionAffinity: None
+
+---
+# Frontend ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-frontend-config
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+data:
+  # Main Nginx configuration
+  nginx.conf: |
+    user nginx;
+    worker_processes auto;
+    error_log /var/log/nginx/error.log notice;
+    pid /var/run/nginx.pid;
+    
+    # Load dynamic modules
+    include /usr/share/nginx/modules/*.conf;
+    
+    events {
+        worker_connections 1024;
+        use epoll;
+        multi_accept on;
+    }
+    
+    http {
+        # Basic settings
+        include /etc/nginx/mime.types;
+        default_type application/octet-stream;
+        
+        # Logging format
+        log_format main '$remote_addr - $remote_user [$time_local] "$request" '
+                        '$status $body_bytes_sent "$http_referer" '
+                        '"$http_user_agent" "$http_x_forwarded_for" '
+                        'rt=$request_time uct="$upstream_connect_time" '
+                        'uht="$upstream_header_time" urt="$upstream_response_time"';
+        
+        # JSON logging format for structured logs
+        log_format json_combined escape=json
+          '{'
+            '"time_local":"$time_local",'
+            '"remote_addr":"$remote_addr",'
+            '"remote_user":"$remote_user",'
+            '"request":"$request",'
+            '"status": "$status",'
+            '"body_bytes_sent":"$body_bytes_sent",'
+            '"request_time":"$request_time",'
+            '"http_referrer":"$http_referer",'
+            '"http_user_agent":"$http_user_agent",'
+            '"http_x_forwarded_for":"$http_x_forwarded_for",'
+            '"http_host":"$http_host",'
+            '"server_name":"$server_name",'
+            '"upstream_addr":"$upstream_addr",'
+            '"upstream_connect_time":"$upstream_connect_time",'
+            '"upstream_header_time":"$upstream_header_time",'
+            '"upstream_response_time":"$upstream_response_time"'
+          '}';
+        
+        access_log /var/log/nginx/access.log json_combined;
+        
+        # Performance settings
+        sendfile on;
+        tcp_nopush on;
+        tcp_nodelay on;
+        keepalive_timeout 65;
+        types_hash_max_size 4096;
+        client_max_body_size 10m;
+        
+        # Gzip compression
+        gzip on;
+        gzip_vary on;
+        gzip_min_length 1024;
+        gzip_proxied any;
+        gzip_comp_level 6;
+        gzip_types
+            application/atom+xml
+            application/geo+json
+            application/javascript
+            application/x-javascript
+            application/json
+            application/ld+json
+            application/manifest+json
+            application/rdf+xml
+            application/rss+xml
+            application/xhtml+xml
+            application/xml
+            font/eot
+            font/otf
+            font/ttf
+            image/svg+xml
+            text/css
+            text/javascript
+            text/plain
+            text/xml;
+        
+        # Brotli compression (if available)
+        # brotli on;
+        # brotli_comp_level 6;
+        # brotli_types text/xml image/svg+xml application/x-font-ttf image/vnd.microsoft.icon application/x-font-opentype application/json font/eot application/vnd.ms-fontobject application/javascript font/otf application/xml application/xhtml+xml text/javascript  application/x-javascript text/plain application/x-font-truetype application/xml+rss image/x-icon font/opentype text/css image/x-win-bitmap;
+        
+        # Security headers
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-XSS-Protection "1; mode=block" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google-analytics.com https://www.googletagmanager.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' {{ .Values.frontend.env.REACT_APP_API_URL }} {{ .Values.frontend.env.REACT_APP_WS_URL }} https://www.google-analytics.com; frame-ancestors 'self';" always;
+        
+        # Rate limiting
+        limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;
+        limit_req_zone $binary_remote_addr zone=static:10m rate=50r/s;
+        
+        # Include additional configurations
+        include /etc/nginx/conf.d/*.conf;
+    }
+  
+  # Default server configuration
+  default.conf: |
+    # Upstream for API (if needed for proxying)
+    upstream backend_api {
+        server {{ include "sih-health-platform.fullname" . }}-backend:{{ .Values.backend.service.port }};
+        keepalive 32;
+    }
+    
+    # Main server block
+    server {
+        listen 80;
+        listen [::]:80;
+        server_name _;
+        
+        # Root directory
+        root /usr/share/nginx/html;
+        index index.html;
+        
+        # Security headers for this server
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-XSS-Protection "1; mode=block" always;
+        
+        # Health check endpoint
+        location /health {
+            access_log off;
+            return 200 "healthy\n";
+            add_header Content-Type text/plain;
+        }
+        
+        # Nginx status for monitoring
+        location /nginx_status {
+            stub_status on;
+            access_log off;
+            allow 127.0.0.1;
+            allow ::1;
+            deny all;
+        }
+        
+        # API proxy (if needed)
+        location /api/ {
+            limit_req zone=api burst=20 nodelay;
+            
+            proxy_pass http://backend_api;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection 'upgrade';
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_cache_bypass $http_upgrade;
+            
+            # Timeouts
+            proxy_connect_timeout 5s;
+            proxy_send_timeout 60s;
+            proxy_read_timeout 60s;
+        }
+        
+        # WebSocket proxy
+        location /socket.io/ {
+            proxy_pass http://backend_api;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            
+            # WebSocket specific settings
+            proxy_buffering off;
+            proxy_cache off;
+            proxy_read_timeout 86400s;
+            proxy_send_timeout 86400s;
+        }
+        
+        # Static assets with long cache
+        location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+            limit_req zone=static burst=100 nodelay;
+            
+            expires 1y;
+            add_header Cache-Control "public, immutable";
+            add_header Vary "Accept-Encoding";
+            
+            # CORS for fonts and assets
+            add_header Access-Control-Allow-Origin "*";
+            add_header Access-Control-Allow-Methods "GET, OPTIONS";
+            add_header Access-Control-Allow-Headers "Range";
+            
+            # Handle missing files
+            try_files $uri =404;
+        }
+        
+        # Manifest and service worker
+        location ~* \.(manifest|webmanifest|sw\.js)$ {
+            expires 0;
+            add_header Cache-Control "no-cache, no-store, must-revalidate";
+            add_header Pragma "no-cache";
+        }
+        
+        # Main React app - handle client-side routing
+        location / {
+            limit_req zone=static burst=50 nodelay;
+            
+            try_files $uri $uri/ /index.html;
+            
+            # Cache control for HTML
+            add_header Cache-Control "no-cache, no-store, must-revalidate";
+            add_header Pragma "no-cache";
+            add_header Expires "0";
+        }
+        
+        # Security - deny access to hidden files
+        location ~ /\. {
+            deny all;
+            access_log off;
+            log_not_found off;
+        }
+        
+        # Security - deny access to backup files
+        location ~ ~$ {
+            deny all;
+            access_log off;
+            log_not_found off;
+        }
+        
+        # Error pages
+        error_page 404 /404.html;
+        error_page 500 502 503 504 /50x.html;
+        
+        location = /404.html {
+            internal;
+        }
+        
+        location = /50x.html {
+            internal;
+        }
+    }
+    
+    # Additional server block for metrics (internal)
+    server {
+        listen 8080;
+        server_name localhost;
+        
+        location /nginx_status {
+            stub_status on;
+            access_log off;
+        }
+        
+        location / {
+            return 404;
+        }
+    }

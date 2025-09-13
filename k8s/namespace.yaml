@@ -1,0 +1,247 @@
+# Kubernetes Namespace Configuration
+# SIH Team Phoenix Health Management Platform
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sih-health-platform
+  labels:
+    name: sih-health-platform
+    environment: production
+    project: sih-team-phoenix
+    version: v1.0.0
+  annotations:
+    description: "SIH Health Management Platform - Production Environment"
+    contact: "team-phoenix@sih.gov.in"
+    created-by: "SIH Team Phoenix"
+---
+# Resource Quota for the namespace
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: sih-health-platform-quota
+  namespace: sih-health-platform
+spec:
+  hard:
+    # Compute Resources
+    requests.cpu: "8"
+    requests.memory: 16Gi
+    limits.cpu: "16"
+    limits.memory: 32Gi
+    
+    # Storage Resources
+    requests.storage: 100Gi
+    persistentvolumeclaims: "10"
+    
+    # Object Counts
+    pods: "50"
+    services: "20"
+    secrets: "20"
+    configmaps: "20"
+    deployments.apps: "15"
+    statefulsets.apps: "5"
+    jobs.batch: "10"
+    cronjobs.batch: "5"
+    
+    # Network Resources
+    services.loadbalancers: "3"
+    services.nodeports: "5"
+---
+# Limit Range for default resource limits
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: sih-health-platform-limits
+  namespace: sih-health-platform
+spec:
+  limits:
+  # Default limits for containers
+  - default:
+      cpu: "1"
+      memory: 1Gi
+    defaultRequest:
+      cpu: 100m
+      memory: 128Mi
+    type: Container
+  
+  # Limits for pods
+  - max:
+      cpu: "4"
+      memory: 8Gi
+    min:
+      cpu: 50m
+      memory: 64Mi
+    type: Pod
+  
+  # Limits for persistent volume claims
+  - max:
+      storage: 50Gi
+    min:
+      storage: 1Gi
+    type: PersistentVolumeClaim
+---
+# Network Policy for namespace isolation
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sih-health-platform-network-policy
+  namespace: sih-health-platform
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+  
+  ingress:
+  # Allow ingress from same namespace
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: sih-health-platform
+  
+  # Allow ingress from ingress controller
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: ingress-nginx
+  
+  # Allow ingress from monitoring namespace
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: monitoring
+  
+  egress:
+  # Allow egress to same namespace
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: sih-health-platform
+  
+  # Allow egress to kube-system (for DNS)
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+  
+  # Allow egress to external services (HTTPS)
+  - to: []
+    ports:
+    - protocol: TCP
+      port: 443
+  
+  # Allow egress to external services (HTTP)
+  - to: []
+    ports:
+    - protocol: TCP
+      port: 80
+  
+  # Allow egress to SMTP servers
+  - to: []
+    ports:
+    - protocol: TCP
+      port: 587
+    - protocol: TCP
+      port: 465
+---
+# Service Account for the application
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sih-health-platform-sa
+  namespace: sih-health-platform
+  labels:
+    app: sih-health-platform
+    component: service-account
+  annotations:
+    description: "Service account for SIH Health Platform applications"
+automountServiceAccountToken: true
+---
+# Role for the service account
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: sih-health-platform-role
+  namespace: sih-health-platform
+rules:
+# Allow reading pods and services for health checks
+- apiGroups: [""]
+  resources: ["pods", "services", "endpoints"]
+  verbs: ["get", "list", "watch"]
+
+# Allow reading config maps and secrets
+- apiGroups: [""]
+  resources: ["configmaps", "secrets"]
+  verbs: ["get", "list", "watch"]
+
+# Allow creating events for logging
+- apiGroups: [""]
+  resources: ["events"]
+  verbs: ["create", "patch"]
+---
+# Role binding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: sih-health-platform-rolebinding
+  namespace: sih-health-platform
+subjects:
+- kind: ServiceAccount
+  name: sih-health-platform-sa
+  namespace: sih-health-platform
+roleRef:
+  kind: Role
+  name: sih-health-platform-role
+  apiGroup: rbac.authorization.k8s.io
+---
+# Pod Security Policy (if PSP is enabled)
+apiVersion: policy/v1beta1
+kind: PodSecurityPolicy
+metadata:
+  name: sih-health-platform-psp
+  namespace: sih-health-platform
+spec:
+  privileged: false
+  allowPrivilegeEscalation: false
+  requiredDropCapabilities:
+    - ALL
+  volumes:
+    - 'configMap'
+    - 'emptyDir'
+    - 'projected'
+    - 'secret'
+    - 'downwardAPI'
+    - 'persistentVolumeClaim'
+  runAsUser:
+    rule: 'MustRunAsNonRoot'
+  seLinux:
+    rule: 'RunAsAny'
+  fsGroup:
+    rule: 'RunAsAny'
+  readOnlyRootFilesystem: false
+  hostNetwork: false
+  hostIPC: false
+  hostPID: false
+---
+# Priority Class for critical workloads
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: sih-health-platform-high-priority
+description: "High priority class for SIH Health Platform critical components"
+value: 1000
+globalDefault: false
+---
+# Priority Class for normal workloads
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: sih-health-platform-normal-priority
+description: "Normal priority class for SIH Health Platform standard components"
+value: 100
+globalDefault: false

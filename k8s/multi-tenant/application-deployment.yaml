@@ -1,0 +1,490 @@
+# Multi-Tenant NutriVeda Application Deployment Template
+# Customizable deployment for each hospital with isolated resources
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nutriveda-backend
+  namespace: hospital-${HOSPITAL_ID}
+  labels:
+    app.kubernetes.io/name: nutriveda
+    app.kubernetes.io/component: backend
+    app.kubernetes.io/version: "${APP_VERSION}"
+    hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+    hospital.nutriveda.io/tier: "${HOSPITAL_TIER}"
+spec:
+  replicas: ${BACKEND_REPLICAS}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: nutriveda
+      app.kubernetes.io/component: backend
+      hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nutriveda
+        app.kubernetes.io/component: backend
+        app.kubernetes.io/version: "${APP_VERSION}"
+        hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+        hospital.nutriveda.io/tier: "${HOSPITAL_TIER}"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: hospital-${HOSPITAL_ID}-app
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+      - name: backend
+        image: ${BACKEND_IMAGE}:${APP_VERSION}
+        imagePullPolicy: Always
+        ports:
+        - name: http
+          containerPort: 3000
+          protocol: TCP
+        - name: metrics
+          containerPort: 8080
+          protocol: TCP
+        env:
+        # Hospital-specific configuration
+        - name: HOSPITAL_ID
+          value: "${HOSPITAL_ID}"
+        - name: HOSPITAL_NAME
+          value: "${HOSPITAL_NAME}"
+        - name: HOSPITAL_TIER
+          value: "${HOSPITAL_TIER}"
+        - name: NODE_ENV
+          value: "production"
+        - name: PORT
+          value: "3000"
+        
+        # Database configuration
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: hospital-${HOSPITAL_ID}-secrets
+              key: database-url
+        - name: DATABASE_SCHEMA
+          value: "hospital_${HOSPITAL_ID}"
+        
+        # Redis configuration
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: hospital-${HOSPITAL_ID}-secrets
+              key: redis-url
+        - name: REDIS_PREFIX
+          value: "hospital:${HOSPITAL_ID}:"
+        
+        # JWT and encryption
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: hospital-${HOSPITAL_ID}-secrets
+              key: jwt-secret
+        - name: ENCRYPTION_KEY
+          valueFrom:
+            secretKeyRef:
+              name: hospital-${HOSPITAL_ID}-secrets
+              key: encryption-key
+        
+        # Feature flags based on tier
+        - name: ENABLE_AI_FEATURES
+          value: "${ENABLE_AI_FEATURES}"
+        - name: ENABLE_ADVANCED_ANALYTICS
+          value: "${ENABLE_ADVANCED_ANALYTICS}"
+        - name: ENABLE_MULTI_LANGUAGE
+          value: "${ENABLE_MULTI_LANGUAGE}"
+        - name: MAX_PATIENTS
+          value: "${MAX_PATIENTS}"
+        - name: MAX_PRACTITIONERS
+          value: "${MAX_PRACTITIONERS}"
+        
+        # Monitoring and logging
+        - name: LOG_LEVEL
+          value: "${LOG_LEVEL}"
+        - name: ENABLE_METRICS
+          value: "true"
+        - name: METRICS_PORT
+          value: "8080"
+        
+        resources:
+          requests:
+            cpu: ${BACKEND_CPU_REQUEST}
+            memory: ${BACKEND_MEMORY_REQUEST}
+          limits:
+            cpu: ${BACKEND_CPU_LIMIT}
+            memory: ${BACKEND_MEMORY_LIMIT}
+        
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        
+        volumeMounts:
+        - name: config
+          mountPath: /app/config
+          readOnly: true
+        - name: uploads
+          mountPath: /app/uploads
+        - name: logs
+          mountPath: /app/logs
+      
+      volumes:
+      - name: config
+        configMap:
+          name: hospital-${HOSPITAL_ID}-config
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: hospital-${HOSPITAL_ID}-uploads
+      - name: logs
+        emptyDir: {}
+      
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app.kubernetes.io/component
+                  operator: In
+                  values: ["backend"]
+                - key: hospital.nutriveda.io/id
+                  operator: In
+                  values: ["${HOSPITAL_ID}"]
+              topologyKey: kubernetes.io/hostname
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nutriveda-frontend
+  namespace: hospital-${HOSPITAL_ID}
+  labels:
+    app.kubernetes.io/name: nutriveda
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: "${APP_VERSION}"
+    hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+    hospital.nutriveda.io/tier: "${HOSPITAL_TIER}"
+spec:
+  replicas: ${FRONTEND_REPLICAS}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: nutriveda
+      app.kubernetes.io/component: frontend
+      hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nutriveda
+        app.kubernetes.io/component: frontend
+        app.kubernetes.io/version: "${APP_VERSION}"
+        hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+        hospital.nutriveda.io/tier: "${HOSPITAL_TIER}"
+    spec:
+      serviceAccountName: hospital-${HOSPITAL_ID}-app
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        fsGroup: 101
+      containers:
+      - name: frontend
+        image: ${FRONTEND_IMAGE}:${APP_VERSION}
+        imagePullPolicy: Always
+        ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+        env:
+        - name: HOSPITAL_ID
+          value: "${HOSPITAL_ID}"
+        - name: HOSPITAL_NAME
+          value: "${HOSPITAL_NAME}"
+        - name: HOSPITAL_LOGO_URL
+          value: "${HOSPITAL_LOGO_URL}"
+        - name: HOSPITAL_THEME_COLOR
+          value: "${HOSPITAL_THEME_COLOR}"
+        - name: BACKEND_URL
+          value: "http://nutriveda-backend:3000"
+        - name: ENABLE_FEATURES
+          value: "${FRONTEND_FEATURES}"
+        
+        resources:
+          requests:
+            cpu: ${FRONTEND_CPU_REQUEST}
+            memory: ${FRONTEND_MEMORY_REQUEST}
+          limits:
+            cpu: ${FRONTEND_CPU_LIMIT}
+            memory: ${FRONTEND_MEMORY_LIMIT}
+        
+        livenessProbe:
+          httpGet:
+            path: /
+            port: http
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        
+        readinessProbe:
+          httpGet:
+            path: /
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/conf.d
+          readOnly: true
+        - name: hospital-assets
+          mountPath: /usr/share/nginx/html/assets/hospital
+          readOnly: true
+      
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: hospital-${HOSPITAL_ID}-nginx-config
+      - name: hospital-assets
+        configMap:
+          name: hospital-${HOSPITAL_ID}-assets
+      
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app.kubernetes.io/component
+                  operator: In
+                  values: ["frontend"]
+                - key: hospital.nutriveda.io/id
+                  operator: In
+                  values: ["${HOSPITAL_ID}"]
+              topologyKey: kubernetes.io/hostname
+---
+# Backend Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: nutriveda-backend
+  namespace: hospital-${HOSPITAL_ID}
+  labels:
+    app.kubernetes.io/name: nutriveda
+    app.kubernetes.io/component: backend
+    hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "8080"
+    prometheus.io/path: "/metrics"
+spec:
+  type: ClusterIP
+  ports:
+  - name: http
+    port: 3000
+    targetPort: http
+    protocol: TCP
+  - name: metrics
+    port: 8080
+    targetPort: metrics
+    protocol: TCP
+  selector:
+    app.kubernetes.io/name: nutriveda
+    app.kubernetes.io/component: backend
+    hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+---
+# Frontend Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: nutriveda-frontend
+  namespace: hospital-${HOSPITAL_ID}
+  labels:
+    app.kubernetes.io/name: nutriveda
+    app.kubernetes.io/component: frontend
+    hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+spec:
+  type: ClusterIP
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+    protocol: TCP
+  selector:
+    app.kubernetes.io/name: nutriveda
+    app.kubernetes.io/component: frontend
+    hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+---
+# Persistent Volume Claim for Uploads
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hospital-${HOSPITAL_ID}-uploads
+  namespace: hospital-${HOSPITAL_ID}
+  labels:
+    app.kubernetes.io/name: nutriveda
+    app.kubernetes.io/component: storage
+    hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: ${UPLOAD_STORAGE_SIZE}
+  storageClassName: ${STORAGE_CLASS}
+---
+# ConfigMap for Hospital-specific Configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hospital-${HOSPITAL_ID}-config
+  namespace: hospital-${HOSPITAL_ID}
+  labels:
+    app.kubernetes.io/name: nutriveda
+    app.kubernetes.io/component: config
+    hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+data:
+  hospital.json: |
+    {
+      "id": "${HOSPITAL_ID}",
+      "name": "${HOSPITAL_NAME}",
+      "tier": "${HOSPITAL_TIER}",
+      "region": "${REGION}",
+      "timezone": "${TIMEZONE}",
+      "locale": "${LOCALE}",
+      "currency": "${CURRENCY}",
+      "features": {
+        "aiRecommendations": ${ENABLE_AI_FEATURES},
+        "advancedAnalytics": ${ENABLE_ADVANCED_ANALYTICS},
+        "multiLanguage": ${ENABLE_MULTI_LANGUAGE},
+        "telemedicine": ${ENABLE_TELEMEDICINE},
+        "mobileApp": ${ENABLE_MOBILE_APP}
+      },
+      "limits": {
+        "maxPatients": ${MAX_PATIENTS},
+        "maxPractitioners": ${MAX_PRACTITIONERS},
+        "maxStorageGB": ${MAX_STORAGE_GB},
+        "maxApiCallsPerDay": ${MAX_API_CALLS_PER_DAY}
+      },
+      "branding": {
+        "logoUrl": "${HOSPITAL_LOGO_URL}",
+        "primaryColor": "${HOSPITAL_THEME_COLOR}",
+        "secondaryColor": "${HOSPITAL_SECONDARY_COLOR}",
+        "customCss": "${HOSPITAL_CUSTOM_CSS}"
+      }
+    }
+  
+  app.json: |
+    {
+      "database": {
+        "maxConnections": ${DB_MAX_CONNECTIONS},
+        "connectionTimeout": ${DB_CONNECTION_TIMEOUT},
+        "queryTimeout": ${DB_QUERY_TIMEOUT}
+      },
+      "redis": {
+        "maxConnections": ${REDIS_MAX_CONNECTIONS},
+        "keyPrefix": "hospital:${HOSPITAL_ID}:",
+        "ttl": ${REDIS_DEFAULT_TTL}
+      },
+      "security": {
+        "jwtExpiresIn": "${JWT_EXPIRES_IN}",
+        "bcryptRounds": ${BCRYPT_ROUNDS},
+        "rateLimitWindowMs": ${RATE_LIMIT_WINDOW_MS},
+        "rateLimitMaxRequests": ${RATE_LIMIT_MAX_REQUESTS}
+      },
+      "monitoring": {
+        "enableMetrics": true,
+        "enableTracing": ${ENABLE_TRACING},
+        "logLevel": "${LOG_LEVEL}",
+        "healthCheckInterval": ${HEALTH_CHECK_INTERVAL}
+      }
+    }
+---
+# Nginx ConfigMap for Frontend
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hospital-${HOSPITAL_ID}-nginx-config
+  namespace: hospital-${HOSPITAL_ID}
+  labels:
+    app.kubernetes.io/name: nutriveda
+    app.kubernetes.io/component: frontend-config
+    hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name _;
+        root /usr/share/nginx/html;
+        index index.html;
+        
+        # Security headers
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-XSS-Protection "1; mode=block" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:;" always;
+        
+        # Gzip compression
+        gzip on;
+        gzip_vary on;
+        gzip_min_length 1024;
+        gzip_types text/plain text/css text/xml text/javascript application/javascript application/xml+rss application/json;
+        
+        # Cache static assets
+        location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+            expires 1y;
+            add_header Cache-Control "public, immutable";
+        }
+        
+        # API proxy
+        location /api/ {
+            proxy_pass http://nutriveda-backend:3000;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-Hospital-ID "${HOSPITAL_ID}";
+        }
+        
+        # SPA routing
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+        
+        # Health check
+        location /health {
+            access_log off;
+            return 200 "healthy\n";
+            add_header Content-Type text/plain;
+        }
+    }

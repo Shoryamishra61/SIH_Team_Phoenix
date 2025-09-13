@@ -1,0 +1,284 @@
+{
+  "grains": [
+    {
+      "id": "grain_001",
+      "name": "Basmati Rice",
+      "scientificName": "Oryza sativa",
+      "category": "Cereal Grain",
+      "origin": "Indian",
+      "dosha": ["Pitta", "Vata"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Balya", "Grahi", "Pittashamaka"],
+        "modernBenefits": ["Energy source", "Easy digestion", "Gluten-free"]
+      },
+      "nutritionalProfile": {
+        "calories": 345,
+        "protein": 7.1,
+        "carbs": 78.2,
+        "fiber": 1.3,
+        "vitamins": ["Thiamine", "Niacin", "Iron", "Magnesium"]
+      },
+      "usage": {
+        "dosage": "50-100g daily",
+        "preparation": ["Boiled", "Steamed", "Khichdi"],
+        "contraindications": ["Diabetes (in excess)"]
+      }
+    },
+    {
+      "id": "grain_002",
+      "name": "Quinoa",
+      "scientificName": "Chenopodium quinoa",
+      "category": "Pseudo-cereal",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Neutral",
+        "therapeutic": ["Balya", "Rasayana", "Ojakara"],
+        "modernBenefits": ["Complete protein", "High fiber", "Mineral rich"]
+      },
+      "nutritionalProfile": {
+        "calories": 368,
+        "protein": 14.1,
+        "carbs": 64.2,
+        "fiber": 7,
+        "vitamins": ["Manganese", "Phosphorus", "Magnesium", "Folate"]
+      },
+      "usage": {
+        "dosage": "30-50g daily",
+        "preparation": ["Boiled", "Salads", "Porridge"],
+        "contraindications": ["Kidney stones (high oxalates)"]
+      }
+    },
+    {
+      "id": "grain_003",
+      "name": "Barley",
+      "scientificName": "Hordeum vulgare",
+      "category": "Cereal Grain",
+      "origin": "Indian",
+      "dosha": ["Kapha", "Pitta"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Lekhana", "Mutrala", "Pittashamaka"],
+        "modernBenefits": ["Cholesterol reduction", "Blood sugar control", "Weight management"]
+      },
+      "nutritionalProfile": {
+        "calories": 354,
+        "protein": 12.5,
+        "carbs": 73.5,
+        "fiber": 17.3,
+        "vitamins": ["Manganese", "Selenium", "Phosphorus", "Copper"]
+      },
+      "usage": {
+        "dosage": "40-60g daily",
+        "preparation": ["Porridge", "Soup", "Flour"],
+        "contraindications": ["Gluten sensitivity"]
+      }
+    },
+    {
+      "id": "grain_004",
+      "name": "Millet (Bajra)",
+      "scientificName": "Pennisetum glaucum",
+      "category": "Cereal Grain",
+      "origin": "Indian",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Grahi", "Kaphaghna"],
+        "modernBenefits": ["Iron rich", "Gluten-free", "Protein source"]
+      },
+      "nutritionalProfile": {
+        "calories": 378,
+        "protein": 11.8,
+        "carbs": 67,
+        "fiber": 8.5,
+        "vitamins": ["Iron", "Magnesium", "Phosphorus", "Potassium"]
+      },
+      "usage": {
+        "dosage": "50-75g daily",
+        "preparation": ["Roti", "Porridge", "Khichdi"],
+        "contraindications": ["Thyroid disorders (goitrogens)"]
+      }
+    },
+    {
+      "id": "grain_005",
+      "name": "Amaranth",
+      "scientificName": "Amaranthus caudatus",
+      "category": "Pseudo-cereal",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Neutral",
+        "therapeutic": ["Balya", "Rasayana", "Raktavardhaka"],
+        "modernBenefits": ["Complete protein", "Calcium rich", "Anti-inflammatory"]
+      },
+      "nutritionalProfile": {
+        "calories": 371,
+        "protein": 13.6,
+        "carbs": 65.2,
+        "fiber": 6.7,
+        "vitamins": ["Manganese", "Magnesium", "Iron", "Selenium"]
+      },
+      "usage": {
+        "dosage": "30-50g daily",
+        "preparation": ["Popped", "Flour", "Porridge"],
+        "contraindications": ["None known"]
+      }
+    },
+    {
+      "id": "grain_006",
+      "name": "Buckwheat",
+      "scientificName": "Fagopyrum esculentum",
+      "category": "Pseudo-cereal",
+      "origin": "International",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Lekhana", "Hridya"],
+        "modernBenefits": ["Heart health", "Blood sugar control", "Rutin source"]
+      },
+      "nutritionalProfile": {
+        "calories": 343,
+        "protein": 13.2,
+        "carbs": 71.5,
+        "fiber": 10,
+        "vitamins": ["Manganese", "Copper", "Magnesium", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "40-60g daily",
+        "preparation": ["Flour", "Groats", "Pancakes"],
+        "contraindications": ["Fagopyrin sensitivity"]
+      }
+    },
+    {
+      "id": "grain_007",
+      "name": "Oats",
+      "scientificName": "Avena sativa",
+      "category": "Cereal Grain",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Neutral",
+        "therapeutic": ["Balya", "Hridya", "Medhya"],
+        "modernBenefits": ["Cholesterol reduction", "Heart health", "Sustained energy"]
+      },
+      "nutritionalProfile": {
+        "calories": 389,
+        "protein": 16.9,
+        "carbs": 66.3,
+        "fiber": 10.6,
+        "vitamins": ["Manganese", "Phosphorus", "Magnesium", "Copper"]
+      },
+      "usage": {
+        "dosage": "40-60g daily",
+        "preparation": ["Porridge", "Overnight oats", "Smoothies"],
+        "contraindications": ["Celiac disease (cross-contamination)"]
+      }
+    },
+    {
+      "id": "grain_008",
+      "name": "Brown Rice",
+      "scientificName": "Oryza sativa",
+      "category": "Cereal Grain",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Neutral",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Neutral",
+        "therapeutic": ["Balya", "Rasayana", "Anulomana"],
+        "modernBenefits": ["Fiber rich", "B vitamins", "Sustained energy"]
+      },
+      "nutritionalProfile": {
+        "calories": 370,
+        "protein": 7.9,
+        "carbs": 77.2,
+        "fiber": 3.5,
+        "vitamins": ["Manganese", "Selenium", "Magnesium", "Niacin"]
+      },
+      "usage": {
+        "dosage": "50-100g daily",
+        "preparation": ["Boiled", "Pilaf", "Khichdi"],
+        "contraindications": ["Arsenic concerns (limit intake)"]
+      }
+    },
+    {
+      "id": "grain_009",
+      "name": "Ragi (Finger Millet)",
+      "scientificName": "Eleusine coracana",
+      "category": "Cereal Grain",
+      "origin": "Indian",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Asthivardhaka", "Raktavardhaka"],
+        "modernBenefits": ["Calcium rich", "Iron source", "Diabetes friendly"]
+      },
+      "nutritionalProfile": {
+        "calories": 336,
+        "protein": 7.3,
+        "carbs": 72,
+        "fiber": 3.6,
+        "vitamins": ["Calcium", "Iron", "Phosphorus", "Potassium"]
+      },
+      "usage": {
+        "dosage": "50-75g daily",
+        "preparation": ["Porridge", "Roti", "Malt"],
+        "contraindications": ["Kidney stones (high calcium)"]
+      }
+    },
+    {
+      "id": "grain_010",
+      "name": "Wheat",
+      "scientificName": "Triticum aestivum",
+      "category": "Cereal Grain",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Neutral",
+        "therapeutic": ["Balya", "Brinhana", "Pittashamaka"],
+        "modernBenefits": ["Energy source", "B vitamins", "Protein"]
+      },
+      "nutritionalProfile": {
+        "calories": 340,
+        "protein": 13.2,
+        "carbs": 71.2,
+        "fiber": 12.2,
+        "vitamins": ["Manganese", "Selenium", "Phosphorus", "Copper"]
+      },
+      "usage": {
+        "dosage": "50-100g daily",
+        "preparation": ["Chapati", "Bread", "Pasta"],
+        "contraindications": ["Celiac disease", "Gluten sensitivity"]
+      }
+    }
+  ]
+}

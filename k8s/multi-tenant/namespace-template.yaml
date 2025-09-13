@@ -1,0 +1,202 @@
+# Multi-Hospital Namespace Template for SaaS Deployment
+# Each hospital gets its own isolated namespace with resource quotas
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hospital-${HOSPITAL_ID}
+  labels:
+    app.kubernetes.io/name: nutriveda
+    app.kubernetes.io/component: hospital-tenant
+    hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+    hospital.nutriveda.io/name: "${HOSPITAL_NAME}"
+    hospital.nutriveda.io/tier: "${HOSPITAL_TIER}" # basic, premium, enterprise
+  annotations:
+    hospital.nutriveda.io/created-date: "${CREATION_DATE}"
+    hospital.nutriveda.io/contact-email: "${CONTACT_EMAIL}"
+    hospital.nutriveda.io/region: "${REGION}"
+---
+# Resource Quota for Hospital Namespace
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: hospital-${HOSPITAL_ID}-quota
+  namespace: hospital-${HOSPITAL_ID}
+spec:
+  hard:
+    # Compute Resources
+    requests.cpu: "${CPU_REQUESTS}" # e.g., "2" for basic, "4" for premium, "8" for enterprise
+    requests.memory: "${MEMORY_REQUESTS}" # e.g., "4Gi" for basic, "8Gi" for premium, "16Gi" for enterprise
+    limits.cpu: "${CPU_LIMITS}" # e.g., "4" for basic, "8" for premium, "16" for enterprise
+    limits.memory: "${MEMORY_LIMITS}" # e.g., "8Gi" for basic, "16Gi" for premium, "32Gi" for enterprise
+    
+    # Storage Resources
+    requests.storage: "${STORAGE_REQUESTS}" # e.g., "50Gi" for basic, "100Gi" for premium, "200Gi" for enterprise
+    persistentvolumeclaims: "${PVC_COUNT}" # e.g., "5" for basic, "10" for premium, "20" for enterprise
+    
+    # Object Counts
+    pods: "${POD_COUNT}" # e.g., "10" for basic, "20" for premium, "50" for enterprise
+    services: "${SERVICE_COUNT}" # e.g., "5" for basic, "10" for premium, "20" for enterprise
+    secrets: "${SECRET_COUNT}" # e.g., "10" for basic, "20" for premium, "50" for enterprise
+    configmaps: "${CONFIGMAP_COUNT}" # e.g., "10" for basic, "20" for premium, "50" for enterprise
+    
+    # Network Resources
+    services.loadbalancers: "${LB_COUNT}" # e.g., "1" for basic, "2" for premium, "5" for enterprise
+    services.nodeports: "${NODEPORT_COUNT}" # e.g., "0" for basic, "2" for premium, "5" for enterprise
+---
+# Network Policy for Hospital Isolation
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: hospital-${HOSPITAL_ID}-isolation
+  namespace: hospital-${HOSPITAL_ID}
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  # Allow ingress from same namespace
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: hospital-${HOSPITAL_ID}
+  # Allow ingress from ingress controller
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: ingress-nginx
+  # Allow ingress from monitoring
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: monitoring
+    ports:
+    - protocol: TCP
+      port: 8080 # metrics port
+  egress:
+  # Allow egress to same namespace
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: hospital-${HOSPITAL_ID}
+  # Allow egress to shared services (database, redis, etc.)
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: shared-services
+  # Allow egress to internet (for external APIs)
+  - to: []
+    ports:
+    - protocol: TCP
+      port: 80
+    - protocol: TCP
+      port: 443
+  # Allow DNS resolution
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+---
+# Service Account for Hospital Applications
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hospital-${HOSPITAL_ID}-app
+  namespace: hospital-${HOSPITAL_ID}
+  labels:
+    app.kubernetes.io/name: nutriveda
+    app.kubernetes.io/component: service-account
+    hospital.nutriveda.io/id: "${HOSPITAL_ID}"
+automountServiceAccountToken: true
+---
+# Role for Hospital Applications
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: hospital-${HOSPITAL_ID}-app-role
+  namespace: hospital-${HOSPITAL_ID}
+rules:
+# Allow reading configmaps and secrets
+- apiGroups: [""]
+  resources: ["configmaps", "secrets"]
+  verbs: ["get", "list", "watch"]
+# Allow managing pods (for health checks)
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "watch"]
+# Allow managing services
+- apiGroups: [""]
+  resources: ["services"]
+  verbs: ["get", "list", "watch", "create", "update", "patch"]
+---
+# Role Binding for Hospital Applications
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: hospital-${HOSPITAL_ID}-app-binding
+  namespace: hospital-${HOSPITAL_ID}
+subjects:
+- kind: ServiceAccount
+  name: hospital-${HOSPITAL_ID}-app
+  namespace: hospital-${HOSPITAL_ID}
+roleRef:
+  kind: Role
+  name: hospital-${HOSPITAL_ID}-app-role
+  apiGroup: rbac.authorization.k8s.io
+---
+# Horizontal Pod Autoscaler for Hospital Applications
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: hospital-${HOSPITAL_ID}-hpa
+  namespace: hospital-${HOSPITAL_ID}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: nutriveda-backend
+  minReplicas: ${MIN_REPLICAS} # e.g., 1 for basic, 2 for premium, 3 for enterprise
+  maxReplicas: ${MAX_REPLICAS} # e.g., 3 for basic, 6 for premium, 12 for enterprise
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent
+        value: 10
+        periodSeconds: 60
+    scaleUp:
+      stabilizationWindowSeconds: 60
+      policies:
+      - type: Percent
+        value: 50
+        periodSeconds: 60
+---
+# Pod Disruption Budget
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: hospital-${HOSPITAL_ID}-pdb
+  namespace: hospital-${HOSPITAL_ID}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: nutriveda
+      hospital.nutriveda.io/id: "${HOSPITAL_ID}"

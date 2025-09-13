@@ -1,0 +1,348 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "totalItems": 8247,
+    "lastUpdated": "2024-01-15",
+    "categories": {
+      "indian_traditional": 3500,
+      "multicultural_adaptations": 2800,
+      "international_classified": 1947
+    },
+    "cuisineTypes": [
+      "Indian", "Chinese", "Mediterranean", "Middle Eastern", "Southeast Asian",
+      "European", "American", "African", "Latin American", "Japanese", "Korean"
+    ]
+  },
+  "ayurvedic_food_items": [
+    {
+      "id": "AF_001",
+      "name": "Basmati Rice",
+      "scientificName": "Oryza sativa",
+      "category": "Grains",
+      "cuisineType": "Indian",
+      "region": "North India",
+      "ayurvedicClassification": {
+        "dosha": ["Pitta", "Vata"],
+        "rasa": ["Sweet"],
+        "virya": "Cooling",
+        "vipaka": "Sweet",
+        "guna": ["Laghu", "Snigdha"]
+      },
+      "nutritionalInfo": {
+        "calories": 345,
+        "protein": 7.1,
+        "carbohydrates": 78.2,
+        "fiber": 1.3,
+        "fat": 0.7,
+        "vitamins": ["B1", "B3", "B6"],
+        "minerals": ["Iron", "Magnesium", "Phosphorus"]
+      },
+      "preparationMethods": [
+        "Boiled", "Steamed", "Pilaf", "Khichdi", "Biryani"
+      ],
+      "therapeuticProperties": [
+        "Digestive", "Cooling", "Nourishing", "Grounding"
+      ],
+      "contraindications": ["Diabetes (in excess)", "Kapha excess"],
+      "bestSeasons": ["Summer", "Monsoon"],
+      "compatibleSpices": ["Cumin", "Coriander", "Cardamom", "Cinnamon"]
+    },
+    {
+      "id": "AF_002",
+      "name": "Quinoa",
+      "scientificName": "Chenopodium quinoa",
+      "category": "Grains",
+      "cuisineType": "International",
+      "region": "South America",
+      "ayurvedicClassification": {
+        "dosha": ["Vata", "Pitta"],
+        "rasa": ["Sweet", "Astringent"],
+        "virya": "Cooling",
+        "vipaka": "Sweet",
+        "guna": ["Laghu", "Ruksha"]
+      },
+      "nutritionalInfo": {
+        "calories": 368,
+        "protein": 14.1,
+        "carbohydrates": 64.2,
+        "fiber": 7.0,
+        "fat": 6.1,
+        "vitamins": ["B2", "B6", "Folate", "E"],
+        "minerals": ["Manganese", "Phosphorus", "Magnesium", "Iron"]
+      },
+      "preparationMethods": [
+        "Boiled", "Steamed", "Salad", "Porridge", "Pilaf"
+      ],
+      "therapeuticProperties": [
+        "Protein-rich", "Cooling", "Balancing", "Strengthening"
+      ],
+      "contraindications": ["Kidney stones (high oxalates)"],
+      "bestSeasons": ["Summer", "Spring"],
+      "compatibleSpices": ["Turmeric", "Ginger", "Black pepper", "Coriander"]
+    },
+    {
+      "id": "AF_003",
+      "name": "Moong Dal",
+      "scientificName": "Vigna radiata",
+      "category": "Legumes",
+      "cuisineType": "Indian",
+      "region": "Pan-Indian",
+      "ayurvedicClassification": {
+        "dosha": ["Pitta", "Vata"],
+        "rasa": ["Sweet", "Astringent"],
+        "virya": "Cooling",
+        "vipaka": "Sweet",
+        "guna": ["Laghu", "Snigdha"]
+      },
+      "nutritionalInfo": {
+        "calories": 347,
+        "protein": 24.5,
+        "carbohydrates": 59.0,
+        "fiber": 16.3,
+        "fat": 1.2,
+        "vitamins": ["Folate", "B1", "B6"],
+        "minerals": ["Manganese", "Magnesium", "Phosphorus", "Potassium"]
+      },
+      "preparationMethods": [
+        "Dal", "Khichdi", "Sprouted", "Pancakes", "Soup"
+      ],
+      "therapeuticProperties": [
+        "Easy digestion", "Cooling", "Detoxifying", "Protein-rich"
+      ],
+      "contraindications": ["None known"],
+      "bestSeasons": ["All seasons"],
+      "compatibleSpices": ["Turmeric", "Cumin", "Ginger", "Hing"]
+    },
+    {
+      "id": "AF_004",
+      "name": "Spinach",
+      "scientificName": "Spinacia oleracea",
+      "category": "Vegetables",
+      "cuisineType": "Multicultural",
+      "region": "Global",
+      "ayurvedicClassification": {
+        "dosha": ["Pitta", "Vata"],
+        "rasa": ["Sweet", "Astringent"],
+        "virya": "Cooling",
+        "vipaka": "Sweet",
+        "guna": ["Guru", "Snigdha"]
+      },
+      "nutritionalInfo": {
+        "calories": 23,
+        "protein": 2.9,
+        "carbohydrates": 3.6,
+        "fiber": 2.2,
+        "fat": 0.4,
+        "vitamins": ["A", "C", "K", "Folate"],
+        "minerals": ["Iron", "Calcium", "Magnesium", "Potassium"]
+      },
+      "preparationMethods": [
+        "Sautéed", "Curry", "Soup", "Salad", "Smoothie"
+      ],
+      "therapeuticProperties": [
+        "Blood purifying", "Eye health", "Iron-rich", "Cooling"
+      ],
+      "contraindications": ["Kidney stones", "Blood thinners"],
+      "bestSeasons": ["Winter", "Spring"],
+      "compatibleSpices": ["Garlic", "Ginger", "Cumin", "Nutmeg"]
+    },
+    {
+      "id": "AF_005",
+      "name": "Almonds",
+      "scientificName": "Prunus dulcis",
+      "category": "Nuts",
+      "cuisineType": "Multicultural",
+      "region": "Mediterranean/Middle East",
+      "ayurvedicClassification": {
+        "dosha": ["Vata", "Pitta"],
+        "rasa": ["Sweet"],
+        "virya": "Heating",
+        "vipaka": "Sweet",
+        "guna": ["Guru", "Snigdha"]
+      },
+      "nutritionalInfo": {
+        "calories": 579,
+        "protein": 21.2,
+        "carbohydrates": 21.6,
+        "fiber": 12.5,
+        "fat": 49.9,
+        "vitamins": ["E", "B2", "B3"],
+        "minerals": ["Magnesium", "Phosphorus", "Calcium", "Iron"]
+      },
+      "preparationMethods": [
+        "Soaked", "Raw", "Roasted", "Almond milk", "Paste"
+      ],
+      "therapeuticProperties": [
+        "Brain tonic", "Strengthening", "Nourishing", "Memory enhancer"
+      ],
+      "contraindications": ["Tree nut allergy"],
+      "bestSeasons": ["Winter", "Spring"],
+      "compatibleSpices": ["Cardamom", "Saffron", "Rose", "Cinnamon"]
+    },
+    {
+      "id": "AF_006",
+      "name": "Turmeric",
+      "scientificName": "Curcuma longa",
+      "category": "Spices",
+      "cuisineType": "Indian",
+      "region": "South India",
+      "ayurvedicClassification": {
+        "dosha": ["Kapha", "Vata"],
+        "rasa": ["Bitter", "Pungent"],
+        "virya": "Heating",
+        "vipaka": "Pungent",
+        "guna": ["Laghu", "Ruksha"]
+      },
+      "nutritionalInfo": {
+        "calories": 354,
+        "protein": 7.8,
+        "carbohydrates": 64.9,
+        "fiber": 21.1,
+        "fat": 9.9,
+        "vitamins": ["C", "B6"],
+        "minerals": ["Iron", "Manganese", "Potassium"]
+      },
+      "preparationMethods": [
+        "Fresh paste", "Powder", "Golden milk", "Curry base", "Tea"
+      ],
+      "therapeuticProperties": [
+        "Anti-inflammatory", "Antiseptic", "Blood purifier", "Digestive"
+      ],
+      "contraindications": ["Gallstones", "Blood thinners"],
+      "bestSeasons": ["All seasons"],
+      "compatibleSpices": ["Black pepper", "Ginger", "Cumin", "Coriander"]
+    },
+    {
+      "id": "AF_007",
+      "name": "Salmon",
+      "scientificName": "Salmo salar",
+      "category": "Fish",
+      "cuisineType": "International",
+      "region": "North Atlantic",
+      "ayurvedicClassification": {
+        "dosha": ["Vata"],
+        "rasa": ["Sweet", "Salty"],
+        "virya": "Heating",
+        "vipaka": "Sweet",
+        "guna": ["Guru", "Snigdha"]
+      },
+      "nutritionalInfo": {
+        "calories": 208,
+        "protein": 25.4,
+        "carbohydrates": 0,
+        "fiber": 0,
+        "fat": 12.4,
+        "vitamins": ["D", "B12", "B6"],
+        "minerals": ["Selenium", "Phosphorus", "Potassium"]
+      },
+      "preparationMethods": [
+        "Grilled", "Baked", "Steamed", "Curry", "Smoked"
+      ],
+      "therapeuticProperties": [
+        "Omega-3 rich", "Brain health", "Heart healthy", "Anti-inflammatory"
+      ],
+      "contraindications": ["Fish allergy", "High mercury concern"],
+      "bestSeasons": ["Winter", "Spring"],
+      "compatibleSpices": ["Dill", "Lemon", "Ginger", "Garlic"]
+    },
+    {
+      "id": "AF_008",
+      "name": "Coconut",
+      "scientificName": "Cocos nucifera",
+      "category": "Fruits",
+      "cuisineType": "Multicultural",
+      "region": "Tropical regions",
+      "ayurvedicClassification": {
+        "dosha": ["Vata", "Pitta"],
+        "rasa": ["Sweet"],
+        "virya": "Cooling",
+        "vipaka": "Sweet",
+        "guna": ["Guru", "Snigdha"]
+      },
+      "nutritionalInfo": {
+        "calories": 354,
+        "protein": 3.3,
+        "carbohydrates": 15.2,
+        "fiber": 9.0,
+        "fat": 33.5,
+        "vitamins": ["C", "B1", "B3"],
+        "minerals": ["Manganese", "Copper", "Iron"]
+      },
+      "preparationMethods": [
+        "Fresh", "Milk", "Oil", "Grated", "Water"
+      ],
+      "therapeuticProperties": [
+        "Hydrating", "Cooling", "Nourishing", "Electrolyte balance"
+      ],
+      "contraindications": ["Tree nut allergy"],
+      "bestSeasons": ["Summer", "Monsoon"],
+      "compatibleSpices": ["Cardamom", "Cinnamon", "Ginger", "Curry leaves"]
+    },
+    {
+      "id": "AF_009",
+      "name": "Sweet Potato",
+      "scientificName": "Ipomoea batatas",
+      "category": "Vegetables",
+      "cuisineType": "International",
+      "region": "Americas",
+      "ayurvedicClassification": {
+        "dosha": ["Vata", "Pitta"],
+        "rasa": ["Sweet"],
+        "virya": "Heating",
+        "vipaka": "Sweet",
+        "guna": ["Guru", "Snigdha"]
+      },
+      "nutritionalInfo": {
+        "calories": 86,
+        "protein": 1.6,
+        "carbohydrates": 20.1,
+        "fiber": 3.0,
+        "fat": 0.1,
+        "vitamins": ["A", "C", "B6"],
+        "minerals": ["Potassium", "Manganese", "Copper"]
+      },
+      "preparationMethods": [
+        "Roasted", "Boiled", "Mashed", "Curry", "Baked"
+      ],
+      "therapeuticProperties": [
+        "Grounding", "Nourishing", "Eye health", "Immune support"
+      ],
+      "contraindications": ["Diabetes (in moderation)"],
+      "bestSeasons": ["Winter", "Autumn"],
+      "compatibleSpices": ["Cinnamon", "Ginger", "Nutmeg", "Cardamom"]
+    },
+    {
+      "id": "AF_010",
+      "name": "Green Tea",
+      "scientificName": "Camellia sinensis",
+      "category": "Beverages",
+      "cuisineType": "International",
+      "region": "East Asia",
+      "ayurvedicClassification": {
+        "dosha": ["Kapha", "Pitta"],
+        "rasa": ["Bitter", "Astringent"],
+        "virya": "Cooling",
+        "vipaka": "Pungent",
+        "guna": ["Laghu", "Ruksha"]
+      },
+      "nutritionalInfo": {
+        "calories": 2,
+        "protein": 0.2,
+        "carbohydrates": 0,
+        "fiber": 0,
+        "fat": 0,
+        "vitamins": ["C", "E"],
+        "minerals": ["Fluoride", "Manganese"]
+      },
+      "preparationMethods": [
+        "Steeped", "Cold brew", "Matcha", "Iced", "Blended"
+      ],
+      "therapeuticProperties": [
+        "Antioxidant", "Metabolism booster", "Mental clarity", "Detoxifying"
+      ],
+      "contraindications": ["Caffeine sensitivity", "Iron deficiency"],
+      "bestSeasons": ["All seasons"],
+      "compatibleSpices": ["Ginger", "Lemon", "Mint", "Cardamom"]
+    }
+  ]
+}

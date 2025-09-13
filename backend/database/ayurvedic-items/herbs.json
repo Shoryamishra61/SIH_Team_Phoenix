@@ -1,0 +1,144 @@
+{
+  "herbs": [
+    {
+      "id": "herb_001",
+      "name": "Ashwagandha",
+      "scientificName": "Withania somnifera",
+      "category": "Adaptogenic Herb",
+      "origin": "Indian",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Bitter", "Astringent", "Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Rasayana", "Balya", "Vajikara"],
+        "modernBenefits": ["Stress reduction", "Immune support", "Energy enhancement"]
+      },
+      "nutritionalProfile": {
+        "calories": 5,
+        "protein": 0.3,
+        "carbs": 1.2,
+        "fiber": 0.8,
+        "vitamins": ["Iron", "Calcium", "Magnesium"]
+      },
+      "usage": {
+        "dosage": "3-6g daily",
+        "preparation": ["Powder", "Decoction", "Capsule"],
+        "contraindications": ["Pregnancy", "Hyperthyroidism"]
+      }
+    },
+    {
+      "id": "herb_002",
+      "name": "Turmeric",
+      "scientificName": "Curcuma longa",
+      "category": "Spice & Medicine",
+      "origin": "Indian",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Bitter", "Pungent"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Varnya", "Kusthaghna", "Raktashodhaka"],
+        "modernBenefits": ["Anti-inflammatory", "Antioxidant", "Digestive support"]
+      },
+      "nutritionalProfile": {
+        "calories": 29,
+        "protein": 0.9,
+        "carbs": 6.3,
+        "fiber": 2.1,
+        "vitamins": ["Curcumin", "Vitamin C", "Iron", "Manganese"]
+      },
+      "usage": {
+        "dosage": "1-3g daily",
+        "preparation": ["Fresh root", "Powder", "Golden milk"],
+        "contraindications": ["Gallstones", "Blood thinners"]
+      }
+    },
+    {
+      "id": "herb_003",
+      "name": "Brahmi",
+      "scientificName": "Bacopa monnieri",
+      "category": "Nootropic Herb",
+      "origin": "Indian",
+      "dosha": ["Pitta", "Vata"],
+      "rasa": ["Bitter", "Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Medhya", "Rasayana", "Saraswatarishta"],
+        "modernBenefits": ["Memory enhancement", "Cognitive support", "Stress relief"]
+      },
+      "nutritionalProfile": {
+        "calories": 8,
+        "protein": 0.4,
+        "carbs": 1.8,
+        "fiber": 0.6,
+        "vitamins": ["Bacosides", "Vitamin C", "Calcium"]
+      },
+      "usage": {
+        "dosage": "300-600mg daily",
+        "preparation": ["Extract", "Powder", "Fresh juice"],
+        "contraindications": ["Bradycardia", "Ulcers"]
+      }
+    },
+    {
+      "id": "herb_004",
+      "name": "Triphala",
+      "scientificName": "Terminalia chebula, Terminalia bellirica, Emblica officinalis",
+      "category": "Herbal Formula",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta", "Kapha"],
+      "rasa": ["Sweet", "Sour", "Pungent", "Bitter", "Astringent"],
+      "virya": "Neutral",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Balancing",
+        "therapeutic": ["Rasayana", "Anulomana", "Chakshushya"],
+        "modernBenefits": ["Digestive health", "Detoxification", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 12,
+        "protein": 0.5,
+        "carbs": 2.8,
+        "fiber": 1.2,
+        "vitamins": ["Vitamin C", "Tannins", "Gallic acid"]
+      },
+      "usage": {
+        "dosage": "3-6g daily",
+        "preparation": ["Powder", "Tablet", "Decoction"],
+        "contraindications": ["Diarrhea", "Pregnancy"]
+      }
+    },
+    {
+      "id": "herb_005",
+      "name": "Neem",
+      "scientificName": "Azadirachta indica",
+      "category": "Antimicrobial Herb",
+      "origin": "Indian",
+      "dosha": ["Pitta", "Kapha"],
+      "rasa": ["Bitter", "Astringent"],
+      "virya": "Cooling",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Krimighna", "Kushtaghna", "Raktashodhaka"],
+        "modernBenefits": ["Antimicrobial", "Skin health", "Blood purification"]
+      },
+      "nutritionalProfile": {
+        "calories": 6,
+        "protein": 0.2,
+        "carbs": 1.4,
+        "fiber": 0.8,
+        "vitamins": ["Nimbin", "Azadirachtin", "Vitamin C"]
+      },
+      "usage": {
+        "dosage": "1-2g daily",
+        "preparation": ["Leaf powder", "Oil", "Decoction"],
+        "contraindications": ["Pregnancy", "Autoimmune disorders"]
+      }
+    }
+  ]
+}

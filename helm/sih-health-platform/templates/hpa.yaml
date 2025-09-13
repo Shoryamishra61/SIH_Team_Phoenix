@@ -1,0 +1,306 @@
+{{- if .Values.backend.autoscaling.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backend
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "sih-health-platform.fullname" . }}-backend
+  minReplicas: {{ .Values.backend.autoscaling.minReplicas | default 2 }}
+  maxReplicas: {{ .Values.backend.autoscaling.maxReplicas | default 10 }}
+  metrics:
+    {{- if .Values.backend.autoscaling.targetCPUUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.backend.autoscaling.targetCPUUtilizationPercentage }}
+    {{- end }}
+    {{- if .Values.backend.autoscaling.targetMemoryUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.backend.autoscaling.targetMemoryUtilizationPercentage }}
+    {{- end }}
+    {{- if .Values.backend.autoscaling.customMetrics }}
+    {{- range .Values.backend.autoscaling.customMetrics }}
+    - type: {{ .type | default "Pods" }}
+      {{- if eq .type "Pods" }}
+      pods:
+        metric:
+          name: {{ .name }}
+          {{- if .selector }}
+          selector:
+            {{- toYaml .selector | nindent 12 }}
+          {{- end }}
+        target:
+          type: {{ .targetType | default "AverageValue" }}
+          {{- if eq .targetType "AverageValue" }}
+          averageValue: {{ .targetValue }}
+          {{- else }}
+          value: {{ .targetValue }}
+          {{- end }}
+      {{- else if eq .type "Object" }}
+      object:
+        metric:
+          name: {{ .name }}
+        describedObject:
+          apiVersion: {{ .object.apiVersion }}
+          kind: {{ .object.kind }}
+          name: {{ .object.name }}
+        target:
+          type: Value
+          value: {{ .targetValue }}
+      {{- else if eq .type "External" }}
+      external:
+        metric:
+          name: {{ .name }}
+          {{- if .selector }}
+          selector:
+            {{- toYaml .selector | nindent 12 }}
+          {{- end }}
+        target:
+          type: {{ .targetType | default "Value" }}
+          {{- if eq .targetType "AverageValue" }}
+          averageValue: {{ .targetValue }}
+          {{- else }}
+          value: {{ .targetValue }}
+          {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- end }}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: {{ .Values.backend.autoscaling.behavior.scaleDown.stabilizationWindowSeconds | default 300 }}
+      policies:
+        - type: Percent
+          value: {{ .Values.backend.autoscaling.behavior.scaleDown.percentPolicy | default 10 }}
+          periodSeconds: {{ .Values.backend.autoscaling.behavior.scaleDown.periodSeconds | default 60 }}
+        - type: Pods
+          value: {{ .Values.backend.autoscaling.behavior.scaleDown.podsPolicy | default 2 }}
+          periodSeconds: {{ .Values.backend.autoscaling.behavior.scaleDown.periodSeconds | default 60 }}
+      selectPolicy: {{ .Values.backend.autoscaling.behavior.scaleDown.selectPolicy | default "Min" }}
+    scaleUp:
+      stabilizationWindowSeconds: {{ .Values.backend.autoscaling.behavior.scaleUp.stabilizationWindowSeconds | default 60 }}
+      policies:
+        - type: Percent
+          value: {{ .Values.backend.autoscaling.behavior.scaleUp.percentPolicy | default 50 }}
+          periodSeconds: {{ .Values.backend.autoscaling.behavior.scaleUp.periodSeconds | default 60 }}
+        - type: Pods
+          value: {{ .Values.backend.autoscaling.behavior.scaleUp.podsPolicy | default 4 }}
+          periodSeconds: {{ .Values.backend.autoscaling.behavior.scaleUp.periodSeconds | default 60 }}
+      selectPolicy: {{ .Values.backend.autoscaling.behavior.scaleUp.selectPolicy | default "Max" }}
+---
+{{- end }}
+{{- if .Values.frontend.autoscaling.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-frontend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "sih-health-platform.fullname" . }}-frontend
+  minReplicas: {{ .Values.frontend.autoscaling.minReplicas | default 2 }}
+  maxReplicas: {{ .Values.frontend.autoscaling.maxReplicas | default 8 }}
+  metrics:
+    {{- if .Values.frontend.autoscaling.targetCPUUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.frontend.autoscaling.targetCPUUtilizationPercentage }}
+    {{- end }}
+    {{- if .Values.frontend.autoscaling.targetMemoryUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.frontend.autoscaling.targetMemoryUtilizationPercentage }}
+    {{- end }}
+    {{- if .Values.frontend.autoscaling.customMetrics }}
+    {{- range .Values.frontend.autoscaling.customMetrics }}
+    - type: {{ .type | default "Pods" }}
+      {{- if eq .type "Pods" }}
+      pods:
+        metric:
+          name: {{ .name }}
+          {{- if .selector }}
+          selector:
+            {{- toYaml .selector | nindent 12 }}
+          {{- end }}
+        target:
+          type: {{ .targetType | default "AverageValue" }}
+          {{- if eq .targetType "AverageValue" }}
+          averageValue: {{ .targetValue }}
+          {{- else }}
+          value: {{ .targetValue }}
+          {{- end }}
+      {{- else if eq .type "Object" }}
+      object:
+        metric:
+          name: {{ .name }}
+        describedObject:
+          apiVersion: {{ .object.apiVersion }}
+          kind: {{ .object.kind }}
+          name: {{ .object.name }}
+        target:
+          type: Value
+          value: {{ .targetValue }}
+      {{- else if eq .type "External" }}
+      external:
+        metric:
+          name: {{ .name }}
+          {{- if .selector }}
+          selector:
+            {{- toYaml .selector | nindent 12 }}
+          {{- end }}
+        target:
+          type: {{ .targetType | default "Value" }}
+          {{- if eq .targetType "AverageValue" }}
+          averageValue: {{ .targetValue }}
+          {{- else }}
+          value: {{ .targetValue }}
+          {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- end }}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: {{ .Values.frontend.autoscaling.behavior.scaleDown.stabilizationWindowSeconds | default 300 }}
+      policies:
+        - type: Percent
+          value: {{ .Values.frontend.autoscaling.behavior.scaleDown.percentPolicy | default 10 }}
+          periodSeconds: {{ .Values.frontend.autoscaling.behavior.scaleDown.periodSeconds | default 60 }}
+        - type: Pods
+          value: {{ .Values.frontend.autoscaling.behavior.scaleDown.podsPolicy | default 1 }}
+          periodSeconds: {{ .Values.frontend.autoscaling.behavior.scaleDown.periodSeconds | default 60 }}
+      selectPolicy: {{ .Values.frontend.autoscaling.behavior.scaleDown.selectPolicy | default "Min" }}
+    scaleUp:
+      stabilizationWindowSeconds: {{ .Values.frontend.autoscaling.behavior.scaleUp.stabilizationWindowSeconds | default 60 }}
+      policies:
+        - type: Percent
+          value: {{ .Values.frontend.autoscaling.behavior.scaleUp.percentPolicy | default 100 }}
+          periodSeconds: {{ .Values.frontend.autoscaling.behavior.scaleUp.periodSeconds | default 60 }}
+        - type: Pods
+          value: {{ .Values.frontend.autoscaling.behavior.scaleUp.podsPolicy | default 2 }}
+          periodSeconds: {{ .Values.frontend.autoscaling.behavior.scaleUp.periodSeconds | default 60 }}
+      selectPolicy: {{ .Values.frontend.autoscaling.behavior.scaleUp.selectPolicy | default "Max" }}
+---
+{{- end }}
+{{- if .Values.mongodb.autoscaling.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-mongodb
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mongodb
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: StatefulSet
+    name: {{ include "sih-health-platform.fullname" . }}-mongodb
+  minReplicas: {{ .Values.mongodb.autoscaling.minReplicas | default 1 }}
+  maxReplicas: {{ .Values.mongodb.autoscaling.maxReplicas | default 3 }}
+  metrics:
+    {{- if .Values.mongodb.autoscaling.targetCPUUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.mongodb.autoscaling.targetCPUUtilizationPercentage }}
+    {{- end }}
+    {{- if .Values.mongodb.autoscaling.targetMemoryUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.mongodb.autoscaling.targetMemoryUtilizationPercentage }}
+    {{- end }}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: {{ .Values.mongodb.autoscaling.behavior.scaleDown.stabilizationWindowSeconds | default 600 }}
+      policies:
+        - type: Pods
+          value: {{ .Values.mongodb.autoscaling.behavior.scaleDown.podsPolicy | default 1 }}
+          periodSeconds: {{ .Values.mongodb.autoscaling.behavior.scaleDown.periodSeconds | default 300 }}
+      selectPolicy: {{ .Values.mongodb.autoscaling.behavior.scaleDown.selectPolicy | default "Min" }}
+    scaleUp:
+      stabilizationWindowSeconds: {{ .Values.mongodb.autoscaling.behavior.scaleUp.stabilizationWindowSeconds | default 300 }}
+      policies:
+        - type: Pods
+          value: {{ .Values.mongodb.autoscaling.behavior.scaleUp.podsPolicy | default 1 }}
+          periodSeconds: {{ .Values.mongodb.autoscaling.behavior.scaleUp.periodSeconds | default 300 }}
+      selectPolicy: {{ .Values.mongodb.autoscaling.behavior.scaleUp.selectPolicy | default "Max" }}
+---
+{{- end }}
+{{- if .Values.redis.autoscaling.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-redis
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "sih-health-platform.fullname" . }}-redis-master
+  minReplicas: {{ .Values.redis.autoscaling.minReplicas | default 1 }}
+  maxReplicas: {{ .Values.redis.autoscaling.maxReplicas | default 3 }}
+  metrics:
+    {{- if .Values.redis.autoscaling.targetCPUUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.redis.autoscaling.targetCPUUtilizationPercentage }}
+    {{- end }}
+    {{- if .Values.redis.autoscaling.targetMemoryUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.redis.autoscaling.targetMemoryUtilizationPercentage }}
+    {{- end }}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: {{ .Values.redis.autoscaling.behavior.scaleDown.stabilizationWindowSeconds | default 300 }}
+      policies:
+        - type: Pods
+          value: {{ .Values.redis.autoscaling.behavior.scaleDown.podsPolicy | default 1 }}
+          periodSeconds: {{ .Values.redis.autoscaling.behavior.scaleDown.periodSeconds | default 180 }}
+      selectPolicy: {{ .Values.redis.autoscaling.behavior.scaleDown.selectPolicy | default "Min" }}
+    scaleUp:
+      stabilizationWindowSeconds: {{ .Values.redis.autoscaling.behavior.scaleUp.stabilizationWindowSeconds | default 60 }}
+      policies:
+        - type: Pods
+          value: {{ .Values.redis.autoscaling.behavior.scaleUp.podsPolicy | default 2 }}
+          periodSeconds: {{ .Values.redis.autoscaling.behavior.scaleUp.periodSeconds | default 60 }}
+      selectPolicy: {{ .Values.redis.autoscaling.behavior.scaleUp.selectPolicy | default "Max" }}
+---
+{{- end }}

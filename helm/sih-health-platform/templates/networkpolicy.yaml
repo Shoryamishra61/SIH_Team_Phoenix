@@ -1,0 +1,490 @@
+{{- if .Values.networkPolicy.enabled }}
+# Backend NetworkPolicy
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backend
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: backend
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow traffic from frontend
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: frontend
+      ports:
+        - protocol: TCP
+          port: {{ .Values.backend.service.port | default 3000 }}
+    # Allow traffic from ingress controller
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: {{ .Values.networkPolicy.ingressNamespace | default "ingress-nginx" }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.backend.service.port | default 3000 }}
+    # Allow monitoring traffic from Prometheus
+    {{- if .Values.monitoring.enabled }}
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: prometheus
+      ports:
+        - protocol: TCP
+          port: {{ .Values.backend.service.port | default 3000 }}
+    {{- end }}
+    # Allow health checks from load balancer
+    - from: []
+      ports:
+        - protocol: TCP
+          port: {{ .Values.backend.service.port | default 3000 }}
+  egress:
+    # Allow DNS resolution
+    - to: []
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Allow access to MongoDB
+    {{- if .Values.mongodb.enabled }}
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: mongodb
+      ports:
+        - protocol: TCP
+          port: {{ .Values.mongodb.service.port | default 27017 }}
+    {{- end }}
+    # Allow access to Redis
+    {{- if .Values.redis.enabled }}
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: redis-master
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.master.port | default 6379 }}
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: redis-replica
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.replica.port | default 6379 }}
+    {{- end }}
+    # Allow HTTPS traffic for external APIs
+    - to: []
+      ports:
+        - protocol: TCP
+          port: 443
+    # Allow HTTP traffic for external APIs (if needed)
+    {{- if .Values.networkPolicy.allowHTTP }}
+    - to: []
+      ports:
+        - protocol: TCP
+          port: 80
+    {{- end }}
+    # Allow access to Jaeger for tracing
+    {{- if .Values.monitoring.jaeger.enabled }}
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: jaeger
+      ports:
+        - protocol: TCP
+          port: 14268
+        - protocol: UDP
+          port: 6831
+        - protocol: UDP
+          port: 6832
+    {{- end }}
+---
+# Frontend NetworkPolicy
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-frontend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: frontend
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow traffic from ingress controller
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: {{ .Values.networkPolicy.ingressNamespace | default "ingress-nginx" }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.frontend.service.port | default 80 }}
+    # Allow monitoring traffic from Prometheus
+    {{- if .Values.monitoring.enabled }}
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: prometheus
+      ports:
+        - protocol: TCP
+          port: {{ .Values.frontend.service.port | default 80 }}
+    {{- end }}
+    # Allow health checks from load balancer
+    - from: []
+      ports:
+        - protocol: TCP
+          port: {{ .Values.frontend.service.port | default 80 }}
+  egress:
+    # Allow DNS resolution
+    - to: []
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Allow access to backend
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: backend
+      ports:
+        - protocol: TCP
+          port: {{ .Values.backend.service.port | default 3000 }}
+    # Allow CDN and external assets
+    - to: []
+      ports:
+        - protocol: TCP
+          port: 443
+    {{- if .Values.networkPolicy.allowHTTP }}
+    - to: []
+      ports:
+        - protocol: TCP
+          port: 80
+    {{- end }}
+---
+{{- if .Values.mongodb.enabled }}
+# MongoDB NetworkPolicy
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-mongodb
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mongodb
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: mongodb
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow traffic from backend
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: backend
+      ports:
+        - protocol: TCP
+          port: {{ .Values.mongodb.service.port | default 27017 }}
+    # Allow traffic from other MongoDB instances (replica set)
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: mongodb
+      ports:
+        - protocol: TCP
+          port: {{ .Values.mongodb.service.port | default 27017 }}
+    # Allow monitoring traffic from MongoDB exporter
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: mongodb-exporter
+      ports:
+        - protocol: TCP
+          port: {{ .Values.mongodb.service.port | default 27017 }}
+    # Allow backup operations
+    {{- if .Values.backup.enabled }}
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: backup
+      ports:
+        - protocol: TCP
+          port: {{ .Values.mongodb.service.port | default 27017 }}
+    {{- end }}
+  egress:
+    # Allow DNS resolution
+    - to: []
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Allow communication with other MongoDB instances
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: mongodb
+      ports:
+        - protocol: TCP
+          port: {{ .Values.mongodb.service.port | default 27017 }}
+---
+{{- end }}
+{{- if .Values.redis.enabled }}
+# Redis Master NetworkPolicy
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-redis-master
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis-master
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: redis-master
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow traffic from backend
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: backend
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.master.port | default 6379 }}
+    # Allow traffic from Redis replicas
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: redis-replica
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.master.port | default 6379 }}
+    # Allow traffic from Redis sentinels
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: redis-sentinel
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.master.port | default 6379 }}
+    # Allow monitoring traffic from Redis exporter
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: redis-exporter
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.master.port | default 6379 }}
+  egress:
+    # Allow DNS resolution
+    - to: []
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Allow communication with Redis sentinels
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: redis-sentinel
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.sentinel.port | default 26379 }}
+---
+# Redis Replica NetworkPolicy
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-redis-replica
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis-replica
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: redis-replica
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow traffic from backend (read operations)
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: backend
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.replica.port | default 6379 }}
+    # Allow traffic from Redis sentinels
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: redis-sentinel
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.replica.port | default 6379 }}
+    # Allow monitoring traffic from Redis exporter
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: redis-exporter
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.replica.port | default 6379 }}
+  egress:
+    # Allow DNS resolution
+    - to: []
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Allow replication from Redis master
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: redis-master
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.master.port | default 6379 }}
+    # Allow communication with Redis sentinels
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: redis-sentinel
+      ports:
+        - protocol: TCP
+          port: {{ .Values.redis.sentinel.port | default 26379 }}
+---
+{{- end }}
+{{- if .Values.monitoring.enabled }}
+# Prometheus NetworkPolicy
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-prometheus
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: prometheus
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: prometheus
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow traffic from Grafana
+    {{- if .Values.monitoring.grafana.enabled }}
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: grafana
+      ports:
+        - protocol: TCP
+          port: 9090
+    {{- end }}
+    # Allow traffic from ingress controller for admin access
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: {{ .Values.networkPolicy.ingressNamespace | default "ingress-nginx" }}
+      ports:
+        - protocol: TCP
+          port: 9090
+    # Allow self-monitoring
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: prometheus
+      ports:
+        - protocol: TCP
+          port: 9090
+  egress:
+    # Allow DNS resolution
+    - to: []
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Allow scraping all application services
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.backend.service.port | default 3000 }}
+        - protocol: TCP
+          port: {{ .Values.frontend.service.port | default 80 }}
+    # Allow communication with AlertManager
+    {{- if .Values.monitoring.alertmanager.enabled }}
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "sih-health-platform.selectorLabels" . | nindent 14 }}
+              app.kubernetes.io/component: alertmanager
+      ports:
+        - protocol: TCP
+          port: 9093
+    {{- end }}
+---
+{{- end }}
+{{- end }}

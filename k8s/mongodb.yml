@@ -1,0 +1,281 @@
+# MongoDB StatefulSet and Service for SIH Health Platform
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mongodb-secret
+  namespace: sih-health-platform
+type: Opaque
+data:
+  # Base64 encoded values - replace with actual encoded credentials
+  mongodb-root-username: YWRtaW4=  # admin
+  mongodb-root-password: cGFzc3dvcmQxMjM=  # password123
+  mongodb-database: c2loX2hlYWx0aF9wbGF0Zm9ybQ==  # sih_health_platform
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongodb-config
+  namespace: sih-health-platform
+data:
+  mongod.conf: |
+    storage:
+      dbPath: /data/db
+      journal:
+        enabled: true
+      wiredTiger:
+        engineConfig:
+          cacheSizeGB: 1
+        collectionConfig:
+          blockCompressor: snappy
+        indexConfig:
+          prefixCompression: true
+    systemLog:
+      destination: file
+      logAppend: true
+      path: /var/log/mongodb/mongod.log
+      logRotate: reopen
+    net:
+      port: 27017
+      bindIp: 0.0.0.0
+    security:
+      authorization: enabled
+    replication:
+      replSetName: rs0
+    processManagement:
+      timeZoneInfo: /usr/share/zoneinfo
+  init-mongo.js: |
+    // Initialize MongoDB with application database and user
+    db = db.getSiblingDB('sih_health_platform');
+    db.createUser({
+      user: 'appuser',
+      pwd: 'apppassword',
+      roles: [
+        { role: 'readWrite', db: 'sih_health_platform' },
+        { role: 'dbAdmin', db: 'sih_health_platform' }
+      ]
+    });
+    
+    // Create initial collections with indexes
+    db.createCollection('users');
+    db.users.createIndex({ email: 1 }, { unique: true });
+    db.users.createIndex({ createdAt: 1 });
+    
+    db.createCollection('healthRecords');
+    db.healthRecords.createIndex({ userId: 1, recordDate: -1 });
+    db.healthRecords.createIndex({ recordType: 1 });
+    
+    db.createCollection('nutritionData');
+    db.nutritionData.createIndex({ userId: 1, date: -1 });
+    
+    db.createCollection('mealPlans');
+    db.mealPlans.createIndex({ userId: 1, planDate: -1 });
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-service
+  namespace: sih-health-platform
+  labels:
+    app: mongodb
+spec:
+  selector:
+    app: mongodb
+  ports:
+  - port: 27017
+    targetPort: 27017
+    name: mongodb
+  clusterIP: None  # Headless service for StatefulSet
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-external
+  namespace: sih-health-platform
+  labels:
+    app: mongodb
+spec:
+  selector:
+    app: mongodb
+  ports:
+  - port: 27017
+    targetPort: 27017
+    name: mongodb
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb
+  namespace: sih-health-platform
+  labels:
+    app: mongodb
+spec:
+  serviceName: mongodb-service
+  replicas: 1  # Single instance for development, increase for production
+  selector:
+    matchLabels:
+      app: mongodb
+  template:
+    metadata:
+      labels:
+        app: mongodb
+    spec:
+      securityContext:
+        fsGroup: 999
+        runAsUser: 999
+        runAsNonRoot: true
+      containers:
+      - name: mongodb
+        image: mongo:6.0
+        ports:
+        - containerPort: 27017
+          name: mongodb
+        env:
+        - name: MONGO_INITDB_ROOT_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongodb-root-username
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongodb-root-password
+        - name: MONGO_INITDB_DATABASE
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongodb-database
+        volumeMounts:
+        - name: mongodb-data
+          mountPath: /data/db
+        - name: mongodb-config-volume
+          mountPath: /etc/mongod.conf
+          subPath: mongod.conf
+        - name: mongodb-init
+          mountPath: /docker-entrypoint-initdb.d/init-mongo.js
+          subPath: init-mongo.js
+        - name: mongodb-logs
+          mountPath: /var/log/mongodb
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        livenessProbe:
+          exec:
+            command:
+            - mongosh
+            - --eval
+            - "db.adminCommand('ping')"
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          exec:
+            command:
+            - mongosh
+            - --eval
+            - "db.adminCommand('ping')"
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        startupProbe:
+          exec:
+            command:
+            - mongosh
+            - --eval
+            - "db.adminCommand('ping')"
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 30
+      volumes:
+      - name: mongodb-config-volume
+        configMap:
+          name: mongodb-config
+      - name: mongodb-init
+        configMap:
+          name: mongodb-config
+      - name: mongodb-logs
+        emptyDir: {}
+  volumeClaimTemplates:
+  - metadata:
+      name: mongodb-data
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      storageClassName: "fast-ssd"  # Adjust based on your storage class
+      resources:
+        requests:
+          storage: 20Gi
+---
+# MongoDB Backup CronJob
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: mongodb-backup
+  namespace: sih-health-platform
+spec:
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: mongodb-backup
+            image: mongo:6.0
+            env:
+            - name: MONGO_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: mongodb-root-username
+            - name: MONGO_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: mongodb-root-password
+            - name: MONGO_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: mongodb-database
+            command:
+            - /bin/bash
+            - -c
+            - |
+              DATE=$(date +%Y%m%d_%H%M%S)
+              mongodump --host mongodb-external:27017 \
+                --username $MONGO_USERNAME \
+                --password $MONGO_PASSWORD \
+                --authenticationDatabase admin \
+                --db $MONGO_DATABASE \
+                --out /backup/mongodb_backup_$DATE
+              
+              # Keep only last 7 days of backups
+              find /backup -name "mongodb_backup_*" -type d -mtime +7 -exec rm -rf {} +
+            volumeMounts:
+            - name: backup-storage
+              mountPath: /backup
+          volumes:
+          - name: backup-storage
+            persistentVolumeClaim:
+              claimName: mongodb-backup-pvc
+          restartPolicy: OnFailure
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mongodb-backup-pvc
+  namespace: sih-health-platform
+spec:
+  accessModes:
+  - ReadWriteOnce
+  storageClassName: "standard"  # Adjust based on your storage class
+  resources:
+    requests:
+      storage: 50Gi

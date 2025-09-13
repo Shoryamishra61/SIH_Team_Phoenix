@@ -1,0 +1,15 @@
+19ad1e19607912cd4b77c6e7d5012222
+/**
+ * Global teardown for Jest tests
+ * This file runs once after all tests
+ */
+
+module.exports = async () => {
+  console.log('Global teardown running...');
+
+  // Clean up any resources that might have been created during tests
+  // This is especially important for resources that might persist between test runs
+
+  console.log('Global teardown complete');
+};
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJtb2R1bGUiLCJleHBvcnRzIiwiY29uc29sZSIsImxvZyJdLCJzb3VyY2VzIjpbImdsb2JhbC50ZWFyZG93bi5qcyJdLCJzb3VyY2VzQ29udGVudCI6WyIvKipcbiAqIEdsb2JhbCB0ZWFyZG93biBmb3IgSmVzdCB0ZXN0c1xuICogVGhpcyBmaWxlIHJ1bnMgb25jZSBhZnRlciBhbGwgdGVzdHNcbiAqL1xuXG5tb2R1bGUuZXhwb3J0cyA9IGFzeW5jICgpID0+IHtcbiAgY29uc29sZS5sb2coJ0dsb2JhbCB0ZWFyZG93biBydW5uaW5nLi4uJyk7XG4gIFxuICAvLyBDbGVhbiB1cCBhbnkgcmVzb3VyY2VzIHRoYXQgbWlnaHQgaGF2ZSBiZWVuIGNyZWF0ZWQgZHVyaW5nIHRlc3RzXG4gIC8vIFRoaXMgaXMgZXNwZWNpYWxseSBpbXBvcnRhbnQgZm9yIHJlc291cmNlcyB0aGF0IG1pZ2h0IHBlcnNpc3QgYmV0d2VlbiB0ZXN0IHJ1bnNcbiAgXG4gIGNvbnNvbGUubG9nKCdHbG9iYWwgdGVhcmRvd24gY29tcGxldGUnKTtcbn07Il0sIm1hcHBpbmdzIjoiQUFBQTtBQUNBO0FBQ0E7QUFDQTs7QUFFQUEsTUFBTSxDQUFDQyxPQUFPLEdBQUcsWUFBWTtFQUMzQkMsT0FBTyxDQUFDQyxHQUFHLENBQUMsNEJBQTRCLENBQUM7O0VBRXpDO0VBQ0E7O0VBRUFELE9BQU8sQ0FBQ0MsR0FBRyxDQUFDLDBCQUEwQixDQUFDO0FBQ3pDLENBQUMiLCJpZ25vcmVMaXN0IjpbXX0=

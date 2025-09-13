@@ -1,0 +1,512 @@
+{{- if .Values.rbac.create }}
+# Backend ServiceAccount
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backend
+  {{- with .Values.rbac.backend.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+automountServiceAccountToken: {{ .Values.rbac.backend.automountServiceAccountToken | default true }}
+{{- if .Values.rbac.backend.imagePullSecrets }}
+imagePullSecrets:
+  {{- toYaml .Values.rbac.backend.imagePullSecrets | nindent 2 }}
+{{- end }}
+---
+# Frontend ServiceAccount
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-frontend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+  {{- with .Values.rbac.frontend.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+automountServiceAccountToken: {{ .Values.rbac.frontend.automountServiceAccountToken | default false }}
+{{- if .Values.rbac.frontend.imagePullSecrets }}
+imagePullSecrets:
+  {{- toYaml .Values.rbac.frontend.imagePullSecrets | nindent 2 }}
+{{- end }}
+---
+{{- if .Values.mongodb.enabled }}
+# MongoDB ServiceAccount
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-mongodb
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mongodb
+  {{- with .Values.rbac.mongodb.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+automountServiceAccountToken: {{ .Values.rbac.mongodb.automountServiceAccountToken | default true }}
+{{- if .Values.rbac.mongodb.imagePullSecrets }}
+imagePullSecrets:
+  {{- toYaml .Values.rbac.mongodb.imagePullSecrets | nindent 2 }}
+{{- end }}
+---
+{{- end }}
+{{- if .Values.redis.enabled }}
+# Redis ServiceAccount
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-redis
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis
+  {{- with .Values.rbac.redis.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+automountServiceAccountToken: {{ .Values.rbac.redis.automountServiceAccountToken | default true }}
+{{- if .Values.rbac.redis.imagePullSecrets }}
+imagePullSecrets:
+  {{- toYaml .Values.rbac.redis.imagePullSecrets | nindent 2 }}
+{{- end }}
+---
+{{- end }}
+{{- if .Values.monitoring.enabled }}
+# Monitoring ServiceAccount
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-monitoring
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: monitoring
+  {{- with .Values.rbac.monitoring.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+automountServiceAccountToken: {{ .Values.rbac.monitoring.automountServiceAccountToken | default true }}
+{{- if .Values.rbac.monitoring.imagePullSecrets }}
+imagePullSecrets:
+  {{- toYaml .Values.rbac.monitoring.imagePullSecrets | nindent 2 }}
+{{- end }}
+---
+{{- end }}
+{{- if .Values.backup.enabled }}
+# Backup ServiceAccount
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backup
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backup
+  {{- with .Values.rbac.backup.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+automountServiceAccountToken: {{ .Values.rbac.backup.automountServiceAccountToken | default true }}
+{{- if .Values.rbac.backup.imagePullSecrets }}
+imagePullSecrets:
+  {{- toYaml .Values.rbac.backup.imagePullSecrets | nindent 2 }}
+{{- end }}
+---
+{{- end }}
+
+# Backend Role
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backend
+rules:
+  # Allow reading ConfigMaps and Secrets
+  - apiGroups: [""]
+    resources: ["configmaps", "secrets"]
+    verbs: ["get", "list", "watch"]
+  # Allow reading own pod information for health checks
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+    resourceNames: ["{{ include "sih-health-platform.fullname" . }}-backend-*"]
+  # Allow creating events for logging
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+  {{- if .Values.rbac.backend.additionalRules }}
+  {{- toYaml .Values.rbac.backend.additionalRules | nindent 2 }}
+  {{- end }}
+---
+# Backend RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backend
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "sih-health-platform.fullname" . }}-backend
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-backend
+    namespace: {{ .Release.Namespace }}
+---
+# Frontend Role (minimal permissions)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-frontend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+rules:
+  # Allow reading ConfigMaps for configuration
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list", "watch"]
+  # Allow creating events for logging
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+  {{- if .Values.rbac.frontend.additionalRules }}
+  {{- toYaml .Values.rbac.frontend.additionalRules | nindent 2 }}
+  {{- end }}
+---
+# Frontend RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-frontend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "sih-health-platform.fullname" . }}-frontend
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-frontend
+    namespace: {{ .Release.Namespace }}
+---
+{{- if .Values.mongodb.enabled }}
+# MongoDB Role
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-mongodb
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mongodb
+rules:
+  # Allow reading ConfigMaps and Secrets
+  - apiGroups: [""]
+    resources: ["configmaps", "secrets"]
+    verbs: ["get", "list", "watch"]
+  # Allow reading pod information for replica set discovery
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+  # Allow reading endpoints for service discovery
+  - apiGroups: [""]
+    resources: ["endpoints"]
+    verbs: ["get", "list", "watch"]
+  # Allow creating events for logging
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+  {{- if .Values.rbac.mongodb.additionalRules }}
+  {{- toYaml .Values.rbac.mongodb.additionalRules | nindent 2 }}
+  {{- end }}
+---
+# MongoDB RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-mongodb
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mongodb
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "sih-health-platform.fullname" . }}-mongodb
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-mongodb
+    namespace: {{ .Release.Namespace }}
+---
+{{- end }}
+{{- if .Values.redis.enabled }}
+# Redis Role
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-redis
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis
+rules:
+  # Allow reading ConfigMaps and Secrets
+  - apiGroups: [""]
+    resources: ["configmaps", "secrets"]
+    verbs: ["get", "list", "watch"]
+  # Allow reading pod information for sentinel discovery
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+  # Allow reading endpoints for service discovery
+  - apiGroups: [""]
+    resources: ["endpoints"]
+    verbs: ["get", "list", "watch"]
+  # Allow creating events for logging
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+  {{- if .Values.rbac.redis.additionalRules }}
+  {{- toYaml .Values.rbac.redis.additionalRules | nindent 2 }}
+  {{- end }}
+---
+# Redis RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-redis
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "sih-health-platform.fullname" . }}-redis
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-redis
+    namespace: {{ .Release.Namespace }}
+---
+{{- end }}
+{{- if .Values.monitoring.enabled }}
+# Monitoring ClusterRole (needs cluster-wide permissions)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-monitoring
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: monitoring
+rules:
+  # Allow reading nodes and node metrics
+  - apiGroups: [""]
+    resources: ["nodes", "nodes/proxy", "nodes/metrics"]
+    verbs: ["get", "list", "watch"]
+  # Allow reading pods and services across all namespaces
+  - apiGroups: [""]
+    resources: ["pods", "services", "endpoints"]
+    verbs: ["get", "list", "watch"]
+  # Allow reading ConfigMaps and Secrets
+  - apiGroups: [""]
+    resources: ["configmaps", "secrets"]
+    verbs: ["get", "list", "watch"]
+  # Allow reading ingresses
+  - apiGroups: ["networking.k8s.io", "extensions"]
+    resources: ["ingresses"]
+    verbs: ["get", "list", "watch"]
+  # Allow reading ServiceMonitors and PrometheusRules
+  - apiGroups: ["monitoring.coreos.com"]
+    resources: ["servicemonitors", "prometheusrules", "podmonitors"]
+    verbs: ["get", "list", "watch"]
+  # Allow reading non-resource URLs
+  - nonResourceURLs: ["/metrics", "/metrics/cadvisor"]
+    verbs: ["get"]
+  {{- if .Values.rbac.monitoring.additionalRules }}
+  {{- toYaml .Values.rbac.monitoring.additionalRules | nindent 2 }}
+  {{- end }}
+---
+# Monitoring ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-monitoring
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ include "sih-health-platform.fullname" . }}-monitoring
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-monitoring
+    namespace: {{ .Release.Namespace }}
+---
+{{- end }}
+{{- if .Values.backup.enabled }}
+# Backup Role
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backup
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backup
+rules:
+  # Allow reading ConfigMaps and Secrets
+  - apiGroups: [""]
+    resources: ["configmaps", "secrets"]
+    verbs: ["get", "list", "watch"]
+  # Allow reading pods to find database pods
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+  # Allow executing commands in pods for backup
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create"]
+  # Allow creating events for logging
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+  # Allow managing PVCs for backup storage
+  - apiGroups: [""]
+    resources: ["persistentvolumeclaims"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+  {{- if .Values.rbac.backup.additionalRules }}
+  {{- toYaml .Values.rbac.backup.additionalRules | nindent 2 }}
+  {{- end }}
+---
+# Backup RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backup
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backup
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "sih-health-platform.fullname" . }}-backup
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-backup
+    namespace: {{ .Release.Namespace }}
+---
+{{- end }}
+
+# Pod Security Policy (if enabled)
+{{- if .Values.podSecurityPolicy.enabled }}
+apiVersion: policy/v1beta1
+kind: PodSecurityPolicy
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+spec:
+  privileged: {{ .Values.podSecurityPolicy.privileged | default false }}
+  allowPrivilegeEscalation: {{ .Values.podSecurityPolicy.allowPrivilegeEscalation | default false }}
+  requiredDropCapabilities:
+    - ALL
+  volumes:
+    - 'configMap'
+    - 'emptyDir'
+    - 'projected'
+    - 'secret'
+    - 'downwardAPI'
+    - 'persistentVolumeClaim'
+  hostNetwork: {{ .Values.podSecurityPolicy.hostNetwork | default false }}
+  hostIPC: {{ .Values.podSecurityPolicy.hostIPC | default false }}
+  hostPID: {{ .Values.podSecurityPolicy.hostPID | default false }}
+  runAsUser:
+    rule: 'MustRunAsNonRoot'
+  supplementalGroups:
+    rule: 'MustRunAs'
+    ranges:
+      - min: 1
+        max: 65535
+  fsGroup:
+    rule: 'MustRunAs'
+    ranges:
+      - min: 1
+        max: 65535
+  readOnlyRootFilesystem: {{ .Values.podSecurityPolicy.readOnlyRootFilesystem | default false }}
+---
+# Pod Security Policy Role
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-psp
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+rules:
+  - apiGroups: ['policy']
+    resources: ['podsecuritypolicies']
+    verbs: ['use']
+    resourceNames:
+      - {{ include "sih-health-platform.fullname" . }}
+---
+# Pod Security Policy RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-psp
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "sih-health-platform.fullname" . }}-psp
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-backend
+    namespace: {{ .Release.Namespace }}
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-frontend
+    namespace: {{ .Release.Namespace }}
+  {{- if .Values.mongodb.enabled }}
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-mongodb
+    namespace: {{ .Release.Namespace }}
+  {{- end }}
+  {{- if .Values.redis.enabled }}
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-redis
+    namespace: {{ .Release.Namespace }}
+  {{- end }}
+  {{- if .Values.monitoring.enabled }}
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-monitoring
+    namespace: {{ .Release.Namespace }}
+  {{- end }}
+  {{- if .Values.backup.enabled }}
+  - kind: ServiceAccount
+    name: {{ include "sih-health-platform.fullname" . }}-backup
+    namespace: {{ .Release.Namespace }}
+  {{- end }}
+{{- end }}
+{{- end }}

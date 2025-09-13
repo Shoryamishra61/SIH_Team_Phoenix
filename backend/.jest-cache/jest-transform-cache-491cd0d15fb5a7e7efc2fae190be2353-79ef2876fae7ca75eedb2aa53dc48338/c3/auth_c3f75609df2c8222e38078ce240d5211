@@ -1,0 +1,2329 @@
+c2e66a8e94510ee3a8c53128827f9b46
+/* istanbul ignore next */
+function cov_w6afizfzq() {
+  var path = "C:\\code shit\\SIH_Team_Phoenix\\backend\\src\\middleware\\auth.js";
+  var hash = "5cc98a5c10477045a388465999702c82d372c656";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "C:\\code shit\\SIH_Team_Phoenix\\backend\\src\\middleware\\auth.js",
+    statementMap: {
+      "0": {
+        start: {
+          line: 1,
+          column: 12
+        },
+        end: {
+          line: 1,
+          column: 35
+        }
+      },
+      "1": {
+        start: {
+          line: 2,
+          column: 13
+        },
+        end: {
+          line: 2,
+          column: 41
+        }
+      },
+      "2": {
+        start: {
+          line: 3,
+          column: 15
+        },
+        end: {
+          line: 3,
+          column: 44
+        }
+      },
+      "3": {
+        start: {
+          line: 6,
+          column: 26
+        },
+        end: {
+          line: 71,
+          column: 1
+        }
+      },
+      "4": {
+        start: {
+          line: 7,
+          column: 2
+        },
+        end: {
+          line: 70,
+          column: 3
+        }
+      },
+      "5": {
+        start: {
+          line: 8,
+          column: 23
+        },
+        end: {
+          line: 8,
+          column: 48
+        }
+      },
+      "6": {
+        start: {
+          line: 9,
+          column: 18
+        },
+        end: {
+          line: 9,
+          column: 56
+        }
+      },
+      "7": {
+        start: {
+          line: 11,
+          column: 4
+        },
+        end: {
+          line: 16,
+          column: 5
+        }
+      },
+      "8": {
+        start: {
+          line: 12,
+          column: 6
+        },
+        end: {
+          line: 15,
+          column: 9
+        }
+      },
+      "9": {
+        start: {
+          line: 19,
+          column: 20
+        },
+        end: {
+          line: 19,
+          column: 61
+        }
+      },
+      "10": {
+        start: {
+          line: 21,
+          column: 4
+        },
+        end: {
+          line: 26,
+          column: 5
+        }
+      },
+      "11": {
+        start: {
+          line: 22,
+          column: 6
+        },
+        end: {
+          line: 25,
+          column: 9
+        }
+      },
+      "12": {
+        start: {
+          line: 29,
+          column: 17
+        },
+        end: {
+          line: 29,
+          column: 87
+        }
+      },
+      "13": {
+        start: {
+          line: 30,
+          column: 4
+        },
+        end: {
+          line: 35,
+          column: 5
+        }
+      },
+      "14": {
+        start: {
+          line: 31,
+          column: 6
+        },
+        end: {
+          line: 34,
+          column: 9
+        }
+      },
+      "15": {
+        start: {
+          line: 38,
+          column: 4
+        },
+        end: {
+          line: 43,
+          column: 5
+        }
+      },
+      "16": {
+        start: {
+          line: 39,
+          column: 6
+        },
+        end: {
+          line: 42,
+          column: 9
+        }
+      },
+      "17": {
+        start: {
+          line: 46,
+          column: 4
+        },
+        end: {
+          line: 46,
+          column: 20
+        }
+      },
+      "18": {
+        start: {
+          line: 47,
+          column: 4
+        },
+        end: {
+          line: 47,
+          column: 11
+        }
+      },
+      "19": {
+        start: {
+          line: 50,
+          column: 4
+        },
+        end: {
+          line: 55,
+          column: 5
+        }
+      },
+      "20": {
+        start: {
+          line: 51,
+          column: 6
+        },
+        end: {
+          line: 54,
+          column: 9
+        }
+      },
+      "21": {
+        start: {
+          line: 57,
+          column: 4
+        },
+        end: {
+          line: 63,
+          column: 5
+        }
+      },
+      "22": {
+        start: {
+          line: 58,
+          column: 6
+        },
+        end: {
+          line: 62,
+          column: 9
+        }
+      },
+      "23": {
+        start: {
+          line: 65,
+          column: 4
+        },
+        end: {
+          line: 65,
+          column: 60
+        }
+      },
+      "24": {
+        start: {
+          line: 66,
+          column: 4
+        },
+        end: {
+          line: 69,
+          column: 7
+        }
+      },
+      "25": {
+        start: {
+          line: 74,
+          column: 33
+        },
+        end: {
+          line: 138,
+          column: 1
+        }
+      },
+      "26": {
+        start: {
+          line: 75,
+          column: 2
+        },
+        end: {
+          line: 137,
+          column: 3
+        }
+      },
+      "27": {
+        start: {
+          line: 76,
+          column: 29
+        },
+        end: {
+          line: 76,
+          column: 37
+        }
+      },
+      "28": {
+        start: {
+          line: 78,
+          column: 4
+        },
+        end: {
+          line: 83,
+          column: 5
+        }
+      },
+      "29": {
+        start: {
+          line: 79,
+          column: 6
+        },
+        end: {
+          line: 82,
+          column: 9
+        }
+      },
+      "30": {
+        start: {
+          line: 86,
+          column: 20
+        },
+        end: {
+          line: 86,
+          column: 76
+        }
+      },
+      "31": {
+        start: {
+          line: 88,
+          column: 4
+        },
+        end: {
+          line: 93,
+          column: 5
+        }
+      },
+      "32": {
+        start: {
+          line: 89,
+          column: 6
+        },
+        end: {
+          line: 92,
+          column: 9
+        }
+      },
+      "33": {
+        start: {
+          line: 96,
+          column: 17
+        },
+        end: {
+          line: 96,
+          column: 52
+        }
+      },
+      "34": {
+        start: {
+          line: 97,
+          column: 4
+        },
+        end: {
+          line: 102,
+          column: 5
+        }
+      },
+      "35": {
+        start: {
+          line: 98,
+          column: 6
+        },
+        end: {
+          line: 101,
+          column: 9
+        }
+      },
+      "36": {
+        start: {
+          line: 105,
+          column: 24
+        },
+        end: {
+          line: 105,
+          column: 92
+        }
+      },
+      "37": {
+        start: {
+          line: 105,
+          column: 60
+        },
+        end: {
+          line: 105,
+          column: 91
+        }
+      },
+      "38": {
+        start: {
+          line: 106,
+          column: 4
+        },
+        end: {
+          line: 111,
+          column: 5
+        }
+      },
+      "39": {
+        start: {
+          line: 107,
+          column: 6
+        },
+        end: {
+          line: 110,
+          column: 9
+        }
+      },
+      "40": {
+        start: {
+          line: 113,
+          column: 4
+        },
+        end: {
+          line: 113,
+          column: 20
+        }
+      },
+      "41": {
+        start: {
+          line: 114,
+          column: 4
+        },
+        end: {
+          line: 114,
+          column: 36
+        }
+      },
+      "42": {
+        start: {
+          line: 115,
+          column: 4
+        },
+        end: {
+          line: 115,
+          column: 11
+        }
+      },
+      "43": {
+        start: {
+          line: 118,
+          column: 4
+        },
+        end: {
+          line: 123,
+          column: 5
+        }
+      },
+      "44": {
+        start: {
+          line: 119,
+          column: 6
+        },
+        end: {
+          line: 122,
+          column: 9
+        }
+      },
+      "45": {
+        start: {
+          line: 125,
+          column: 4
+        },
+        end: {
+          line: 130,
+          column: 5
+        }
+      },
+      "46": {
+        start: {
+          line: 126,
+          column: 6
+        },
+        end: {
+          line: 129,
+          column: 9
+        }
+      },
+      "47": {
+        start: {
+          line: 132,
+          column: 4
+        },
+        end: {
+          line: 132,
+          column: 63
+        }
+      },
+      "48": {
+        start: {
+          line: 133,
+          column: 4
+        },
+        end: {
+          line: 136,
+          column: 7
+        }
+      },
+      "49": {
+        start: {
+          line: 141,
+          column: 20
+        },
+        end: {
+          line: 162,
+          column: 1
+        }
+      },
+      "50": {
+        start: {
+          line: 142,
+          column: 2
+        },
+        end: {
+          line: 161,
+          column: 4
+        }
+      },
+      "51": {
+        start: {
+          line: 143,
+          column: 4
+        },
+        end: {
+          line: 148,
+          column: 5
+        }
+      },
+      "52": {
+        start: {
+          line: 144,
+          column: 6
+        },
+        end: {
+          line: 147,
+          column: 9
+        }
+      },
+      "53": {
+        start: {
+          line: 150,
+          column: 21
+        },
+        end: {
+          line: 150,
+          column: 44
+        }
+      },
+      "54": {
+        start: {
+          line: 151,
+          column: 25
+        },
+        end: {
+          line: 151,
+          column: 63
+        }
+      },
+      "55": {
+        start: {
+          line: 153,
+          column: 4
+        },
+        end: {
+          line: 158,
+          column: 5
+        }
+      },
+      "56": {
+        start: {
+          line: 154,
+          column: 6
+        },
+        end: {
+          line: 157,
+          column: 9
+        }
+      },
+      "57": {
+        start: {
+          line: 160,
+          column: 4
+        },
+        end: {
+          line: 160,
+          column: 11
+        }
+      },
+      "58": {
+        start: {
+          line: 165,
+          column: 31
+        },
+        end: {
+          line: 182,
+          column: 1
+        }
+      },
+      "59": {
+        start: {
+          line: 166,
+          column: 2
+        },
+        end: {
+          line: 171,
+          column: 3
+        }
+      },
+      "60": {
+        start: {
+          line: 167,
+          column: 4
+        },
+        end: {
+          line: 170,
+          column: 7
+        }
+      },
+      "61": {
+        start: {
+          line: 173,
+          column: 2
+        },
+        end: {
+          line: 179,
+          column: 3
+        }
+      },
+      "62": {
+        start: {
+          line: 174,
+          column: 4
+        },
+        end: {
+          line: 178,
+          column: 7
+        }
+      },
+      "63": {
+        start: {
+          line: 181,
+          column: 2
+        },
+        end: {
+          line: 181,
+          column: 9
+        }
+      },
+      "64": {
+        start: {
+          line: 185,
+          column: 21
+        },
+        end: {
+          line: 208,
+          column: 1
+        }
+      },
+      "65": {
+        start: {
+          line: 186,
+          column: 2
+        },
+        end: {
+          line: 207,
+          column: 3
+        }
+      },
+      "66": {
+        start: {
+          line: 187,
+          column: 23
+        },
+        end: {
+          line: 187,
+          column: 48
+        }
+      },
+      "67": {
+        start: {
+          line: 188,
+          column: 18
+        },
+        end: {
+          line: 188,
+          column: 56
+        }
+      },
+      "68": {
+        start: {
+          line: 190,
+          column: 4
+        },
+        end: {
+          line: 193,
+          column: 5
+        }
+      },
+      "69": {
+        start: {
+          line: 191,
+          column: 6
+        },
+        end: {
+          line: 191,
+          column: 22
+        }
+      },
+      "70": {
+        start: {
+          line: 192,
+          column: 6
+        },
+        end: {
+          line: 192,
+          column: 20
+        }
+      },
+      "71": {
+        start: {
+          line: 195,
+          column: 20
+        },
+        end: {
+          line: 195,
+          column: 61
+        }
+      },
+      "72": {
+        start: {
+          line: 197,
+          column: 4
+        },
+        end: {
+          line: 200,
+          column: 5
+        }
+      },
+      "73": {
+        start: {
+          line: 198,
+          column: 19
+        },
+        end: {
+          line: 198,
+          column: 89
+        }
+      },
+      "74": {
+        start: {
+          line: 199,
+          column: 6
+        },
+        end: {
+          line: 199,
+          column: 22
+        }
+      },
+      "75": {
+        start: {
+          line: 202,
+          column: 4
+        },
+        end: {
+          line: 202,
+          column: 11
+        }
+      },
+      "76": {
+        start: {
+          line: 205,
+          column: 4
+        },
+        end: {
+          line: 205,
+          column: 20
+        }
+      },
+      "77": {
+        start: {
+          line: 206,
+          column: 4
+        },
+        end: {
+          line: 206,
+          column: 11
+        }
+      },
+      "78": {
+        start: {
+          line: 210,
+          column: 0
+        },
+        end: {
+          line: 216,
+          column: 2
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 6,
+            column: 26
+          },
+          end: {
+            line: 6,
+            column: 27
+          }
+        },
+        loc: {
+          start: {
+            line: 6,
+            column: 52
+          },
+          end: {
+            line: 71,
+            column: 1
+          }
+        },
+        line: 6
+      },
+      "1": {
+        name: "(anonymous_1)",
+        decl: {
+          start: {
+            line: 74,
+            column: 33
+          },
+          end: {
+            line: 74,
+            column: 34
+          }
+        },
+        loc: {
+          start: {
+            line: 74,
+            column: 59
+          },
+          end: {
+            line: 138,
+            column: 1
+          }
+        },
+        line: 74
+      },
+      "2": {
+        name: "(anonymous_2)",
+        decl: {
+          start: {
+            line: 105,
+            column: 48
+          },
+          end: {
+            line: 105,
+            column: 49
+          }
+        },
+        loc: {
+          start: {
+            line: 105,
+            column: 60
+          },
+          end: {
+            line: 105,
+            column: 91
+          }
+        },
+        line: 105
+      },
+      "3": {
+        name: "(anonymous_3)",
+        decl: {
+          start: {
+            line: 141,
+            column: 20
+          },
+          end: {
+            line: 141,
+            column: 21
+          }
+        },
+        loc: {
+          start: {
+            line: 141,
+            column: 31
+          },
+          end: {
+            line: 162,
+            column: 1
+          }
+        },
+        line: 141
+      },
+      "4": {
+        name: "(anonymous_4)",
+        decl: {
+          start: {
+            line: 142,
+            column: 9
+          },
+          end: {
+            line: 142,
+            column: 10
+          }
+        },
+        loc: {
+          start: {
+            line: 142,
+            column: 29
+          },
+          end: {
+            line: 161,
+            column: 3
+          }
+        },
+        line: 142
+      },
+      "5": {
+        name: "(anonymous_5)",
+        decl: {
+          start: {
+            line: 165,
+            column: 31
+          },
+          end: {
+            line: 165,
+            column: 32
+          }
+        },
+        loc: {
+          start: {
+            line: 165,
+            column: 51
+          },
+          end: {
+            line: 182,
+            column: 1
+          }
+        },
+        line: 165
+      },
+      "6": {
+        name: "(anonymous_6)",
+        decl: {
+          start: {
+            line: 185,
+            column: 21
+          },
+          end: {
+            line: 185,
+            column: 22
+          }
+        },
+        loc: {
+          start: {
+            line: 185,
+            column: 47
+          },
+          end: {
+            line: 208,
+            column: 1
+          }
+        },
+        line: 185
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 9,
+            column: 18
+          },
+          end: {
+            line: 9,
+            column: 56
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 9,
+            column: 18
+          },
+          end: {
+            line: 9,
+            column: 28
+          }
+        }, {
+          start: {
+            line: 9,
+            column: 32
+          },
+          end: {
+            line: 9,
+            column: 56
+          }
+        }],
+        line: 9
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 11,
+            column: 4
+          },
+          end: {
+            line: 16,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 11,
+            column: 4
+          },
+          end: {
+            line: 16,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 11
+      },
+      "2": {
+        loc: {
+          start: {
+            line: 21,
+            column: 4
+          },
+          end: {
+            line: 26,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 21,
+            column: 4
+          },
+          end: {
+            line: 26,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 21
+      },
+      "3": {
+        loc: {
+          start: {
+            line: 30,
+            column: 4
+          },
+          end: {
+            line: 35,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 30,
+            column: 4
+          },
+          end: {
+            line: 35,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 30
+      },
+      "4": {
+        loc: {
+          start: {
+            line: 38,
+            column: 4
+          },
+          end: {
+            line: 43,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 38,
+            column: 4
+          },
+          end: {
+            line: 43,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 38
+      },
+      "5": {
+        loc: {
+          start: {
+            line: 38,
+            column: 8
+          },
+          end: {
+            line: 38,
+            column: 57
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 38,
+            column: 8
+          },
+          end: {
+            line: 38,
+            column: 26
+          }
+        }, {
+          start: {
+            line: 38,
+            column: 30
+          },
+          end: {
+            line: 38,
+            column: 57
+          }
+        }],
+        line: 38
+      },
+      "6": {
+        loc: {
+          start: {
+            line: 50,
+            column: 4
+          },
+          end: {
+            line: 55,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 50,
+            column: 4
+          },
+          end: {
+            line: 55,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 50
+      },
+      "7": {
+        loc: {
+          start: {
+            line: 57,
+            column: 4
+          },
+          end: {
+            line: 63,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 57,
+            column: 4
+          },
+          end: {
+            line: 63,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 57
+      },
+      "8": {
+        loc: {
+          start: {
+            line: 78,
+            column: 4
+          },
+          end: {
+            line: 83,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 78,
+            column: 4
+          },
+          end: {
+            line: 83,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 78
+      },
+      "9": {
+        loc: {
+          start: {
+            line: 88,
+            column: 4
+          },
+          end: {
+            line: 93,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 88,
+            column: 4
+          },
+          end: {
+            line: 93,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 88
+      },
+      "10": {
+        loc: {
+          start: {
+            line: 97,
+            column: 4
+          },
+          end: {
+            line: 102,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 97,
+            column: 4
+          },
+          end: {
+            line: 102,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 97
+      },
+      "11": {
+        loc: {
+          start: {
+            line: 106,
+            column: 4
+          },
+          end: {
+            line: 111,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 106,
+            column: 4
+          },
+          end: {
+            line: 111,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 106
+      },
+      "12": {
+        loc: {
+          start: {
+            line: 118,
+            column: 4
+          },
+          end: {
+            line: 123,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 118,
+            column: 4
+          },
+          end: {
+            line: 123,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 118
+      },
+      "13": {
+        loc: {
+          start: {
+            line: 125,
+            column: 4
+          },
+          end: {
+            line: 130,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 125,
+            column: 4
+          },
+          end: {
+            line: 130,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 125
+      },
+      "14": {
+        loc: {
+          start: {
+            line: 143,
+            column: 4
+          },
+          end: {
+            line: 148,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 143,
+            column: 4
+          },
+          end: {
+            line: 148,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 143
+      },
+      "15": {
+        loc: {
+          start: {
+            line: 150,
+            column: 21
+          },
+          end: {
+            line: 150,
+            column: 44
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 150,
+            column: 21
+          },
+          end: {
+            line: 150,
+            column: 34
+          }
+        }, {
+          start: {
+            line: 150,
+            column: 38
+          },
+          end: {
+            line: 150,
+            column: 44
+          }
+        }],
+        line: 150
+      },
+      "16": {
+        loc: {
+          start: {
+            line: 151,
+            column: 25
+          },
+          end: {
+            line: 151,
+            column: 63
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 151,
+            column: 48
+          },
+          end: {
+            line: 151,
+            column: 53
+          }
+        }, {
+          start: {
+            line: 151,
+            column: 56
+          },
+          end: {
+            line: 151,
+            column: 63
+          }
+        }],
+        line: 151
+      },
+      "17": {
+        loc: {
+          start: {
+            line: 153,
+            column: 4
+          },
+          end: {
+            line: 158,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 153,
+            column: 4
+          },
+          end: {
+            line: 158,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 153
+      },
+      "18": {
+        loc: {
+          start: {
+            line: 166,
+            column: 2
+          },
+          end: {
+            line: 171,
+            column: 3
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 166,
+            column: 2
+          },
+          end: {
+            line: 171,
+            column: 3
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 166
+      },
+      "19": {
+        loc: {
+          start: {
+            line: 173,
+            column: 2
+          },
+          end: {
+            line: 179,
+            column: 3
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 173,
+            column: 2
+          },
+          end: {
+            line: 179,
+            column: 3
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 173
+      },
+      "20": {
+        loc: {
+          start: {
+            line: 188,
+            column: 18
+          },
+          end: {
+            line: 188,
+            column: 56
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 188,
+            column: 18
+          },
+          end: {
+            line: 188,
+            column: 28
+          }
+        }, {
+          start: {
+            line: 188,
+            column: 32
+          },
+          end: {
+            line: 188,
+            column: 56
+          }
+        }],
+        line: 188
+      },
+      "21": {
+        loc: {
+          start: {
+            line: 190,
+            column: 4
+          },
+          end: {
+            line: 193,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 190,
+            column: 4
+          },
+          end: {
+            line: 193,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 190
+      },
+      "22": {
+        loc: {
+          start: {
+            line: 197,
+            column: 4
+          },
+          end: {
+            line: 200,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 197,
+            column: 4
+          },
+          end: {
+            line: 200,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 197
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0,
+      "24": 0,
+      "25": 0,
+      "26": 0,
+      "27": 0,
+      "28": 0,
+      "29": 0,
+      "30": 0,
+      "31": 0,
+      "32": 0,
+      "33": 0,
+      "34": 0,
+      "35": 0,
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0,
+      "41": 0,
+      "42": 0,
+      "43": 0,
+      "44": 0,
+      "45": 0,
+      "46": 0,
+      "47": 0,
+      "48": 0,
+      "49": 0,
+      "50": 0,
+      "51": 0,
+      "52": 0,
+      "53": 0,
+      "54": 0,
+      "55": 0,
+      "56": 0,
+      "57": 0,
+      "58": 0,
+      "59": 0,
+      "60": 0,
+      "61": 0,
+      "62": 0,
+      "63": 0,
+      "64": 0,
+      "65": 0,
+      "66": 0,
+      "67": 0,
+      "68": 0,
+      "69": 0,
+      "70": 0,
+      "71": 0,
+      "72": 0,
+      "73": 0,
+      "74": 0,
+      "75": 0,
+      "76": 0,
+      "77": 0,
+      "78": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    b: {
+      "0": [0, 0],
+      "1": [0, 0],
+      "2": [0, 0],
+      "3": [0, 0],
+      "4": [0, 0],
+      "5": [0, 0],
+      "6": [0, 0],
+      "7": [0, 0],
+      "8": [0, 0],
+      "9": [0, 0],
+      "10": [0, 0],
+      "11": [0, 0],
+      "12": [0, 0],
+      "13": [0, 0],
+      "14": [0, 0],
+      "15": [0, 0],
+      "16": [0, 0],
+      "17": [0, 0],
+      "18": [0, 0],
+      "19": [0, 0],
+      "20": [0, 0],
+      "21": [0, 0],
+      "22": [0, 0]
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "5cc98a5c10477045a388465999702c82d372c656"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_w6afizfzq = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_w6afizfzq();
+const jwt =
+/* istanbul ignore next */
+(cov_w6afizfzq().s[0]++, require('jsonwebtoken'));
+const User =
+/* istanbul ignore next */
+(cov_w6afizfzq().s[1]++, require('../models/User.js'));
+const logger =
+/* istanbul ignore next */
+(cov_w6afizfzq().s[2]++, require('../utils/logger.js'));
+
+// Middleware to verify JWT access token
+/* istanbul ignore next */
+cov_w6afizfzq().s[3]++;
+const authenticateToken = async (req, res, next) => {
+  /* istanbul ignore next */
+  cov_w6afizfzq().f[0]++;
+  cov_w6afizfzq().s[4]++;
+  try {
+    const authHeader =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[5]++, req.headers.authorization);
+    const token =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[6]++,
+    /* istanbul ignore next */
+    (cov_w6afizfzq().b[0][0]++, authHeader) &&
+    /* istanbul ignore next */
+    (cov_w6afizfzq().b[0][1]++, authHeader.split(' ')[1])); // Bearer TOKEN
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[7]++;
+    if (!token) {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[1][0]++;
+      cov_w6afizfzq().s[8]++;
+      return res.status(401).json({
+        success: false,
+        message: 'Access token is required'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[1][1]++;
+    }
+
+    // Verify token
+    const decoded =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[9]++, jwt.verify(token, process.env.JWT_SECRET));
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[10]++;
+    if (decoded.type !== 'access') {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[2][0]++;
+      cov_w6afizfzq().s[11]++;
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid token type'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[2][1]++;
+    }
+
+    // Get user from database
+    const user =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[12]++, await User.findById(decoded.userId).select('-password -refreshTokens'));
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[13]++;
+    if (!user) {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[3][0]++;
+      cov_w6afizfzq().s[14]++;
+      return res.status(401).json({
+        success: false,
+        message: 'User not found'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[3][1]++;
+    }
+
+    // Check if account is locked
+    cov_w6afizfzq().s[15]++;
+    if (
+    /* istanbul ignore next */
+    (cov_w6afizfzq().b[5][0]++, user.accountLocked) &&
+    /* istanbul ignore next */
+    (cov_w6afizfzq().b[5][1]++, user.lockUntil > Date.now())) {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[4][0]++;
+      cov_w6afizfzq().s[16]++;
+      return res.status(423).json({
+        success: false,
+        message: 'Account is locked'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[4][1]++;
+    }
+
+    // Attach user to request object
+    cov_w6afizfzq().s[17]++;
+    req.user = user;
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[18]++;
+    next();
+  } catch (error) {
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[19]++;
+    if (error.name === 'JsonWebTokenError') {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[6][0]++;
+      cov_w6afizfzq().s[20]++;
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid access token'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[6][1]++;
+    }
+    cov_w6afizfzq().s[21]++;
+    if (error.name === 'TokenExpiredError') {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[7][0]++;
+      cov_w6afizfzq().s[22]++;
+      return res.status(401).json({
+        success: false,
+        message: 'Access token has expired',
+        code: 'TOKEN_EXPIRED'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[7][1]++;
+    }
+    cov_w6afizfzq().s[23]++;
+    logger.error('Authentication middleware error:', error);
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[24]++;
+    res.status(500).json({
+      success: false,
+      message: 'Internal server error during authentication'
+    });
+  }
+};
+
+// Middleware to verify refresh token
+/* istanbul ignore next */
+cov_w6afizfzq().s[25]++;
+const authenticateRefreshToken = async (req, res, next) => {
+  /* istanbul ignore next */
+  cov_w6afizfzq().f[1]++;
+  cov_w6afizfzq().s[26]++;
+  try {
+    const {
+      refreshToken
+    } =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[27]++, req.body);
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[28]++;
+    if (!refreshToken) {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[8][0]++;
+      cov_w6afizfzq().s[29]++;
+      return res.status(401).json({
+        success: false,
+        message: 'Refresh token is required'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[8][1]++;
+    }
+
+    // Verify refresh token
+    const decoded =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[30]++, jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET));
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[31]++;
+    if (decoded.type !== 'refresh') {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[9][0]++;
+      cov_w6afizfzq().s[32]++;
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid token type'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[9][1]++;
+    }
+
+    // Get user and check if refresh token exists
+    const user =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[33]++, await User.findById(decoded.userId));
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[34]++;
+    if (!user) {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[10][0]++;
+      cov_w6afizfzq().s[35]++;
+      return res.status(401).json({
+        success: false,
+        message: 'User not found'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[10][1]++;
+    }
+
+    // Check if refresh token exists in user's tokens
+    const tokenExists =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[36]++, user.refreshTokens.some(tokenObj => {
+      /* istanbul ignore next */
+      cov_w6afizfzq().f[2]++;
+      cov_w6afizfzq().s[37]++;
+      return tokenObj.token === refreshToken;
+    }));
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[38]++;
+    if (!tokenExists) {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[11][0]++;
+      cov_w6afizfzq().s[39]++;
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid refresh token'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[11][1]++;
+    }
+    cov_w6afizfzq().s[40]++;
+    req.user = user;
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[41]++;
+    req.refreshToken = refreshToken;
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[42]++;
+    next();
+  } catch (error) {
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[43]++;
+    if (error.name === 'JsonWebTokenError') {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[12][0]++;
+      cov_w6afizfzq().s[44]++;
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid refresh token'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[12][1]++;
+    }
+    cov_w6afizfzq().s[45]++;
+    if (error.name === 'TokenExpiredError') {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[13][0]++;
+      cov_w6afizfzq().s[46]++;
+      return res.status(401).json({
+        success: false,
+        message: 'Refresh token has expired'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[13][1]++;
+    }
+    cov_w6afizfzq().s[47]++;
+    logger.error('Refresh token authentication error:', error);
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[48]++;
+    res.status(500).json({
+      success: false,
+      message: 'Internal server error during token refresh'
+    });
+  }
+};
+
+// Middleware to check if user has specific role
+/* istanbul ignore next */
+cov_w6afizfzq().s[49]++;
+const requireRole = roles => {
+  /* istanbul ignore next */
+  cov_w6afizfzq().f[3]++;
+  cov_w6afizfzq().s[50]++;
+  return (req, res, next) => {
+    /* istanbul ignore next */
+    cov_w6afizfzq().f[4]++;
+    cov_w6afizfzq().s[51]++;
+    if (!req.user) {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[14][0]++;
+      cov_w6afizfzq().s[52]++;
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication required'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[14][1]++;
+    }
+    const userRole =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[53]++,
+    /* istanbul ignore next */
+    (cov_w6afizfzq().b[15][0]++, req.user.role) ||
+    /* istanbul ignore next */
+    (cov_w6afizfzq().b[15][1]++, 'user'));
+    const allowedRoles =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[54]++, Array.isArray(roles) ?
+    /* istanbul ignore next */
+    (cov_w6afizfzq().b[16][0]++, roles) :
+    /* istanbul ignore next */
+    (cov_w6afizfzq().b[16][1]++, [roles]));
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[55]++;
+    if (!allowedRoles.includes(userRole)) {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[17][0]++;
+      cov_w6afizfzq().s[56]++;
+      return res.status(403).json({
+        success: false,
+        message: 'Insufficient permissions'
+      });
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[17][1]++;
+    }
+    cov_w6afizfzq().s[57]++;
+    next();
+  };
+};
+
+// Middleware to check if profile is complete
+/* istanbul ignore next */
+cov_w6afizfzq().s[58]++;
+const requireCompleteProfile = (req, res, next) => {
+  /* istanbul ignore next */
+  cov_w6afizfzq().f[5]++;
+  cov_w6afizfzq().s[59]++;
+  if (!req.user) {
+    /* istanbul ignore next */
+    cov_w6afizfzq().b[18][0]++;
+    cov_w6afizfzq().s[60]++;
+    return res.status(401).json({
+      success: false,
+      message: 'Authentication required'
+    });
+  } else
+  /* istanbul ignore next */
+  {
+    cov_w6afizfzq().b[18][1]++;
+  }
+  cov_w6afizfzq().s[61]++;
+  if (!req.user.profile.isProfileComplete) {
+    /* istanbul ignore next */
+    cov_w6afizfzq().b[19][0]++;
+    cov_w6afizfzq().s[62]++;
+    return res.status(400).json({
+      success: false,
+      message: 'Please complete your profile to access this feature',
+      code: 'PROFILE_INCOMPLETE'
+    });
+  } else
+  /* istanbul ignore next */
+  {
+    cov_w6afizfzq().b[19][1]++;
+  }
+  cov_w6afizfzq().s[63]++;
+  next();
+};
+
+// Optional authentication - doesn't fail if no token provided
+/* istanbul ignore next */
+cov_w6afizfzq().s[64]++;
+const optionalAuth = async (req, res, next) => {
+  /* istanbul ignore next */
+  cov_w6afizfzq().f[6]++;
+  cov_w6afizfzq().s[65]++;
+  try {
+    const authHeader =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[66]++, req.headers.authorization);
+    const token =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[67]++,
+    /* istanbul ignore next */
+    (cov_w6afizfzq().b[20][0]++, authHeader) &&
+    /* istanbul ignore next */
+    (cov_w6afizfzq().b[20][1]++, authHeader.split(' ')[1]));
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[68]++;
+    if (!token) {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[21][0]++;
+      cov_w6afizfzq().s[69]++;
+      req.user = null;
+      /* istanbul ignore next */
+      cov_w6afizfzq().s[70]++;
+      return next();
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[21][1]++;
+    }
+    const decoded =
+    /* istanbul ignore next */
+    (cov_w6afizfzq().s[71]++, jwt.verify(token, process.env.JWT_SECRET));
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[72]++;
+    if (decoded.type === 'access') {
+      /* istanbul ignore next */
+      cov_w6afizfzq().b[22][0]++;
+      const user =
+      /* istanbul ignore next */
+      (cov_w6afizfzq().s[73]++, await User.findById(decoded.userId).select('-password -refreshTokens'));
+      /* istanbul ignore next */
+      cov_w6afizfzq().s[74]++;
+      req.user = user;
+    } else
+    /* istanbul ignore next */
+    {
+      cov_w6afizfzq().b[22][1]++;
+    }
+    cov_w6afizfzq().s[75]++;
+    next();
+  } catch (error) {
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[76]++;
+    // If token is invalid, just continue without user
+    req.user = null;
+    /* istanbul ignore next */
+    cov_w6afizfzq().s[77]++;
+    next();
+  }
+};
+/* istanbul ignore next */
+cov_w6afizfzq().s[78]++;
+module.exports = {
+  authenticateToken,
+  authenticateRefreshToken,
+  requireRole,
+  requireCompleteProfile,
+  optionalAuth
+};
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJjb3ZfdzZhZml6ZnpxIiwiYWN0dWFsQ292ZXJhZ2UiLCJqd3QiLCJzIiwicmVxdWlyZSIsIlVzZXIiLCJsb2dnZXIiLCJhdXRoZW50aWNhdGVUb2tlbiIsInJlcSIsInJlcyIsIm5leHQiLCJmIiwiYXV0aEhlYWRlciIsImhlYWRlcnMiLCJhdXRob3JpemF0aW9uIiwidG9rZW4iLCJiIiwic3BsaXQiLCJzdGF0dXMiLCJqc29uIiwic3VjY2VzcyIsIm1lc3NhZ2UiLCJkZWNvZGVkIiwidmVyaWZ5IiwicHJvY2VzcyIsImVudiIsIkpXVF9TRUNSRVQiLCJ0eXBlIiwidXNlciIsImZpbmRCeUlkIiwidXNlcklkIiwic2VsZWN0IiwiYWNjb3VudExvY2tlZCIsImxvY2tVbnRpbCIsIkRhdGUiLCJub3ciLCJlcnJvciIsIm5hbWUiLCJjb2RlIiwiYXV0aGVudGljYXRlUmVmcmVzaFRva2VuIiwicmVmcmVzaFRva2VuIiwiYm9keSIsIkpXVF9SRUZSRVNIX1NFQ1JFVCIsInRva2VuRXhpc3RzIiwicmVmcmVzaFRva2VucyIsInNvbWUiLCJ0b2tlbk9iaiIsInJlcXVpcmVSb2xlIiwicm9sZXMiLCJ1c2VyUm9sZSIsInJvbGUiLCJhbGxvd2VkUm9sZXMiLCJBcnJheSIsImlzQXJyYXkiLCJpbmNsdWRlcyIsInJlcXVpcmVDb21wbGV0ZVByb2ZpbGUiLCJwcm9maWxlIiwiaXNQcm9maWxlQ29tcGxldGUiLCJvcHRpb25hbEF1dGgiLCJtb2R1bGUiLCJleHBvcnRzIl0sInNvdXJjZXMiOlsiYXV0aC5qcyJdLCJzb3VyY2VzQ29udGVudCI6WyJjb25zdCBqd3QgPSByZXF1aXJlKCdqc29ud2VidG9rZW4nKTtcbmNvbnN0IFVzZXIgPSByZXF1aXJlKCcuLi9tb2RlbHMvVXNlci5qcycpO1xuY29uc3QgbG9nZ2VyID0gcmVxdWlyZSgnLi4vdXRpbHMvbG9nZ2VyLmpzJyk7XG5cbi8vIE1pZGRsZXdhcmUgdG8gdmVyaWZ5IEpXVCBhY2Nlc3MgdG9rZW5cbmNvbnN0IGF1dGhlbnRpY2F0ZVRva2VuID0gYXN5bmMgKHJlcSwgcmVzLCBuZXh0KSA9PiB7XG4gIHRyeSB7XG4gICAgY29uc3QgYXV0aEhlYWRlciA9IHJlcS5oZWFkZXJzLmF1dGhvcml6YXRpb247XG4gICAgY29uc3QgdG9rZW4gPSBhdXRoSGVhZGVyICYmIGF1dGhIZWFkZXIuc3BsaXQoJyAnKVsxXTsgLy8gQmVhcmVyIFRPS0VOXG5cbiAgICBpZiAoIXRva2VuKSB7XG4gICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDEpLmpzb24oe1xuICAgICAgICBzdWNjZXNzOiBmYWxzZSxcbiAgICAgICAgbWVzc2FnZTogJ0FjY2VzcyB0b2tlbiBpcyByZXF1aXJlZCdcbiAgICAgIH0pO1xuICAgIH1cblxuICAgIC8vIFZlcmlmeSB0b2tlblxuICAgIGNvbnN0IGRlY29kZWQgPSBqd3QudmVyaWZ5KHRva2VuLCBwcm9jZXNzLmVudi5KV1RfU0VDUkVUKTtcbiAgICBcbiAgICBpZiAoZGVjb2RlZC50eXBlICE9PSAnYWNjZXNzJykge1xuICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAxKS5qc29uKHtcbiAgICAgICAgc3VjY2VzczogZmFsc2UsXG4gICAgICAgIG1lc3NhZ2U6ICdJbnZhbGlkIHRva2VuIHR5cGUnXG4gICAgICB9KTtcbiAgICB9XG5cbiAgICAvLyBHZXQgdXNlciBmcm9tIGRhdGFiYXNlXG4gICAgY29uc3QgdXNlciA9IGF3YWl0IFVzZXIuZmluZEJ5SWQoZGVjb2RlZC51c2VySWQpLnNlbGVjdCgnLXBhc3N3b3JkIC1yZWZyZXNoVG9rZW5zJyk7XG4gICAgaWYgKCF1c2VyKSB7XG4gICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDEpLmpzb24oe1xuICAgICAgICBzdWNjZXNzOiBmYWxzZSxcbiAgICAgICAgbWVzc2FnZTogJ1VzZXIgbm90IGZvdW5kJ1xuICAgICAgfSk7XG4gICAgfVxuXG4gICAgLy8gQ2hlY2sgaWYgYWNjb3VudCBpcyBsb2NrZWRcbiAgICBpZiAodXNlci5hY2NvdW50TG9ja2VkICYmIHVzZXIubG9ja1VudGlsID4gRGF0ZS5ub3coKSkge1xuICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNDIzKS5qc29uKHtcbiAgICAgICAgc3VjY2VzczogZmFsc2UsXG4gICAgICAgIG1lc3NhZ2U6ICdBY2NvdW50IGlzIGxvY2tlZCdcbiAgICAgIH0pO1xuICAgIH1cblxuICAgIC8vIEF0dGFjaCB1c2VyIHRvIHJlcXVlc3Qgb2JqZWN0XG4gICAgcmVxLnVzZXIgPSB1c2VyO1xuICAgIG5leHQoKTtcblxuICB9IGNhdGNoIChlcnJvcikge1xuICAgIGlmIChlcnJvci5uYW1lID09PSAnSnNvbldlYlRva2VuRXJyb3InKSB7XG4gICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDEpLmpzb24oe1xuICAgICAgICBzdWNjZXNzOiBmYWxzZSxcbiAgICAgICAgbWVzc2FnZTogJ0ludmFsaWQgYWNjZXNzIHRva2VuJ1xuICAgICAgfSk7XG4gICAgfVxuICAgIFxuICAgIGlmIChlcnJvci5uYW1lID09PSAnVG9rZW5FeHBpcmVkRXJyb3InKSB7XG4gICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDEpLmpzb24oe1xuICAgICAgICBzdWNjZXNzOiBmYWxzZSxcbiAgICAgICAgbWVzc2FnZTogJ0FjY2VzcyB0b2tlbiBoYXMgZXhwaXJlZCcsXG4gICAgICAgIGNvZGU6ICdUT0tFTl9FWFBJUkVEJ1xuICAgICAgfSk7XG4gICAgfVxuXG4gICAgbG9nZ2VyLmVycm9yKCdBdXRoZW50aWNhdGlvbiBtaWRkbGV3YXJlIGVycm9yOicsIGVycm9yKTtcbiAgICByZXMuc3RhdHVzKDUwMCkuanNvbih7XG4gICAgICBzdWNjZXNzOiBmYWxzZSxcbiAgICAgIG1lc3NhZ2U6ICdJbnRlcm5hbCBzZXJ2ZXIgZXJyb3IgZHVyaW5nIGF1dGhlbnRpY2F0aW9uJ1xuICAgIH0pO1xuICB9XG59O1xuXG4vLyBNaWRkbGV3YXJlIHRvIHZlcmlmeSByZWZyZXNoIHRva2VuXG5jb25zdCBhdXRoZW50aWNhdGVSZWZyZXNoVG9rZW4gPSBhc3luYyAocmVxLCByZXMsIG5leHQpID0+IHtcbiAgdHJ5IHtcbiAgICBjb25zdCB7IHJlZnJlc2hUb2tlbiB9ID0gcmVxLmJvZHk7XG5cbiAgICBpZiAoIXJlZnJlc2hUb2tlbikge1xuICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAxKS5qc29uKHtcbiAgICAgICAgc3VjY2VzczogZmFsc2UsXG4gICAgICAgIG1lc3NhZ2U6ICdSZWZyZXNoIHRva2VuIGlzIHJlcXVpcmVkJ1xuICAgICAgfSk7XG4gICAgfVxuXG4gICAgLy8gVmVyaWZ5IHJlZnJlc2ggdG9rZW5cbiAgICBjb25zdCBkZWNvZGVkID0gand0LnZlcmlmeShyZWZyZXNoVG9rZW4sIHByb2Nlc3MuZW52LkpXVF9SRUZSRVNIX1NFQ1JFVCk7XG4gICAgXG4gICAgaWYgKGRlY29kZWQudHlwZSAhPT0gJ3JlZnJlc2gnKSB7XG4gICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDEpLmpzb24oe1xuICAgICAgICBzdWNjZXNzOiBmYWxzZSxcbiAgICAgICAgbWVzc2FnZTogJ0ludmFsaWQgdG9rZW4gdHlwZSdcbiAgICAgIH0pO1xuICAgIH1cblxuICAgIC8vIEdldCB1c2VyIGFuZCBjaGVjayBpZiByZWZyZXNoIHRva2VuIGV4aXN0c1xuICAgIGNvbnN0IHVzZXIgPSBhd2FpdCBVc2VyLmZpbmRCeUlkKGRlY29kZWQudXNlcklkKTtcbiAgICBpZiAoIXVzZXIpIHtcbiAgICAgIHJldHVybiByZXMuc3RhdHVzKDQwMSkuanNvbih7XG4gICAgICAgIHN1Y2Nlc3M6IGZhbHNlLFxuICAgICAgICBtZXNzYWdlOiAnVXNlciBub3QgZm91bmQnXG4gICAgICB9KTtcbiAgICB9XG5cbiAgICAvLyBDaGVjayBpZiByZWZyZXNoIHRva2VuIGV4aXN0cyBpbiB1c2VyJ3MgdG9rZW5zXG4gICAgY29uc3QgdG9rZW5FeGlzdHMgPSB1c2VyLnJlZnJlc2hUb2tlbnMuc29tZSh0b2tlbk9iaiA9PiB0b2tlbk9iai50b2tlbiA9PT0gcmVmcmVzaFRva2VuKTtcbiAgICBpZiAoIXRva2VuRXhpc3RzKSB7XG4gICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDEpLmpzb24oe1xuICAgICAgICBzdWNjZXNzOiBmYWxzZSxcbiAgICAgICAgbWVzc2FnZTogJ0ludmFsaWQgcmVmcmVzaCB0b2tlbidcbiAgICAgIH0pO1xuICAgIH1cblxuICAgIHJlcS51c2VyID0gdXNlcjtcbiAgICByZXEucmVmcmVzaFRva2VuID0gcmVmcmVzaFRva2VuO1xuICAgIG5leHQoKTtcblxuICB9IGNhdGNoIChlcnJvcikge1xuICAgIGlmIChlcnJvci5uYW1lID09PSAnSnNvbldlYlRva2VuRXJyb3InKSB7XG4gICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDEpLmpzb24oe1xuICAgICAgICBzdWNjZXNzOiBmYWxzZSxcbiAgICAgICAgbWVzc2FnZTogJ0ludmFsaWQgcmVmcmVzaCB0b2tlbidcbiAgICAgIH0pO1xuICAgIH1cbiAgICBcbiAgICBpZiAoZXJyb3IubmFtZSA9PT0gJ1Rva2VuRXhwaXJlZEVycm9yJykge1xuICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAxKS5qc29uKHtcbiAgICAgICAgc3VjY2VzczogZmFsc2UsXG4gICAgICAgIG1lc3NhZ2U6ICdSZWZyZXNoIHRva2VuIGhhcyBleHBpcmVkJ1xuICAgICAgfSk7XG4gICAgfVxuXG4gICAgbG9nZ2VyLmVycm9yKCdSZWZyZXNoIHRva2VuIGF1dGhlbnRpY2F0aW9uIGVycm9yOicsIGVycm9yKTtcbiAgICByZXMuc3RhdHVzKDUwMCkuanNvbih7XG4gICAgICBzdWNjZXNzOiBmYWxzZSxcbiAgICAgIG1lc3NhZ2U6ICdJbnRlcm5hbCBzZXJ2ZXIgZXJyb3IgZHVyaW5nIHRva2VuIHJlZnJlc2gnXG4gICAgfSk7XG4gIH1cbn07XG5cbi8vIE1pZGRsZXdhcmUgdG8gY2hlY2sgaWYgdXNlciBoYXMgc3BlY2lmaWMgcm9sZVxuY29uc3QgcmVxdWlyZVJvbGUgPSAocm9sZXMpID0+IHtcbiAgcmV0dXJuIChyZXEsIHJlcywgbmV4dCkgPT4ge1xuICAgIGlmICghcmVxLnVzZXIpIHtcbiAgICAgIHJldHVybiByZXMuc3RhdHVzKDQwMSkuanNvbih7XG4gICAgICAgIHN1Y2Nlc3M6IGZhbHNlLFxuICAgICAgICBtZXNzYWdlOiAnQXV0aGVudGljYXRpb24gcmVxdWlyZWQnXG4gICAgICB9KTtcbiAgICB9XG5cbiAgICBjb25zdCB1c2VyUm9sZSA9IHJlcS51c2VyLnJvbGUgfHwgJ3VzZXInO1xuICAgIGNvbnN0IGFsbG93ZWRSb2xlcyA9IEFycmF5LmlzQXJyYXkocm9sZXMpID8gcm9sZXMgOiBbcm9sZXNdO1xuXG4gICAgaWYgKCFhbGxvd2VkUm9sZXMuaW5jbHVkZXModXNlclJvbGUpKSB7XG4gICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDMpLmpzb24oe1xuICAgICAgICBzdWNjZXNzOiBmYWxzZSxcbiAgICAgICAgbWVzc2FnZTogJ0luc3VmZmljaWVudCBwZXJtaXNzaW9ucydcbiAgICAgIH0pO1xuICAgIH1cblxuICAgIG5leHQoKTtcbiAgfTtcbn07XG5cbi8vIE1pZGRsZXdhcmUgdG8gY2hlY2sgaWYgcHJvZmlsZSBpcyBjb21wbGV0ZVxuY29uc3QgcmVxdWlyZUNvbXBsZXRlUHJvZmlsZSA9IChyZXEsIHJlcywgbmV4dCkgPT4ge1xuICBpZiAoIXJlcS51c2VyKSB7XG4gICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAxKS5qc29uKHtcbiAgICAgIHN1Y2Nlc3M6IGZhbHNlLFxuICAgICAgbWVzc2FnZTogJ0F1dGhlbnRpY2F0aW9uIHJlcXVpcmVkJ1xuICAgIH0pO1xuICB9XG5cbiAgaWYgKCFyZXEudXNlci5wcm9maWxlLmlzUHJvZmlsZUNvbXBsZXRlKSB7XG4gICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAwKS5qc29uKHtcbiAgICAgIHN1Y2Nlc3M6IGZhbHNlLFxuICAgICAgbWVzc2FnZTogJ1BsZWFzZSBjb21wbGV0ZSB5b3VyIHByb2ZpbGUgdG8gYWNjZXNzIHRoaXMgZmVhdHVyZScsXG4gICAgICBjb2RlOiAnUFJPRklMRV9JTkNPTVBMRVRFJ1xuICAgIH0pO1xuICB9XG5cbiAgbmV4dCgpO1xufTtcblxuLy8gT3B0aW9uYWwgYXV0aGVudGljYXRpb24gLSBkb2Vzbid0IGZhaWwgaWYgbm8gdG9rZW4gcHJvdmlkZWRcbmNvbnN0IG9wdGlvbmFsQXV0aCA9IGFzeW5jIChyZXEsIHJlcywgbmV4dCkgPT4ge1xuICB0cnkge1xuICAgIGNvbnN0IGF1dGhIZWFkZXIgPSByZXEuaGVhZGVycy5hdXRob3JpemF0aW9uO1xuICAgIGNvbnN0IHRva2VuID0gYXV0aEhlYWRlciAmJiBhdXRoSGVhZGVyLnNwbGl0KCcgJylbMV07XG5cbiAgICBpZiAoIXRva2VuKSB7XG4gICAgICByZXEudXNlciA9IG51bGw7XG4gICAgICByZXR1cm4gbmV4dCgpO1xuICAgIH1cblxuICAgIGNvbnN0IGRlY29kZWQgPSBqd3QudmVyaWZ5KHRva2VuLCBwcm9jZXNzLmVudi5KV1RfU0VDUkVUKTtcbiAgICBcbiAgICBpZiAoZGVjb2RlZC50eXBlID09PSAnYWNjZXNzJykge1xuICAgICAgY29uc3QgdXNlciA9IGF3YWl0IFVzZXIuZmluZEJ5SWQoZGVjb2RlZC51c2VySWQpLnNlbGVjdCgnLXBhc3N3b3JkIC1yZWZyZXNoVG9rZW5zJyk7XG4gICAgICByZXEudXNlciA9IHVzZXI7XG4gICAgfVxuXG4gICAgbmV4dCgpO1xuICB9IGNhdGNoIChlcnJvcikge1xuICAgIC8vIElmIHRva2VuIGlzIGludmFsaWQsIGp1c3QgY29udGludWUgd2l0aG91dCB1c2VyXG4gICAgcmVxLnVzZXIgPSBudWxsO1xuICAgIG5leHQoKTtcbiAgfVxufTtcblxubW9kdWxlLmV4cG9ydHMgPSB7XG4gIGF1dGhlbnRpY2F0ZVRva2VuLFxuICBhdXRoZW50aWNhdGVSZWZyZXNoVG9rZW4sXG4gIHJlcXVpcmVSb2xlLFxuICByZXF1aXJlQ29tcGxldGVQcm9maWxlLFxuICBvcHRpb25hbEF1dGhcbn07Il0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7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

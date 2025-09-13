@@ -1,0 +1,237 @@
+1. Get the application URL by running these commands:
+{{- if .Values.ingress.enabled }}
+{{- range $host := .Values.ingress.hosts }}
+  {{- range .paths }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ $host.host }}{{ .path }}
+  {{- end }}
+{{- end }}
+{{- else if contains "NodePort" .Values.frontend.service.type }}
+  export NODE_PORT=$(kubectl get --namespace {{ .Release.Namespace }} -o jsonpath="{.spec.ports[0].nodePort}" services {{ include "sih-health-platform.fullname" . }}-frontend)
+  export NODE_IP=$(kubectl get nodes --namespace {{ .Release.Namespace }} -o jsonpath="{.items[0].status.addresses[0].address}")
+  echo http://$NODE_IP:$NODE_PORT
+{{- else if contains "LoadBalancer" .Values.frontend.service.type }}
+     NOTE: It may take a few minutes for the LoadBalancer IP to be available.
+           You can watch the status of by running 'kubectl get --namespace {{ .Release.Namespace }} svc -w {{ include "sih-health-platform.fullname" . }}-frontend'
+  export SERVICE_IP=$(kubectl get svc --namespace {{ .Release.Namespace }} {{ include "sih-health-platform.fullname" . }}-frontend --template "{{ "{{" }} range (index .status.loadBalancer.ingress 0) {{ "}}" }}{{ "{{" }}.{{ "}}" }}{{ "{{" }} end {{ "}}" }}")
+  echo http://$SERVICE_IP:{{ .Values.frontend.service.port }}
+{{- else if contains "ClusterIP" .Values.frontend.service.type }}
+  export POD_NAME=$(kubectl get pods --namespace {{ .Release.Namespace }} -l "app.kubernetes.io/name={{ include "sih-health-platform.name" . }},app.kubernetes.io/instance={{ .Release.Name }},app.kubernetes.io/component=frontend" -o jsonpath="{.items[0].metadata.name}")
+  export CONTAINER_PORT=$(kubectl get pod --namespace {{ .Release.Namespace }} $POD_NAME -o jsonpath="{.spec.containers[0].ports[0].containerPort}")
+  echo "Visit http://127.0.0.1:8080 to use your application"
+  kubectl --namespace {{ .Release.Namespace }} port-forward $POD_NAME 8080:$CONTAINER_PORT
+{{- end }}
+
+2. Backend API is available at:
+{{- if .Values.ingress.enabled }}
+{{- range $host := .Values.ingress.hosts }}
+  {{- range .paths }}
+  {{- if eq .path "/api" }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ $host.host }}{{ .path }}
+  {{- end }}
+  {{- end }}
+{{- end }}
+{{- else }}
+  kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "sih-health-platform.fullname" . }}-backend {{ .Values.backend.service.port }}:{{ .Values.backend.service.port }}
+  Then access: http://127.0.0.1:{{ .Values.backend.service.port }}/api/v1
+{{- end }}
+
+3. API Documentation is available at:
+{{- if .Values.ingress.enabled }}
+{{- range $host := .Values.ingress.hosts }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ $host.host }}/api/v1/docs
+{{- end }}
+{{- else }}
+  http://127.0.0.1:{{ .Values.backend.service.port }}/api/v1/docs (after port-forwarding)
+{{- end }}
+
+{{- if .Values.monitoring.enabled }}
+4. Monitoring dashboards:
+
+{{- if .Values.monitoring.prometheus.enabled }}
+   Prometheus: 
+{{- if .Values.ingress.enabled }}
+   http{{ if .Values.ingress.tls }}s{{ end }}://{{ (index .Values.ingress.hosts 0).host }}/prometheus
+{{- else }}
+   kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "sih-health-platform.fullname" . }}-prometheus 9090:9090
+   Then access: http://127.0.0.1:9090
+{{- end }}
+{{- end }}
+
+{{- if .Values.monitoring.grafana.enabled }}
+   Grafana:
+{{- if .Values.ingress.enabled }}
+   http{{ if .Values.ingress.tls }}s{{ end }}://{{ (index .Values.ingress.hosts 0).host }}/grafana
+{{- else }}
+   kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "sih-health-platform.fullname" . }}-grafana 3000:3000
+   Then access: http://127.0.0.1:3000
+{{- end }}
+   
+   Default credentials:
+   Username: admin
+   Password: kubectl get secret --namespace {{ .Release.Namespace }} {{ include "sih-health-platform.fullname" . }}-grafana-secret -o jsonpath="{.data.admin-password}" | base64 --decode
+{{- end }}
+
+{{- if .Values.monitoring.jaeger.enabled }}
+   Jaeger Tracing:
+{{- if .Values.ingress.enabled }}
+   http{{ if .Values.ingress.tls }}s{{ end }}://{{ (index .Values.ingress.hosts 0).host }}/jaeger
+{{- else }}
+   kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "sih-health-platform.fullname" . }}-jaeger-query 16686:16686
+   Then access: http://127.0.0.1:16686
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- if .Values.mongodb.enabled }}
+5. Database Information:
+   MongoDB is deployed with the following configuration:
+   - Database: {{ .Values.mongodb.auth.database }}
+   - Username: {{ .Values.mongodb.auth.username }}
+   - Connection: {{ include "sih-health-platform.fullname" . }}-mongodb:{{ .Values.mongodb.service.port }}
+   
+   To connect to MongoDB:
+   kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "sih-health-platform.fullname" . }}-mongodb {{ .Values.mongodb.service.port }}:{{ .Values.mongodb.service.port }}
+   
+   Get MongoDB password:
+   kubectl get secret --namespace {{ .Release.Namespace }} {{ include "sih-health-platform.fullname" . }}-mongodb-secret -o jsonpath="{.data.mongodb-password}" | base64 --decode
+{{- end }}
+
+{{- if .Values.redis.enabled }}
+6. Cache Information:
+   Redis is deployed with the following configuration:
+   - Master: {{ include "sih-health-platform.fullname" . }}-redis-master:{{ .Values.redis.master.service.port }}
+   {{- if .Values.redis.replica.enabled }}
+   - Replica: {{ include "sih-health-platform.fullname" . }}-redis-replica:{{ .Values.redis.replica.service.port }}
+   {{- end }}
+   
+   To connect to Redis:
+   kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "sih-health-platform.fullname" . }}-redis-master {{ .Values.redis.master.service.port }}:{{ .Values.redis.master.service.port }}
+   
+   {{- if .Values.redis.auth.enabled }}
+   Get Redis password:
+   kubectl get secret --namespace {{ .Release.Namespace }} {{ include "sih-health-platform.fullname" . }}-redis-secret -o jsonpath="{.data.redis-password}" | base64 --decode
+   {{- end }}
+{{- end }}
+
+7. Health Checks:
+   Application health: 
+{{- if .Values.ingress.enabled }}
+   http{{ if .Values.ingress.tls }}s{{ end }}://{{ (index .Values.ingress.hosts 0).host }}/health
+{{- else }}
+   kubectl --namespace {{ .Release.Namespace }} get pods -l app.kubernetes.io/instance={{ .Release.Name }}
+{{- end }}
+
+   Backend health: 
+{{- if .Values.ingress.enabled }}
+   http{{ if .Values.ingress.tls }}s{{ end }}://{{ (index .Values.ingress.hosts 0).host }}/api/v1/health
+{{- else }}
+   kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "sih-health-platform.fullname" . }}-backend {{ .Values.backend.service.port }}:{{ .Values.backend.service.port }}
+   curl http://127.0.0.1:{{ .Values.backend.service.port }}/health
+{{- end }}
+
+8. Useful Commands:
+   
+   # Check all pods status
+   kubectl get pods --namespace {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }}
+   
+   # Check services
+   kubectl get svc --namespace {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }}
+   
+   # Check ingress (if enabled)
+   {{- if .Values.ingress.enabled }}
+   kubectl get ingress --namespace {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }}
+   {{- end }}
+   
+   # View logs
+   kubectl logs --namespace {{ .Release.Namespace }} -l app.kubernetes.io/name={{ include "sih-health-platform.name" . }},app.kubernetes.io/component=backend -f
+   kubectl logs --namespace {{ .Release.Namespace }} -l app.kubernetes.io/name={{ include "sih-health-platform.name" . }},app.kubernetes.io/component=frontend -f
+   
+   # Scale deployments
+   kubectl scale --namespace {{ .Release.Namespace }} deployment {{ include "sih-health-platform.fullname" . }}-backend --replicas=3
+   kubectl scale --namespace {{ .Release.Namespace }} deployment {{ include "sih-health-platform.fullname" . }}-frontend --replicas=3
+   
+   {{- if .Values.tests.enabled }}
+   # Run tests
+   helm test {{ .Release.Name }} --namespace {{ .Release.Namespace }}
+   {{- end }}
+
+{{- if .Values.backup.enabled }}
+9. Backup Information:
+   Automated backups are configured with the following schedule:
+   - Schedule: {{ .Values.backup.schedule }}
+   - Retention: {{ .Values.backup.retention.days }} days
+   
+   {{- if .Values.backup.s3.enabled }}
+   - S3 Bucket: {{ .Values.backup.s3.bucket }}
+   {{- end }}
+   {{- if .Values.backup.gcs.enabled }}
+   - GCS Bucket: {{ .Values.backup.gcs.bucket }}
+   {{- end }}
+   {{- if .Values.backup.azure.enabled }}
+   - Azure Container: {{ .Values.backup.azure.container }}
+   {{- end }}
+   
+   To trigger manual backup:
+   kubectl create job --namespace {{ .Release.Namespace }} --from=cronjob/{{ include "sih-health-platform.fullname" . }}-backup manual-backup-$(date +%s)
+   
+   To restore from backup:
+   kubectl apply -f - <<EOF
+   apiVersion: batch/v1
+   kind: Job
+   metadata:
+     name: {{ include "sih-health-platform.fullname" . }}-restore-$(date +%s)
+     namespace: {{ .Release.Namespace }}
+   spec:
+     template:
+       spec:
+         containers:
+         - name: restore
+           image: {{ .Values.backup.image.repository }}:{{ .Values.backup.image.tag }}
+           command: ["/scripts/restore.sh"]
+           env:
+           - name: BACKUP_FILE
+             value: "<backup-file-name>"
+         restartPolicy: OnFailure
+   EOF
+{{- end }}
+
+{{- if .Values.security.networkPolicies.enabled }}
+10. Security:
+    Network policies are enabled to restrict pod-to-pod communication.
+    Only necessary connections are allowed between components.
+{{- end }}
+
+{{- if .Values.ingress.tls }}
+11. TLS/SSL:
+    {{- if .Values.certManager.enabled }}
+    Certificates are automatically managed by cert-manager.
+    {{- else }}
+    Make sure to provide valid TLS certificates in the specified secrets.
+    {{- end }}
+{{- end }}
+
+---
+
+🎉 SIH Health Management Platform has been successfully deployed!
+
+📚 For more information:
+   - Documentation: https://github.com/your-org/sih-health-platform/docs
+   - Issues: https://github.com/your-org/sih-health-platform/issues
+   - Support: support@your-org.com
+
+🔧 Troubleshooting:
+   If you encounter issues, check:
+   1. Pod status: kubectl get pods -n {{ .Release.Namespace }}
+   2. Pod logs: kubectl logs -n {{ .Release.Namespace }} <pod-name>
+   3. Events: kubectl get events -n {{ .Release.Namespace }} --sort-by='.lastTimestamp'
+   4. Resource usage: kubectl top pods -n {{ .Release.Namespace }}
+
+💡 Pro Tips:
+   - Use 'kubectl get all -n {{ .Release.Namespace }}' to see all resources
+   - Monitor resource usage with 'kubectl top nodes' and 'kubectl top pods -n {{ .Release.Namespace }}'
+   - Check HPA status with 'kubectl get hpa -n {{ .Release.Namespace }}'
+   {{- if .Values.monitoring.enabled }}
+   - Use Grafana dashboards for detailed monitoring and alerting
+   {{- end }}
+
+Happy coding! 🚀

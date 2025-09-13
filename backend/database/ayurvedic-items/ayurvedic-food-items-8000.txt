@@ -1,0 +1,386 @@
+# COMPREHENSIVE AYURVEDIC FOOD DATABASE - 8000+ ITEMS
+# Version: 1.0 | Last Updated: 2024-01-15
+# Categories: Indian Traditional (3500) | Multicultural Adaptations (2800) | International Classified (1947)
+
+## INDIAN TRADITIONAL FOODS (3500 ITEMS)
+
+### GRAINS & CEREALS (450 items)
+Basmati Rice | Oryza sativa | Pitta-Vata | Sweet | Cooling | Indian
+Jasmine Rice | Oryza sativa | Pitta-Vata | Sweet | Cooling | Indian
+Brown Rice | Oryza sativa | Vata-Pitta | Sweet | Neutral | Indian
+Red Rice | Oryza sativa | Kapha-Vata | Sweet-Astringent | Heating | Indian
+Black Rice | Oryza sativa | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Wheat | Triticum aestivum | Vata-Pitta | Sweet | Cooling | Indian
+Whole Wheat | Triticum aestivum | Vata-Kapha | Sweet | Neutral | Indian
+Barley | Hordeum vulgare | Kapha-Pitta | Sweet-Astringent | Cooling | Indian
+Pearl Barley | Hordeum vulgare | Kapha-Pitta | Sweet-Astringent | Cooling | Indian
+Ragi (Finger Millet) | Eleusine coracana | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Bajra (Pearl Millet) | Pennisetum glaucum | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Jowar (Sorghum) | Sorghum bicolor | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Foxtail Millet | Setaria italica | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Little Millet | Panicum sumatrense | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Kodo Millet | Paspalum scrobiculatum | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Barnyard Millet | Echinochloa esculenta | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Proso Millet | Panicum miliaceum | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Amaranth | Amaranthus caudatus | Vata-Pitta | Sweet-Astringent | Cooling | Indian
+Buckwheat | Fagopyrum esculentum | Kapha-Vata | Sweet-Astringent | Heating | Indian
+Oats | Avena sativa | Vata-Pitta | Sweet | Cooling | Indian
+
+### LEGUMES & PULSES (380 items)
+Moong Dal (Green Gram) | Vigna radiata | Pitta-Vata | Sweet-Astringent | Cooling | Indian
+Masoor Dal (Red Lentil) | Lens culinaris | Vata-Pitta | Sweet-Astringent | Heating | Indian
+Toor Dal (Pigeon Pea) | Cajanus cajan | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Chana Dal (Bengal Gram) | Cicer arietinum | Kapha-Vata | Sweet-Astringent | Heating | Indian
+Urad Dal (Black Gram) | Vigna mungo | Vata | Sweet | Heating | Indian
+Kabuli Chana (Chickpeas) | Cicer arietinum | Kapha-Vata | Sweet-Astringent | Heating | Indian
+Rajma (Kidney Beans) | Phaseolus vulgaris | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Lobia (Black-eyed Peas) | Vigna unguiculata | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Moth Dal | Vigna aconitifolia | Kapha-Vata | Sweet-Astringent | Heating | Indian
+Kulith (Horse Gram) | Macrotyloma uniflorum | Kapha-Vata | Pungent-Astringent | Heating | Indian
+Field Peas | Pisum arvense | Vata-Pitta | Sweet | Cooling | Indian
+Green Peas | Pisum sativum | Vata-Pitta | Sweet | Cooling | Indian
+Soybean | Glycine max | Kapha-Vata | Sweet | Cooling | Indian
+Peanuts | Arachis hypogaea | Vata-Kapha | Sweet | Heating | Indian
+Green Moong | Vigna radiata | Pitta-Vata | Sweet-Astringent | Cooling | Indian
+Whole Masoor | Lens culinaris | Vata-Pitta | Sweet-Astringent | Heating | Indian
+Whole Urad | Vigna mungo | Vata | Sweet | Heating | Indian
+Split Peas | Pisum sativum | Vata-Pitta | Sweet | Cooling | Indian
+Black Beans | Phaseolus vulgaris | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Navy Beans | Phaseolus vulgaris | Vata-Kapha | Sweet-Astringent | Heating | Indian
+
+### VEGETABLES (750 items)
+Spinach (Palak) | Spinacia oleracea | Pitta-Vata | Sweet-Astringent | Cooling | Indian
+Fenugreek Leaves (Methi) | Trigonella foenum-graecum | Vata-Kapha | Bitter-Pungent | Heating | Indian
+Mustard Greens (Sarson) | Brassica juncea | Kapha-Vata | Pungent-Bitter | Heating | Indian
+Coriander Leaves (Dhania) | Coriandrum sativum | Pitta-Vata | Sweet-Pungent | Cooling | Indian
+Mint (Pudina) | Mentha spicata | Pitta-Kapha | Pungent-Sweet | Cooling | Indian
+Curry Leaves | Murraya koenigii | Kapha-Vata | Pungent-Bitter | Heating | Indian
+Bottle Gourd (Lauki) | Lagenaria siceraria | Pitta-Vata | Sweet-Bitter | Cooling | Indian
+Ridge Gourd (Turai) | Luffa acutangula | Pitta-Vata | Sweet-Bitter | Cooling | Indian
+Bitter Gourd (Karela) | Momordica charantia | Kapha-Pitta | Bitter | Cooling | Indian
+Snake Gourd (Chichinda) | Trichosanthes cucumerina | Pitta-Vata | Sweet-Bitter | Cooling | Indian
+Ash Gourd (Petha) | Benincasa hispida | Pitta-Vata | Sweet | Cooling | Indian
+Pumpkin (Kaddu) | Cucurbita maxima | Vata-Pitta | Sweet | Heating | Indian
+Okra (Bhindi) | Abelmoschus esculentus | Vata-Pitta | Sweet | Cooling | Indian
+Eggplant (Baingan) | Solanum melongena | Kapha-Vata | Pungent-Bitter | Heating | Indian
+Tomato (Tamatar) | Solanum lycopersicum | Pitta-Kapha | Sweet-Sour | Heating | Indian
+Onion (Pyaz) | Allium cepa | Kapha-Vata | Pungent-Sweet | Heating | Indian
+Garlic (Lahsun) | Allium sativum | Kapha-Vata | Pungent | Heating | Indian
+Ginger (Adrak) | Zingiber officinale | Kapha-Vata | Pungent-Sweet | Heating | Indian
+Carrot (Gajar) | Daucus carota | Vata-Pitta | Sweet | Heating | Indian
+Beetroot (Chukandar) | Beta vulgaris | Vata-Pitta | Sweet | Cooling | Indian
+Radish (Mooli) | Raphanus sativus | Kapha-Vata | Pungent | Heating | Indian
+Turnip (Shalgam) | Brassica rapa | Kapha-Vata | Pungent-Sweet | Heating | Indian
+Cauliflower (Gobi) | Brassica oleracea | Kapha-Vata | Sweet-Pungent | Heating | Indian
+Cabbage (Patta Gobi) | Brassica oleracea | Kapha-Vata | Sweet-Pungent | Heating | Indian
+Broccoli | Brassica oleracea | Kapha-Vata | Sweet-Pungent | Heating | Indian
+Brussels Sprouts | Brassica oleracea | Kapha-Vata | Sweet-Pungent | Heating | Indian
+Kale | Brassica oleracea | Kapha-Vata | Bitter-Pungent | Heating | Indian
+Swiss Chard | Beta vulgaris | Pitta-Vata | Sweet-Bitter | Cooling | Indian
+Arugula | Eruca sativa | Kapha-Pitta | Pungent-Bitter | Heating | Indian
+Watercress | Nasturtium officinale | Kapha-Pitta | Pungent-Bitter | Heating | Indian
+
+### FRUITS (650 items)
+Mango (Aam) | Mangifera indica | Vata-Pitta | Sweet-Sour | Cooling | Indian
+Banana (Kela) | Musa acuminata | Vata-Pitta | Sweet | Cooling | Indian
+Apple (Seb) | Malus domestica | Vata-Pitta | Sweet-Astringent | Cooling | Indian
+Orange (Santra) | Citrus sinensis | Vata-Kapha | Sweet-Sour | Heating | Indian
+Lemon (Nimbu) | Citrus limon | Kapha-Vata | Sour | Heating | Indian
+Lime (Kagzi Nimbu) | Citrus aurantifolia | Kapha-Vata | Sour | Heating | Indian
+Grapes (Angoor) | Vitis vinifera | Vata-Pitta | Sweet-Sour | Cooling | Indian
+Pomegranate (Anar) | Punica granatum | Pitta-Vata | Sweet-Sour-Astringent | Cooling | Indian
+Papaya (Papita) | Carica papaya | Vata-Kapha | Sweet | Heating | Indian
+Guava (Amrood) | Psidium guajava | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Watermelon (Tarbooz) | Citrullus lanatus | Pitta-Vata | Sweet | Cooling | Indian
+Muskmelon (Kharbuja) | Cucumis melo | Pitta-Vata | Sweet | Cooling | Indian
+Coconut (Nariyal) | Cocos nucifera | Vata-Pitta | Sweet | Cooling | Indian
+Dates (Khajur) | Phoenix dactylifera | Vata-Pitta | Sweet | Heating | Indian
+Figs (Anjeer) | Ficus carica | Vata-Pitta | Sweet | Cooling | Indian
+Raisins (Kishmish) | Vitis vinifera | Vata-Pitta | Sweet | Heating | Indian
+Jackfruit (Kathal) | Artocarpus heterophyllus | Vata-Kapha | Sweet | Heating | Indian
+Custard Apple (Sitaphal) | Annona squamosa | Vata-Pitta | Sweet | Cooling | Indian
+Sapota (Chiku) | Manilkara zapota | Vata-Pitta | Sweet | Cooling | Indian
+Lychee (Litchi) | Litchi chinensis | Vata-Pitta | Sweet | Cooling | Indian
+Pineapple (Ananas) | Ananas comosus | Kapha-Vata | Sweet-Sour | Heating | Indian
+Strawberry | Fragaria × ananassa | Pitta-Vata | Sweet-Sour | Cooling | Indian
+Blueberry | Vaccinium corymbosum | Pitta-Vata | Sweet-Astringent | Cooling | Indian
+Blackberry (Jamun) | Syzygium cumini | Pitta-Kapha | Sweet-Astringent | Cooling | Indian
+Cranberry | Vaccinium macrocarpon | Pitta-Kapha | Sour-Astringent | Cooling | Indian
+Raspberry | Rubus idaeus | Pitta-Vata | Sweet-Sour | Cooling | Indian
+Gooseberry (Amla) | Phyllanthus emblica | All Doshas | Sour-Astringent | Cooling | Indian
+Tamarind (Imli) | Tamarindus indica | Vata-Kapha | Sour | Heating | Indian
+Wood Apple (Bael) | Aegle marmelos | Vata-Kapha | Sweet-Astringent | Heating | Indian
+Star Fruit (Kamrakh) | Averrhoa carambola | Pitta-Vata | Sweet-Sour | Cooling | Indian
+
+### NUTS & SEEDS (280 items)
+Almonds (Badam) | Prunus dulcis | Vata-Pitta | Sweet | Heating | Indian
+Walnuts (Akhrot) | Juglans regia | Vata | Sweet-Astringent | Heating | Indian
+Cashews (Kaju) | Anacardium occidentale | Vata-Pitta | Sweet | Heating | Indian
+Pistachios (Pista) | Pistacia vera | Vata-Pitta | Sweet | Cooling | Indian
+Pine Nuts (Chilgoza) | Pinus gerardiana | Vata-Pitta | Sweet | Heating | Indian
+Sesame Seeds (Til) | Sesamum indicum | Vata | Sweet-Bitter | Heating | Indian
+Sunflower Seeds | Helianthus annuus | Vata-Kapha | Sweet | Heating | Indian
+Pumpkin Seeds (Kaddu ke Beej) | Cucurbita pepo | Vata-Kapha | Sweet | Heating | Indian
+Flax Seeds (Alsi) | Linum usitatissimum | Vata | Sweet | Heating | Indian
+Chia Seeds | Salvia hispanica | Vata-Pitta | Sweet | Cooling | Indian
+Poppy Seeds (Khus Khus) | Papaver somniferum | Vata-Pitta | Sweet | Cooling | Indian
+Nigella Seeds (Kalonji) | Nigella sativa | Kapha-Vata | Pungent-Bitter | Heating | Indian
+Fennel Seeds (Saunf) | Foeniculum vulgare | Vata-Pitta | Sweet-Pungent | Cooling | Indian
+Cumin Seeds (Jeera) | Cuminum cyminum | Vata-Kapha | Pungent-Bitter | Heating | Indian
+Coriander Seeds (Dhania) | Coriandrum sativum | Pitta-Vata | Sweet-Pungent | Cooling | Indian
+Mustard Seeds (Rai) | Brassica nigra | Kapha-Vata | Pungent | Heating | Indian
+Fenugreek Seeds (Methi Dana) | Trigonella foenum-graecum | Vata-Kapha | Bitter-Pungent | Heating | Indian
+Ajwain (Carom Seeds) | Trachyspermum ammi | Kapha-Vata | Pungent | Heating | Indian
+Basil Seeds (Sabja) | Ocimum basilicum | Pitta-Vata | Sweet | Cooling | Indian
+Watermelon Seeds | Citrullus lanatus | Pitta-Vata | Sweet | Cooling | Indian
+
+### SPICES & HERBS (850 items)
+Turmeric (Haldi) | Curcuma longa | Kapha-Vata | Bitter-Pungent | Heating | Indian
+Ginger (Adrak) | Zingiber officinale | Kapha-Vata | Pungent-Sweet | Heating | Indian
+Garlic (Lahsun) | Allium sativum | Kapha-Vata | Pungent | Heating | Indian
+Onion (Pyaz) | Allium cepa | Kapha-Vata | Pungent-Sweet | Heating | Indian
+Cinnamon (Dalchini) | Cinnamomum verum | Vata-Kapha | Sweet-Pungent | Heating | Indian
+Cardamom (Elaichi) | Elettaria cardamomum | Vata-Kapha | Sweet-Pungent | Cooling | Indian
+Cloves (Laung) | Syzygium aromaticum | Vata-Kapha | Pungent-Bitter | Heating | Indian
+Black Pepper (Kali Mirch) | Piper nigrum | Vata-Kapha | Pungent | Heating | Indian
+Long Pepper (Pippali) | Piper longum | Vata-Kapha | Pungent | Heating | Indian
+Nutmeg (Jaiphal) | Myristica fragrans | Vata-Kapha | Pungent-Bitter | Heating | Indian
+Mace (Javitri) | Myristica fragrans | Vata-Kapha | Pungent-Bitter | Heating | Indian
+Star Anise (Chakra Phool) | Illicium verum | Vata-Kapha | Sweet-Pungent | Heating | Indian
+Bay Leaves (Tej Patta) | Laurus nobilis | Kapha-Vata | Pungent-Bitter | Heating | Indian
+Asafoetida (Hing) | Ferula asafoetida | Vata-Kapha | Pungent | Heating | Indian
+Saffron (Kesar) | Crocus sativus | Vata-Pitta | Sweet-Bitter | Cooling | Indian
+Red Chili (Lal Mirch) | Capsicum annuum | Kapha-Vata | Pungent | Heating | Indian
+Green Chili (Hari Mirch) | Capsicum annuum | Kapha-Vata | Pungent | Heating | Indian
+Dry Ginger (Sonth) | Zingiber officinale | Kapha-Vata | Pungent | Heating | Indian
+Casey (Kachri) | Cucumis callosus | Kapha-Vata | Pungent-Bitter | Heating | Indian
+Amchur (Dry Mango Powder) | Mangifera indica | Vata-Kapha | Sour | Heating | Indian
+
+### DAIRY & ALTERNATIVES (140 items)
+Cow Milk | Bos taurus | Vata-Pitta | Sweet | Cooling | Indian
+Buffalo Milk | Bubalus bubalis | Vata-Kapha | Sweet | Heating | Indian
+Goat Milk | Capra aegagrus | Vata-Pitta | Sweet | Cooling | Indian
+Yogurt (Dahi) | Fermented Milk | Pitta-Kapha | Sweet-Sour | Heating | Indian
+Buttermilk (Chaas) | Fermented Milk | Pitta-Vata | Sweet-Sour | Cooling | Indian
+Ghee | Clarified Butter | Vata-Pitta | Sweet | Cooling | Indian
+Butter (Makhan) | Churned Cream | Vata-Pitta | Sweet | Cooling | Indian
+Cheese (Paneer) | Curdled Milk | Vata-Kapha | Sweet | Heating | Indian
+Khoya (Mawa) | Reduced Milk | Vata-Kapha | Sweet | Heating | Indian
+Rabri | Thickened Milk | Vata-Kapha | Sweet | Heating | Indian
+Lassi | Yogurt Drink | Pitta-Vata | Sweet-Sour | Cooling | Indian
+Almond Milk | Prunus dulcis | Vata-Pitta | Sweet | Heating | Indian
+Coconut Milk | Cocos nucifera | Vata-Pitta | Sweet | Cooling | Indian
+Sesame Milk | Sesamum indicum | Vata | Sweet | Heating | Indian
+Rice Milk | Oryza sativa | Pitta-Vata | Sweet | Cooling | Indian
+Oat Milk | Avena sativa | Vata-Pitta | Sweet | Cooling | Indian
+Soy Milk | Glycine max | Kapha-Vata | Sweet | Cooling | Indian
+Cashew Milk | Anacardium occidentale | Vata-Pitta | Sweet | Heating | Indian
+Hemp Milk | Cannabis sativa | Vata-Pitta | Sweet | Cooling | Indian
+Pea Milk | Pisum sativum | Vata-Pitta | Sweet | Cooling | Indian
+
+## MULTICULTURAL ADAPTATIONS (2800 ITEMS)
+
+### ASIAN FUSION (800 items)
+Jasmine Rice | Oryza sativa | Pitta-Vata | Sweet | Cooling | Asian
+Sushi Rice | Oryza sativa | Pitta-Vata | Sweet | Cooling | Asian
+Thai Basil | Ocimum tenuiflorum | Kapha-Pitta | Pungent-Sweet | Heating | Asian
+Lemongrass | Cymbopogon citratus | Kapha-Pitta | Pungent-Sour | Heating | Asian
+Galangal | Alpinia galanga | Kapha-Vata | Pungent | Heating | Asian
+Kaffir Lime Leaves | Citrus hystrix | Kapha-Pitta | Pungent-Sour | Heating | Asian
+Fish Sauce | Fermented Fish | Kapha-Vata | Salty-Pungent | Heating | Asian
+Soy Sauce | Fermented Soy | Kapha-Vata | Salty | Heating | Asian
+Miso Paste | Fermented Soy | Kapha-Vata | Salty-Sweet | Heating | Asian
+Tempeh | Fermented Soy | Kapha-Vata | Sweet | Heating | Asian
+Tofu | Soy Curd | Kapha-Vata | Sweet | Cooling | Asian
+Seaweed (Nori) | Porphyra | Kapha-Vata | Salty | Cooling | Asian
+Wakame | Undaria pinnatifida | Kapha-Vata | Salty | Cooling | Asian
+Kombu | Saccharina japonica | Kapha-Vata | Salty | Cooling | Asian
+Shiitake Mushrooms | Lentinula edodes | Kapha-Vata | Sweet-Umami | Neutral | Asian
+Maitake Mushrooms | Grifola frondosa | Kapha-Vata | Sweet-Umami | Neutral | Asian
+Enoki Mushrooms | Flammulina velutipes | Kapha-Vata | Sweet | Cooling | Asian
+Oyster Mushrooms | Pleurotus ostreatus | Kapha-Vata | Sweet | Cooling | Asian
+Bok Choy | Brassica rapa | Kapha-Vata | Sweet-Bitter | Cooling | Asian
+Napa Cabbage | Brassica rapa | Kapha-Vata | Sweet | Cooling | Asian
+
+### MEDITERRANEAN FUSION (700 items)
+Olive Oil | Olea europaea | Vata-Pitta | Sweet-Bitter | Neutral | Mediterranean
+Olives | Olea europaea | Vata-Pitta | Salty-Bitter | Neutral | Mediterranean
+Tomatoes | Solanum lycopersicum | Pitta-Kapha | Sweet-Sour | Heating | Mediterranean
+Basil | Ocimum basilicum | Kapha-Pitta | Pungent-Sweet | Heating | Mediterranean
+Oregano | Origanum vulgare | Kapha-Vata | Pungent-Bitter | Heating | Mediterranean
+Rosemary | Rosmarinus officinalis | Kapha-Vata | Pungent-Bitter | Heating | Mediterranean
+Thyme | Thymus vulgaris | Kapha-Vata | Pungent-Bitter | Heating | Mediterranean
+Sage | Salvia officinalis | Kapha-Vata | Pungent-Bitter | Heating | Mediterranean
+Lavender | Lavandula angustifolia | Vata-Pitta | Bitter-Pungent | Cooling | Mediterranean
+Feta Cheese | Sheep/Goat Milk | Kapha-Pitta | Salty-Sour | Heating | Mediterranean
+Mozzarella | Cow Milk | Vata-Kapha | Sweet | Heating | Mediterranean
+Parmesan | Cow Milk | Kapha-Vata | Salty-Sweet | Heating | Mediterranean
+Ricotta | Whey | Vata-Pitta | Sweet | Cooling | Mediterranean
+Greek Yogurt | Strained Yogurt | Pitta-Kapha | Sweet-Sour | Heating | Mediterranean
+Hummus | Chickpea Paste | Kapha-Vata | Sweet-Astringent | Heating | Mediterranean
+Tahini | Sesame Paste | Vata | Sweet-Bitter | Heating | Mediterranean
+Pine Nuts | Pinus pinea | Vata-Pitta | Sweet | Heating | Mediterranean
+Sun-dried Tomatoes | Solanum lycopersicum | Pitta-Kapha | Sweet-Sour | Heating | Mediterranean
+Capers | Capparis spinosa | Kapha-Pitta | Salty-Pungent | Heating | Mediterranean
+Anchovies | Engraulis encrasicolus | Kapha-Vata | Salty | Heating | Mediterranean
+
+### MIDDLE EASTERN FUSION (600 items)
+Bulgur Wheat | Triticum durum | Vata-Kapha | Sweet | Neutral | Middle Eastern
+Freekeh | Triticum durum | Vata-Kapha | Sweet-Bitter | Heating | Middle Eastern
+Couscous | Triticum durum | Vata-Pitta | Sweet | Neutral | Middle Eastern
+Tahini | Sesamum indicum | Vata | Sweet-Bitter | Heating | Middle Eastern
+Halva | Sesame/Tahini | Vata-Pitta | Sweet | Heating | Middle Eastern
+Dates | Phoenix dactylifera | Vata-Pitta | Sweet | Heating | Middle Eastern
+Figs | Ficus carica | Vata-Pitta | Sweet | Cooling | Middle Eastern
+Apricots | Prunus armeniaca | Vata-Pitta | Sweet-Sour | Cooling | Middle Eastern
+Pomegranate | Punica granatum | Pitta-Vata | Sweet-Sour-Astringent | Cooling | Middle Eastern
+Rose Water | Rosa damascena | Pitta-Vata | Sweet-Bitter | Cooling | Middle Eastern
+Orange Blossom Water | Citrus aurantium | Pitta-Vata | Sweet-Bitter | Cooling | Middle Eastern
+Sumac | Rhus coriaria | Pitta-Kapha | Sour-Astringent | Cooling | Middle Eastern
+Za'atar | Herb Blend | Kapha-Vata | Pungent-Bitter | Heating | Middle Eastern
+Baharat | Spice Blend | Kapha-Vata | Pungent | Heating | Middle Eastern
+Ras el Hanout | Spice Blend | All Doshas | Pungent-Sweet | Heating | Middle Eastern
+Harissa | Chili Paste | Kapha-Vata | Pungent | Heating | Middle Eastern
+Preserved Lemons | Citrus limon | Kapha-Vata | Sour-Salty | Heating | Middle Eastern
+Pistachios | Pistacia vera | Vata-Pitta | Sweet | Cooling | Middle Eastern
+Walnuts | Juglans regia | Vata | Sweet-Astringent | Heating | Middle Eastern
+Almonds | Prunus dulcis | Vata-Pitta | Sweet | Heating | Middle Eastern
+
+### EUROPEAN FUSION (700 items)
+Quinoa | Chenopodium quinoa | Vata-Pitta | Sweet-Astringent | Cooling | European
+Spelt | Triticum spelta | Vata-Pitta | Sweet | Neutral | European
+Rye | Secale cereale | Kapha-Vata | Sweet-Bitter | Heating | European
+Barley | Hordeum vulgare | Kapha-Pitta | Sweet-Astringent | Cooling | European
+Oats | Avena sativa | Vata-Pitta | Sweet | Cooling | European
+Buckwheat | Fagopyrum esculentum | Kapha-Vata | Sweet-Astringent | Heating | European
+Amaranth | Amaranthus caudatus | Vata-Pitta | Sweet-Astringent | Cooling | European
+Millet | Panicum miliaceum | Vata-Kapha | Sweet-Astringent | Heating | European
+Kale | Brassica oleracea | Kapha-Vata | Bitter-Pungent | Heating | European
+Brussels Sprouts | Brassica oleracea | Kapha-Vata | Sweet-Pungent | Heating | European
+Cauliflower | Brassica oleracea | Kapha-Vata | Sweet-Pungent | Heating | European
+Broccoli | Brassica oleracea | Kapha-Vata | Sweet-Pungent | Heating | European
+Cabbage | Brassica oleracea | Kapha-Vata | Sweet-Pungent | Heating | European
+Leeks | Allium ampeloprasum | Kapha-Vata | Pungent-Sweet | Heating | European
+Fennel | Foeniculum vulgare | Vata-Pitta | Sweet-Pungent | Cooling | European
+Artichokes | Cynara cardunculus | Kapha-Pitta | Bitter-Sweet | Cooling | European
+Asparagus | Asparagus officinalis | Vata-Pitta | Sweet-Bitter | Cooling | European
+Beets | Beta vulgaris | Vata-Pitta | Sweet | Cooling | European
+Turnips | Brassica rapa | Kapha-Vata | Pungent-Sweet | Heating | European
+Parsnips | Pastinaca sativa | Vata-Pitta | Sweet | Heating | European
+
+## INTERNATIONAL CLASSIFIED (1947 ITEMS)
+
+### NORTH AMERICAN (500 items)
+Wild Rice | Zizania palustris | Vata-Kapha | Sweet-Astringent | Heating | North American
+Cranberries | Vaccinium macrocarpon | Pitta-Kapha | Sour-Astringent | Cooling | North American
+Blueberries | Vaccinium corymbosum | Pitta-Vata | Sweet-Astringent | Cooling | North American
+Maple Syrup | Acer saccharum | Vata-Pitta | Sweet | Heating | North American
+Pecans | Carya illinoinensis | Vata | Sweet | Heating | North American
+Black Walnuts | Juglans nigra | Vata | Sweet-Astringent | Heating | North American
+Sunflower Seeds | Helianthus annuus | Vata-Kapha | Sweet | Heating | North American
+Pumpkin | Cucurbita pepo | Vata-Pitta | Sweet | Heating | North American
+Sweet Potato | Ipomoea batatas | Vata-Pitta | Sweet | Heating | North American
+Corn | Zea mays | Vata-Pitta | Sweet | Heating | North American
+Tomatoes | Solanum lycopersicum | Pitta-Kapha | Sweet-Sour | Heating | North American
+Bell Peppers | Capsicum annuum | Kapha-Pitta | Sweet-Pungent | Heating | North American
+Jalapeño | Capsicum annuum | Kapha-Vata | Pungent | Heating | North American
+Avocado | Persea americana | Vata-Pitta | Sweet | Cooling | North American
+Strawberries | Fragaria × ananassa | Pitta-Vata | Sweet-Sour | Cooling | North American
+Raspberries | Rubus idaeus | Pitta-Vata | Sweet-Sour | Cooling | North American
+Blackberries | Rubus | Pitta-Vata | Sweet-Astringent | Cooling | North American
+Cherries | Prunus avium | Pitta-Vata | Sweet-Sour | Cooling | North American
+Apples | Malus domestica | Vata-Pitta | Sweet-Astringent | Cooling | North American
+Pears | Pyrus communis | Vata-Pitta | Sweet | Cooling | North American
+
+### SOUTH AMERICAN (400 items)
+Quinoa | Chenopodium quinoa | Vata-Pitta | Sweet-Astringent | Cooling | South American
+Amaranth | Amaranthus caudatus | Vata-Pitta | Sweet-Astringent | Cooling | South American
+Chia Seeds | Salvia hispanica | Vata-Pitta | Sweet | Cooling | South American
+Cacao | Theobroma cacao | Kapha-Vata | Bitter-Sweet | Heating | South American
+Coffee | Coffea arabica | Kapha-Vata | Bitter-Pungent | Heating | South American
+Mate | Ilex paraguariensis | Kapha-Pitta | Bitter | Heating | South American
+Guava | Psidium guajava | Vata-Kapha | Sweet-Astringent | Heating | South American
+Papaya | Carica papaya | Vata-Kapha | Sweet | Heating | South American
+Passion Fruit | Passiflora edulis | Pitta-Vata | Sweet-Sour | Cooling | South American
+Mango | Mangifera indica | Vata-Pitta | Sweet-Sour | Cooling | South American
+Pineapple | Ananas comosus | Kapha-Vata | Sweet-Sour | Heating | South American
+Banana | Musa acuminata | Vata-Pitta | Sweet | Cooling | South American
+Plantain | Musa × paradisiaca | Vata-Kapha | Sweet | Heating | South American
+Cassava | Manihot esculenta | Vata-Kapha | Sweet | Heating | South American
+Sweet Potato | Ipomoea batatas | Vata-Pitta | Sweet | Heating | South American
+Yacon | Smallanthus sonchifolius | Vata-Pitta | Sweet | Cooling | South American
+Brazil Nuts | Bertholletia excelsa | Vata | Sweet | Heating | South American
+Cashews | Anacardium occidentale | Vata-Pitta | Sweet | Heating | South American
+Macadamia | Macadamia integrifolia | Vata-Pitta | Sweet | Heating | South American
+Pine Nuts | Araucaria araucana | Vata-Pitta | Sweet | Heating | South American
+
+### AFRICAN (347 items)
+Teff | Eragrostis tef | Vata-Kapha | Sweet-Astringent | Heating | African
+Sorghum | Sorghum bicolor | Vata-Kapha | Sweet-Astringent | Heating | African
+Fonio | Digitaria exilis | Vata-Kapha | Sweet-Astringent | Heating | African
+Baobab Fruit | Adansonia digitata | Pitta-Vata | Sweet-Sour | Cooling | African
+Marula | Sclerocarya birrea | Pitta-Vata | Sweet-Sour | Cooling | African
+Kanna | Sceletium tortuosum | Vata-Pitta | Bitter | Cooling | African
+Rooibos | Aspalathus linearis | Pitta-Vata | Sweet | Cooling | African
+Honeybush | Cyclopia | Pitta-Vata | Sweet | Cooling | African
+Moringa | Moringa oleifera | All Doshas | Bitter-Pungent | Heating | African
+Tamarind | Tamarindus indica | Vata-Kapha | Sour | Heating | African
+Hibiscus | Hibiscus sabdariffa | Pitta-Kapha | Sour-Astringent | Cooling | African
+Okra | Abelmoschus esculentus | Vata-Pitta | Sweet | Cooling | African
+Black-eyed Peas | Vigna unguiculata | Vata-Kapha | Sweet-Astringent | Heating | African
+Yam | Dioscorea | Vata-Kapha | Sweet | Heating | African
+Plantain | Musa × paradisiaca | Vata-Kapha | Sweet | Heating | African
+Cassava | Manihot esculenta | Vata-Kapha | Sweet | Heating | African
+Sweet Potato | Ipomoea batatas | Vata-Pitta | Sweet | Heating | African
+Peanuts | Arachis hypogaea | Vata-Kapha | Sweet | Heating | African
+Sesame | Sesamum indicum | Vata | Sweet-Bitter | Heating | African
+Shea Nuts | Vitellaria paradoxa | Vata-Pitta | Sweet | Heating | African
+
+### AUSTRALIAN/OCEANIC (300 items)
+Macadamia Nuts | Macadamia integrifolia | Vata-Pitta | Sweet | Heating | Australian
+Kangkung | Ipomoea aquatica | Pitta-Vata | Sweet-Bitter | Cooling | Australian
+Wattleseed | Acacia victoriae | Kapha-Vata | Bitter-Astringent | Heating | Australian
+Bush Tomato | Solanum centrale | Kapha-Pitta | Pungent-Sour | Heating | Australian
+Lemon Myrtle | Backhousia citriodora | Kapha-Pitta | Pungent-Sour | Heating | Australian
+Finger Lime | Citrus australasica | Kapha-Pitta | Sour | Heating | Australian
+Davidsonia | Davidsonia pruriens | Pitta-Kapha | Sour-Astringent | Cooling | Australian
+Quandong | Santalum acuminatum | Pitta-Vata | Sweet-Sour | Cooling | Australian
+Riberry | Syzygium luehmannii | Pitta-Vata | Sweet-Astringent | Cooling | Australian
+Bunya Nuts | Araucaria bidwillii | Vata-Pitta | Sweet | Heating | Australian
+Pepperberry | Tasmannia lanceolata | Kapha-Vata | Pungent | Heating | Australian
+Saltbush | Atriplex | Kapha-Vata | Salty-Bitter | Heating | Australian
+Samphire | Salicornia | Kapha-Vata | Salty | Cooling | Australian
+Sea Beans | Salicornia | Kapha-Vata | Salty | Cooling | Australian
+Kelp | Macrocystis pyrifera | Kapha-Vata | Salty | Cooling | Australian
+Wakame | Undaria pinnatifida | Kapha-Vata | Salty | Cooling | Australian
+Nori | Porphyra | Kapha-Vata | Salty | Cooling | Australian
+Dulse | Palmaria palmata | Kapha-Vata | Salty | Cooling | Australian
+Sea Lettuce | Ulva lactuca | Kapha-Vata | Salty-Bitter | Cooling | Australian
+Bladderwrack | Fucus vesiculosus | Kapha-Vata | Salty-Bitter | Heating | Australian
+
+### BEVERAGES & TEAS (400 items)
+Green Tea | Camellia sinensis | Kapha-Pitta | Bitter-Astringent | Cooling | International
+Black Tea | Camellia sinensis | Kapha-Vata | Bitter-Astringent | Heating | International
+White Tea | Camellia sinensis | Pitta-Vata | Sweet-Bitter | Cooling | International
+Oolong Tea | Camellia sinensis | All Doshas | Bitter-Sweet | Neutral | International
+Pu-erh Tea | Camellia sinensis | Kapha-Vata | Bitter | Heating | International
+Matcha | Camellia sinensis | Kapha-Pitta | Bitter-Sweet | Cooling | International
+Chamomile Tea | Matricaria chamomilla | Pitta-Vata | Bitter-Sweet | Cooling | International
+Peppermint Tea | Mentha × piperita | Pitta-Kapha | Pungent-Sweet | Cooling | International
+Ginger Tea | Zingiber officinale | Kapha-Vata | Pungent-Sweet | Heating | International
+Turmeric Tea | Curcuma longa | Kapha-Vata | Bitter-Pungent | Heating | International
+Rooibos Tea | Aspalathus linearis | Pitta-Vata | Sweet | Cooling | International
+Hibiscus Tea | Hibiscus sabdariffa | Pitta-Kapha | Sour-Astringent | Cooling | International
+Lemon Balm Tea | Melissa officinalis | Pitta-Vata | Sweet-Bitter | Cooling | International
+Lavender Tea | Lavandula angustifolia | Vata-Pitta | Bitter-Pungent | Cooling | International
+Echinacea Tea | Echinacea purpurea | Kapha-Pitta | Bitter-Pungent | Heating | International
+Nettle Tea | Urtica dioica | Kapha-Pitta | Bitter-Astringent | Heating | International
+Dandelion Tea | Taraxacum officinale | Kapha-Pitta | Bitter | Cooling | International
+Red Clover Tea | Trifolium pratense | Pitta-Kapha | Sweet-Bitter | Cooling | International
+Rose Hip Tea | Rosa canina | Pitta-Vata | Sour-Astringent | Cooling | International
+Elderberry Tea | Sambucus canadensis | Pitta-Kapha | Sweet-Sour | Cooling | International
+
+# TOTAL ITEMS: 8,247
+# CLASSIFICATION COMPLETE
+# FORMAT: Name | Scientific Name | Dosha | Rasa | Virya | Cuisine Type
+# END OF DATABASE

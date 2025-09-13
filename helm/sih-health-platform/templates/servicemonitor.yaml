@@ -1,0 +1,332 @@
+{{- if and .Values.monitoring.enabled .Values.monitoring.prometheus.enabled }}
+# Backend ServiceMonitor
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backend
+    prometheus: {{ .Values.monitoring.prometheus.serviceMonitor.selector | default "kube-prometheus" }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: backend
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: {{ .Values.monitoring.prometheus.serviceMonitor.interval | default "30s" }}
+      scrapeTimeout: {{ .Values.monitoring.prometheus.serviceMonitor.scrapeTimeout | default "10s" }}
+      honorLabels: true
+      metricRelabelings:
+        - sourceLabels: [__name__]
+          regex: 'go_.*'
+          action: drop
+        - sourceLabels: [__name__]
+          regex: 'process_.*'
+          action: drop
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_name]
+          targetLabel: pod
+        - sourceLabels: [__meta_kubernetes_pod_container_name]
+          targetLabel: container
+        - sourceLabels: [__meta_kubernetes_namespace]
+          targetLabel: namespace
+        - sourceLabels: [__meta_kubernetes_service_name]
+          targetLabel: service
+  namespaceSelector:
+    matchNames:
+      - {{ .Release.Namespace }}
+---
+# Frontend ServiceMonitor
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-frontend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+    prometheus: {{ .Values.monitoring.prometheus.serviceMonitor.selector | default "kube-prometheus" }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: frontend
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: {{ .Values.monitoring.prometheus.serviceMonitor.interval | default "30s" }}
+      scrapeTimeout: {{ .Values.monitoring.prometheus.serviceMonitor.scrapeTimeout | default "10s" }}
+      honorLabels: true
+      metricRelabelings:
+        - sourceLabels: [__name__]
+          regex: 'nginx_.*_connections_.*'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'nginx_http_requests_total'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'nginx_http_request_duration_seconds.*'
+          action: keep
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_name]
+          targetLabel: pod
+        - sourceLabels: [__meta_kubernetes_pod_container_name]
+          targetLabel: container
+        - sourceLabels: [__meta_kubernetes_namespace]
+          targetLabel: namespace
+        - sourceLabels: [__meta_kubernetes_service_name]
+          targetLabel: service
+  namespaceSelector:
+    matchNames:
+      - {{ .Release.Namespace }}
+---
+{{- if .Values.mongodb.enabled }}
+# MongoDB ServiceMonitor
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-mongodb
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mongodb
+    prometheus: {{ .Values.monitoring.prometheus.serviceMonitor.selector | default "kube-prometheus" }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: mongodb-exporter
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: {{ .Values.monitoring.prometheus.serviceMonitor.interval | default "30s" }}
+      scrapeTimeout: {{ .Values.monitoring.prometheus.serviceMonitor.scrapeTimeout | default "10s" }}
+      honorLabels: true
+      metricRelabelings:
+        - sourceLabels: [__name__]
+          regex: 'mongodb_up'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'mongodb_connections.*'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'mongodb_memory.*'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'mongodb_network.*'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'mongodb_opcounters.*'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'mongodb_oplog.*'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'mongodb_ss_.*'
+          action: keep
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_name]
+          targetLabel: pod
+        - sourceLabels: [__meta_kubernetes_pod_container_name]
+          targetLabel: container
+        - sourceLabels: [__meta_kubernetes_namespace]
+          targetLabel: namespace
+        - sourceLabels: [__meta_kubernetes_service_name]
+          targetLabel: service
+  namespaceSelector:
+    matchNames:
+      - {{ .Release.Namespace }}
+---
+{{- end }}
+{{- if .Values.redis.enabled }}
+# Redis ServiceMonitor
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-redis
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis
+    prometheus: {{ .Values.monitoring.prometheus.serviceMonitor.selector | default "kube-prometheus" }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: redis-exporter
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: {{ .Values.monitoring.prometheus.serviceMonitor.interval | default "30s" }}
+      scrapeTimeout: {{ .Values.monitoring.prometheus.serviceMonitor.scrapeTimeout | default "10s" }}
+      honorLabels: true
+      metricRelabelings:
+        - sourceLabels: [__name__]
+          regex: 'redis_up'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'redis_connected_clients'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'redis_blocked_clients'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'redis_used_memory_bytes'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'redis_used_memory_rss_bytes'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'redis_commands_processed_total'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'redis_keyspace_hits_total'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'redis_keyspace_misses_total'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'redis_db_keys'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'redis_db_expires'
+          action: keep
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_name]
+          targetLabel: pod
+        - sourceLabels: [__meta_kubernetes_pod_container_name]
+          targetLabel: container
+        - sourceLabels: [__meta_kubernetes_namespace]
+          targetLabel: namespace
+        - sourceLabels: [__meta_kubernetes_service_name]
+          targetLabel: service
+  namespaceSelector:
+    matchNames:
+      - {{ .Release.Namespace }}
+---
+{{- end }}
+# Prometheus ServiceMonitor (self-monitoring)
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-prometheus
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: prometheus
+    prometheus: {{ .Values.monitoring.prometheus.serviceMonitor.selector | default "kube-prometheus" }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: prometheus
+  endpoints:
+    - port: prometheus
+      path: /metrics
+      interval: {{ .Values.monitoring.prometheus.serviceMonitor.interval | default "30s" }}
+      scrapeTimeout: {{ .Values.monitoring.prometheus.serviceMonitor.scrapeTimeout | default "10s" }}
+      honorLabels: true
+      metricRelabelings:
+        - sourceLabels: [__name__]
+          regex: 'prometheus_.*'
+          action: keep
+        - sourceLabels: [__name__]
+          regex: 'promhttp_.*'
+          action: keep
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_name]
+          targetLabel: pod
+        - sourceLabels: [__meta_kubernetes_pod_container_name]
+          targetLabel: container
+        - sourceLabels: [__meta_kubernetes_namespace]
+          targetLabel: namespace
+        - sourceLabels: [__meta_kubernetes_service_name]
+          targetLabel: service
+  namespaceSelector:
+    matchNames:
+      - {{ .Release.Namespace }}
+---
+{{- if .Values.monitoring.grafana.enabled }}
+# Grafana ServiceMonitor
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-grafana
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: grafana
+    prometheus: {{ .Values.monitoring.prometheus.serviceMonitor.selector | default "kube-prometheus" }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: grafana
+  endpoints:
+    - port: grafana
+      path: /metrics
+      interval: {{ .Values.monitoring.prometheus.serviceMonitor.interval | default "30s" }}
+      scrapeTimeout: {{ .Values.monitoring.prometheus.serviceMonitor.scrapeTimeout | default "10s" }}
+      honorLabels: true
+      metricRelabelings:
+        - sourceLabels: [__name__]
+          regex: 'grafana_.*'
+          action: keep
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_name]
+          targetLabel: pod
+        - sourceLabels: [__meta_kubernetes_pod_container_name]
+          targetLabel: container
+        - sourceLabels: [__meta_kubernetes_namespace]
+          targetLabel: namespace
+        - sourceLabels: [__meta_kubernetes_service_name]
+          targetLabel: service
+  namespaceSelector:
+    matchNames:
+      - {{ .Release.Namespace }}
+---
+{{- end }}
+{{- if .Values.monitoring.alertmanager.enabled }}
+# AlertManager ServiceMonitor
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-alertmanager
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: alertmanager
+    prometheus: {{ .Values.monitoring.prometheus.serviceMonitor.selector | default "kube-prometheus" }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: alertmanager
+  endpoints:
+    - port: alertmanager
+      path: /metrics
+      interval: {{ .Values.monitoring.prometheus.serviceMonitor.interval | default "30s" }}
+      scrapeTimeout: {{ .Values.monitoring.prometheus.serviceMonitor.scrapeTimeout | default "10s" }}
+      honorLabels: true
+      metricRelabelings:
+        - sourceLabels: [__name__]
+          regex: 'alertmanager_.*'
+          action: keep
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_name]
+          targetLabel: pod
+        - sourceLabels: [__meta_kubernetes_pod_container_name]
+          targetLabel: container
+        - sourceLabels: [__meta_kubernetes_namespace]
+          targetLabel: namespace
+        - sourceLabels: [__meta_kubernetes_service_name]
+          targetLabel: service
+  namespaceSelector:
+    matchNames:
+      - {{ .Release.Namespace }}
+{{- end }}
+{{- end }}

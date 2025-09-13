@@ -1,0 +1,610 @@
+# MongoDB StatefulSet Configuration
+# SIH Team Phoenix Health Management Platform
+
+---
+# MongoDB ConfigMap for configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongodb-config
+  namespace: sih-health-platform
+  labels:
+    app: mongodb
+    component: database
+data:
+  mongod.conf: |
+    # MongoDB Configuration for Production
+    storage:
+      dbPath: /data/db
+      journal:
+        enabled: true
+      wiredTiger:
+        engineConfig:
+          cacheSizeGB: 1
+          journalCompressor: snappy
+          directoryForIndexes: false
+        collectionConfig:
+          blockCompressor: snappy
+        indexConfig:
+          prefixCompression: true
+    
+    systemLog:
+      destination: file
+      logAppend: true
+      path: /var/log/mongodb/mongod.log
+      logRotate: reopen
+      component:
+        accessControl:
+          verbosity: 1
+        command:
+          verbosity: 1
+    
+    net:
+      port: 27017
+      bindIp: 0.0.0.0
+      maxIncomingConnections: 1000
+      wireObjectCheck: true
+      ipv6: false
+    
+    processManagement:
+      timeZoneInfo: /usr/share/zoneinfo
+      fork: false
+    
+    security:
+      authorization: enabled
+      keyFile: /etc/mongodb-keyfile/keyfile
+    
+    replication:
+      replSetName: sih-health-rs
+    
+    operationProfiling:
+      slowOpThresholdMs: 100
+      mode: slowOp
+    
+    setParameter:
+      enableLocalhostAuthBypass: false
+      authenticationMechanisms: SCRAM-SHA-1,SCRAM-SHA-256
+  
+  init-replica.js: |
+    // Initialize MongoDB Replica Set
+    rs.initiate({
+      _id: "sih-health-rs",
+      members: [
+        { _id: 0, host: "mongodb-0.mongodb-headless.sih-health-platform.svc.cluster.local:27017", priority: 2 },
+        { _id: 1, host: "mongodb-1.mongodb-headless.sih-health-platform.svc.cluster.local:27017", priority: 1 },
+        { _id: 2, host: "mongodb-2.mongodb-headless.sih-health-platform.svc.cluster.local:27017", priority: 1, arbiterOnly: true }
+      ]
+    });
+    
+    // Wait for replica set to be ready
+    while (!rs.isMaster().ismaster) {
+      sleep(1000);
+    }
+    
+    // Create application database
+    use sih_health_platform;
+    
+    // Create application user
+    db.createUser({
+      user: "sih_app_user",
+      pwd: "CHANGE_ME_APP_USER_PASSWORD",
+      roles: [
+        { role: "readWrite", db: "sih_health_platform" },
+        { role: "dbAdmin", db: "sih_health_platform" }
+      ]
+    });
+    
+    // Create indexes for better performance
+    db.users.createIndex({ "email": 1 }, { unique: true });
+    db.users.createIndex({ "phone": 1 }, { unique: true });
+    db.users.createIndex({ "createdAt": 1 });
+    db.users.createIndex({ "role": 1 });
+    db.users.createIndex({ "isActive": 1 });
+    
+    db.healthrecords.createIndex({ "userId": 1 });
+    db.healthrecords.createIndex({ "createdAt": -1 });
+    db.healthrecords.createIndex({ "type": 1 });
+    db.healthrecords.createIndex({ "userId": 1, "createdAt": -1 });
+    
+    db.appointments.createIndex({ "patientId": 1 });
+    db.appointments.createIndex({ "doctorId": 1 });
+    db.appointments.createIndex({ "appointmentDate": 1 });
+    db.appointments.createIndex({ "status": 1 });
+    db.appointments.createIndex({ "patientId": 1, "appointmentDate": 1 });
+    
+    db.emergencycontacts.createIndex({ "userId": 1 });
+    db.emergencycontacts.createIndex({ "phone": 1 });
+    
+    print("MongoDB initialization completed successfully");
+---
+# MongoDB Secret for credentials
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mongodb-secret
+  namespace: sih-health-platform
+  labels:
+    app: mongodb
+    component: database
+type: Opaque
+data:
+  # Base64 encoded values - CHANGE THESE IN PRODUCTION
+  mongodb-root-username: c2loX2FkbWlu  # sih_admin
+  mongodb-root-password: Q0hBTkdFX01FX1NUUk9OR19QQVNTV09SRA==  # CHANGE_ME_STRONG_PASSWORD
+  mongodb-app-username: c2loX2FwcF91c2Vy  # sih_app_user
+  mongodb-app-password: Q0hBTkdFX01FX0FQUF9VU0VSX1BBU1NXT1JE  # CHANGE_ME_APP_USER_PASSWORD
+  mongodb-keyfile: Q0hBTkdFX01FX01PTkdPREJfS0VZRklMRV9NSU5JTVVNX1RXRUxWRV9DSEFSQUNURVJTX0xPTkc=  # CHANGE_ME_MONGODB_KEYFILE_MINIMUM_TWELVE_CHARACTERS_LONG
+---
+# MongoDB Headless Service for StatefulSet
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-headless
+  namespace: sih-health-platform
+  labels:
+    app: mongodb
+    component: database
+    service-type: headless
+spec:
+  clusterIP: None
+  selector:
+    app: mongodb
+  ports:
+  - name: mongodb
+    port: 27017
+    targetPort: 27017
+    protocol: TCP
+---
+# MongoDB Service for external access
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-service
+  namespace: sih-health-platform
+  labels:
+    app: mongodb
+    component: database
+    service-type: cluster
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: nlb
+    service.beta.kubernetes.io/aws-load-balancer-internal: "true"
+spec:
+  type: ClusterIP
+  selector:
+    app: mongodb
+  ports:
+  - name: mongodb
+    port: 27017
+    targetPort: 27017
+    protocol: TCP
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800
+---
+# MongoDB StatefulSet
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb
+  namespace: sih-health-platform
+  labels:
+    app: mongodb
+    component: database
+    version: "6.0"
+spec:
+  serviceName: mongodb-headless
+  replicas: 3
+  selector:
+    matchLabels:
+      app: mongodb
+  template:
+    metadata:
+      labels:
+        app: mongodb
+        component: database
+        version: "6.0"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9216"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: sih-health-platform-sa
+      priorityClassName: sih-health-platform-high-priority
+      
+      # Security Context
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        fsGroupChangePolicy: "OnRootMismatch"
+      
+      # Init Container for keyfile setup
+      initContainers:
+      - name: setup-keyfile
+        image: busybox:1.35
+        command:
+        - sh
+        - -c
+        - |
+          echo "$MONGODB_KEYFILE" > /shared/keyfile
+          chmod 400 /shared/keyfile
+          chown 999:999 /shared/keyfile
+        env:
+        - name: MONGODB_KEYFILE
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongodb-keyfile
+        volumeMounts:
+        - name: keyfile
+          mountPath: /shared
+        securityContext:
+          runAsUser: 0
+      
+      containers:
+      # MongoDB Container
+      - name: mongodb
+        image: mongo:6.0
+        imagePullPolicy: IfNotPresent
+        
+        ports:
+        - name: mongodb
+          containerPort: 27017
+          protocol: TCP
+        
+        env:
+        - name: MONGO_INITDB_ROOT_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongodb-root-username
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongodb-root-password
+        - name: MONGO_INITDB_DATABASE
+          value: "sih_health_platform"
+        
+        command:
+        - mongod
+        - --config
+        - /etc/mongod.conf
+        
+        volumeMounts:
+        - name: mongodb-data
+          mountPath: /data/db
+        - name: mongodb-config
+          mountPath: /etc/mongod.conf
+          subPath: mongod.conf
+        - name: mongodb-init
+          mountPath: /docker-entrypoint-initdb.d
+        - name: keyfile
+          mountPath: /etc/mongodb-keyfile
+        - name: mongodb-logs
+          mountPath: /var/log/mongodb
+        
+        # Resource Limits
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1"
+        
+        # Liveness Probe
+        livenessProbe:
+          exec:
+            command:
+            - mongosh
+            - --eval
+            - "db.adminCommand('ping')"
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+          successThreshold: 1
+        
+        # Readiness Probe
+        readinessProbe:
+          exec:
+            command:
+            - mongosh
+            - --eval
+            - "db.adminCommand('ping')"
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+          successThreshold: 1
+        
+        # Startup Probe
+        startupProbe:
+          exec:
+            command:
+            - mongosh
+            - --eval
+            - "db.adminCommand('ping')"
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 30
+          successThreshold: 1
+        
+        # Security Context
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: false
+          capabilities:
+            drop:
+            - ALL
+      
+      # MongoDB Exporter for Prometheus
+      - name: mongodb-exporter
+        image: percona/mongodb_exporter:0.39
+        imagePullPolicy: IfNotPresent
+        
+        ports:
+        - name: metrics
+          containerPort: 9216
+          protocol: TCP
+        
+        env:
+        - name: MONGODB_URI
+          value: "mongodb://$(MONGODB_ROOT_USERNAME):$(MONGODB_ROOT_PASSWORD)@localhost:27017/admin"
+        - name: MONGODB_ROOT_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongodb-root-username
+        - name: MONGODB_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongodb-root-password
+        
+        command:
+        - /bin/mongodb_exporter
+        - --mongodb.uri=$(MONGODB_URI)
+        - --web.listen-address=:9216
+        - --collect-all
+        - --compatible-mode
+        
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "100m"
+        
+        livenessProbe:
+          httpGet:
+            path: /metrics
+            port: 9216
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 10
+        
+        readinessProbe:
+          httpGet:
+            path: /metrics
+            port: 9216
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+        
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+      
+      volumes:
+      - name: mongodb-config
+        configMap:
+          name: mongodb-config
+          defaultMode: 0644
+      - name: mongodb-init
+        configMap:
+          name: mongodb-config
+          defaultMode: 0755
+          items:
+          - key: init-replica.js
+            path: init-replica.js
+      - name: keyfile
+        emptyDir:
+          sizeLimit: 1Mi
+      - name: mongodb-logs
+        emptyDir:
+          sizeLimit: 1Gi
+      
+      # Node Selection
+      nodeSelector:
+        kubernetes.io/os: linux
+      
+      # Tolerations
+      tolerations:
+      - key: "database"
+        operator: "Equal"
+        value: "mongodb"
+        effect: "NoSchedule"
+      
+      # Affinity Rules
+      affinity:
+        # Pod Anti-Affinity (spread across nodes)
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - mongodb
+              topologyKey: kubernetes.io/hostname
+        
+        # Node Affinity (prefer nodes with SSD)
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: node.kubernetes.io/instance-type
+                operator: In
+                values:
+                - m5.large
+                - m5.xlarge
+                - m5.2xlarge
+          - weight: 50
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/arch
+                operator: In
+                values:
+                - amd64
+      
+      # Termination Grace Period
+      terminationGracePeriodSeconds: 60
+  
+  # Volume Claim Templates
+  volumeClaimTemplates:
+  - metadata:
+      name: mongodb-data
+      labels:
+        app: mongodb
+        component: database
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      storageClassName: fast-ssd  # Use appropriate storage class
+      resources:
+        requests:
+          storage: 50Gi
+  
+  # Update Strategy
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      partition: 0
+  
+  # Pod Management Policy
+  podManagementPolicy: OrderedReady
+---
+# MongoDB Backup CronJob
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: mongodb-backup
+  namespace: sih-health-platform
+  labels:
+    app: mongodb
+    component: backup
+spec:
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  timeZone: "UTC"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  startingDeadlineSeconds: 300
+  
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 3600  # 1 hour timeout
+      
+      template:
+        metadata:
+          labels:
+            app: mongodb
+            component: backup
+        spec:
+          serviceAccountName: sih-health-platform-sa
+          restartPolicy: OnFailure
+          
+          containers:
+          - name: mongodb-backup
+            image: mongo:6.0
+            imagePullPolicy: IfNotPresent
+            
+            env:
+            - name: MONGODB_URI
+              value: "mongodb://$(MONGODB_ROOT_USERNAME):$(MONGODB_ROOT_PASSWORD)@mongodb-service:27017/sih_health_platform?authSource=admin"
+            - name: MONGODB_ROOT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: mongodb-root-username
+            - name: MONGODB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-secret
+                  key: mongodb-root-password
+            - name: BACKUP_DATE
+              value: "$(date +%Y%m%d_%H%M%S)"
+            
+            command:
+            - /bin/bash
+            - -c
+            - |
+              set -e
+              BACKUP_DATE=$(date +%Y%m%d_%H%M%S)
+              BACKUP_FILE="/backup/mongodb_backup_${BACKUP_DATE}.gz"
+              
+              echo "Starting MongoDB backup at $(date)"
+              
+              # Create backup
+              mongodump --uri="$MONGODB_URI" --gzip --archive="$BACKUP_FILE"
+              
+              # Verify backup
+              if [ -f "$BACKUP_FILE" ]; then
+                BACKUP_SIZE=$(stat -f%z "$BACKUP_FILE" 2>/dev/null || stat -c%s "$BACKUP_FILE")
+                echo "Backup completed successfully. Size: $BACKUP_SIZE bytes"
+                
+                # Clean up old backups (keep last 7 days)
+                find /backup -name "mongodb_backup_*.gz" -mtime +7 -delete
+                
+                echo "Backup process completed at $(date)"
+              else
+                echo "Backup failed - file not created"
+                exit 1
+              fi
+            
+            volumeMounts:
+            - name: backup-storage
+              mountPath: /backup
+            
+            resources:
+              requests:
+                memory: "256Mi"
+                cpu: "100m"
+              limits:
+                memory: "512Mi"
+                cpu: "500m"
+          
+          volumes:
+          - name: backup-storage
+            persistentVolumeClaim:
+              claimName: mongodb-backup-pvc
+---
+# Persistent Volume Claim for backups
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mongodb-backup-pvc
+  namespace: sih-health-platform
+  labels:
+    app: mongodb
+    component: backup
+spec:
+  accessModes:
+  - ReadWriteOnce
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 100Gi

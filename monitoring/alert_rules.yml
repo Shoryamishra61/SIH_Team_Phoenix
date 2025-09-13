@@ -1,0 +1,536 @@
+# Alert Rules for SIH Health Platform
+# Comprehensive monitoring and alerting configuration
+
+groups:
+  # Application Health Alerts
+  - name: application.rules
+    rules:
+      # Application Down
+      - alert: ApplicationDown
+        expr: up{job="sih-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: application
+        annotations:
+          summary: "SIH Health Platform application is down"
+          description: "The SIH Health Platform application has been down for more than 1 minute."
+          runbook_url: "https://docs.sihhealth.com/runbooks/application-down"
+
+      # High Response Time
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job="sih-app"}[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+          service: application
+        annotations:
+          summary: "High response time detected"
+          description: "95th percentile response time is {{ $value }}s for the last 5 minutes."
+
+      # High Error Rate
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{job="sih-app",status=~"5.."}[5m]) / rate(http_requests_total{job="sih-app"}[5m]) > 0.05
+        for: 3m
+        labels:
+          severity: critical
+          service: application
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is {{ $value | humanizePercentage }} for the last 5 minutes."
+
+      # Memory Usage High
+      - alert: HighMemoryUsage
+        expr: (process_resident_memory_bytes{job="sih-app"} / 1024 / 1024) > 512
+        for: 5m
+        labels:
+          severity: warning
+          service: application
+        annotations:
+          summary: "High memory usage"
+          description: "Application memory usage is {{ $value }}MB."
+
+      # CPU Usage High
+      - alert: HighCPUUsage
+        expr: rate(process_cpu_seconds_total{job="sih-app"}[5m]) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          service: application
+        annotations:
+          summary: "High CPU usage"
+          description: "Application CPU usage is {{ $value }}%."
+
+  # Database Alerts
+  - name: database.rules
+    rules:
+      # MongoDB Down
+      - alert: MongoDBDown
+        expr: up{job="mongodb-exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: database
+        annotations:
+          summary: "MongoDB is down"
+          description: "MongoDB has been down for more than 1 minute."
+
+      # MongoDB High Connections
+      - alert: MongoDBHighConnections
+        expr: mongodb_connections{state="current"} / mongodb_connections{state="available"} > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          service: database
+        annotations:
+          summary: "MongoDB high connection usage"
+          description: "MongoDB connection usage is {{ $value | humanizePercentage }}."
+
+      # MongoDB Replication Lag
+      - alert: MongoDBReplicationLag
+        expr: mongodb_replset_member_replication_lag > 10
+        for: 2m
+        labels:
+          severity: warning
+          service: database
+        annotations:
+          summary: "MongoDB replication lag"
+          description: "MongoDB replication lag is {{ $value }}s."
+
+      # Redis Down
+      - alert: RedisDown
+        expr: up{job="redis-exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: cache
+        annotations:
+          summary: "Redis is down"
+          description: "Redis has been down for more than 1 minute."
+
+      # Redis High Memory Usage
+      - alert: RedisHighMemoryUsage
+        expr: redis_memory_used_bytes / redis_memory_max_bytes > 0.9
+        for: 5m
+        labels:
+          severity: warning
+          service: cache
+        annotations:
+          summary: "Redis high memory usage"
+          description: "Redis memory usage is {{ $value | humanizePercentage }}."
+
+  # System Resource Alerts
+  - name: system.rules
+    rules:
+      # High CPU Usage
+      - alert: HostHighCpuLoad
+        expr: 100 - (avg by(instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "Host high CPU load"
+          description: "CPU load is {{ $value }}% on {{ $labels.instance }}."
+
+      # High Memory Usage
+      - alert: HostHighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "Host high memory usage"
+          description: "Memory usage is {{ $value }}% on {{ $labels.instance }}."
+
+      # Low Disk Space
+      - alert: HostLowDiskSpace
+        expr: (1 - (node_filesystem_avail_bytes / node_filesystem_size_bytes)) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "Host low disk space"
+          description: "Disk usage is {{ $value }}% on {{ $labels.instance }} ({{ $labels.mountpoint }})."
+
+      # High Disk I/O
+      - alert: HostHighDiskIO
+        expr: rate(node_disk_io_time_seconds_total[5m]) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "Host high disk I/O"
+          description: "Disk I/O usage is {{ $value }}% on {{ $labels.instance }}."
+
+  # Container Alerts
+  - name: container.rules
+    rules:
+      # Container Down
+      - alert: ContainerDown
+        expr: absent(container_last_seen{name=~"sih-.*"})
+        for: 1m
+        labels:
+          severity: critical
+          service: container
+        annotations:
+          summary: "Container is down"
+          description: "Container {{ $labels.name }} is down."
+
+      # Container High CPU
+      - alert: ContainerHighCPU
+        expr: rate(container_cpu_usage_seconds_total{name=~"sih-.*"}[5m]) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          service: container
+        annotations:
+          summary: "Container high CPU usage"
+          description: "Container {{ $labels.name }} CPU usage is {{ $value }}%."
+
+      # Container High Memory
+      - alert: ContainerHighMemory
+        expr: (container_memory_usage_bytes{name=~"sih-.*"} / container_spec_memory_limit_bytes) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+          service: container
+        annotations:
+          summary: "Container high memory usage"
+          description: "Container {{ $labels.name }} memory usage is {{ $value }}%."
+
+      # Container Restart
+      - alert: ContainerRestart
+        expr: increase(container_restart_count{name=~"sih-.*"}[1h]) > 3
+        for: 0m
+        labels:
+          severity: warning
+          service: container
+        annotations:
+          summary: "Container restarting frequently"
+          description: "Container {{ $labels.name }} has restarted {{ $value }} times in the last hour."
+
+  # Network Alerts
+  - name: network.rules
+    rules:
+      # High Network Traffic
+      - alert: HighNetworkTraffic
+        expr: rate(node_network_receive_bytes_total[5m]) + rate(node_network_transmit_bytes_total[5m]) > 100 * 1024 * 1024
+        for: 5m
+        labels:
+          severity: warning
+          service: network
+        annotations:
+          summary: "High network traffic"
+          description: "Network traffic is {{ $value | humanizeBytes }}/s on {{ $labels.instance }}."
+
+      # Network Interface Down
+      - alert: NetworkInterfaceDown
+        expr: node_network_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: network
+        annotations:
+          summary: "Network interface is down"
+          description: "Network interface {{ $labels.device }} is down on {{ $labels.instance }}."
+
+  # Security Alerts
+  - name: security.rules
+    rules:
+      # Too Many Failed Login Attempts
+      - alert: TooManyFailedLogins
+        expr: increase(failed_login_attempts_total[5m]) > 10
+        for: 0m
+        labels:
+          severity: warning
+          service: security
+        annotations:
+          summary: "Too many failed login attempts"
+          description: "{{ $value }} failed login attempts in the last 5 minutes."
+
+      # Suspicious API Activity
+      - alert: SuspiciousAPIActivity
+        expr: rate(http_requests_total{status="401"}[5m]) > 5
+        for: 2m
+        labels:
+          severity: warning
+          service: security
+        annotations:
+          summary: "Suspicious API activity detected"
+          description: "High rate of 401 responses: {{ $value }} requests/second."
+
+  # Business Logic Alerts
+  - name: business.rules
+    rules:
+      # High Patient Registration Rate
+      - alert: HighPatientRegistrationRate
+        expr: rate(patient_registrations_total[5m]) > 10
+        for: 5m
+        labels:
+          severity: info
+          service: business
+        annotations:
+          summary: "High patient registration rate"
+          description: "Patient registration rate is {{ $value }} registrations/second."
+
+      # Low System Usage
+      - alert: LowSystemUsage
+        expr: rate(http_requests_total{job="sih-app"}[1h]) < 0.1
+        for: 30m
+        labels:
+          severity: info
+          service: business
+        annotations:
+          summary: "Low system usage detected"
+          description: "System usage is unusually low: {{ $value }} requests/second over the last hour."
+
+      # Critical Health Record Access
+      - alert: CriticalHealthRecordAccess
+        expr: increase(health_record_access_total{severity="critical"}[5m]) > 0
+        for: 0m
+        labels:
+          severity: critical
+          service: business
+        annotations:
+          summary: "Critical health record accessed"
+          description: "{{ $value }} critical health records accessed in the last 5 minutes."
+
+  # Application Performance Alerts
+  - name: application_alerts
+    interval: 30s
+    rules:
+      # High Response Time
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 2
+        for: 3m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "High response time for {{ $labels.job }}"
+          description: "95th percentile response time is above 2 seconds for {{ $labels.job }}."
+          runbook_url: "https://runbooks.sih-platform.com/high-response-time"
+
+      # High Error Rate
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m]) * 100 > 5
+        for: 2m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "High error rate for {{ $labels.job }}"
+          description: "Error rate is above 5% for {{ $labels.job }} over the last 5 minutes."
+          runbook_url: "https://runbooks.sih-platform.com/high-error-rate"
+
+      # Low Request Rate (Possible Service Issue)
+      - alert: LowRequestRate
+        expr: rate(http_requests_total[5m]) < 0.1
+        for: 5m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Low request rate for {{ $labels.job }}"
+          description: "Request rate is below 0.1 requests/second for {{ $labels.job }}."
+          runbook_url: "https://runbooks.sih-platform.com/low-request-rate"
+
+      # WebSocket Connection Issues
+      - alert: WebSocketConnectionDrop
+        expr: increase(websocket_connections_dropped_total[5m]) > 10
+        for: 1m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "High WebSocket connection drops"
+          description: "More than 10 WebSocket connections dropped in the last 5 minutes."
+          runbook_url: "https://runbooks.sih-platform.com/websocket-drops"
+
+  # Database Alerts
+  - name: database_alerts
+    interval: 30s
+    rules:
+      # MongoDB Connection Issues
+      - alert: MongoDBDown
+        expr: mongodb_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: database
+        annotations:
+          summary: "MongoDB is down"
+          description: "MongoDB instance {{ $labels.instance }} is not responding."
+          runbook_url: "https://runbooks.sih-platform.com/mongodb-down"
+
+      # MongoDB High Connection Usage
+      - alert: MongoDBHighConnections
+        expr: mongodb_connections{state="current"} / mongodb_connections{state="available"} * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          team: database
+        annotations:
+          summary: "MongoDB high connection usage"
+          description: "MongoDB connection usage is above 80% on {{ $labels.instance }}."
+          runbook_url: "https://runbooks.sih-platform.com/mongodb-connections"
+
+      # MongoDB Slow Queries
+      - alert: MongoDBSlowQueries
+        expr: rate(mongodb_op_counters_total[5m]) > 1000
+        for: 3m
+        labels:
+          severity: warning
+          team: database
+        annotations:
+          summary: "MongoDB slow queries detected"
+          description: "High number of operations detected on MongoDB {{ $labels.instance }}."
+          runbook_url: "https://runbooks.sih-platform.com/mongodb-slow-queries"
+
+      # Redis Connection Issues
+      - alert: RedisDown
+        expr: redis_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: cache
+        annotations:
+          summary: "Redis is down"
+          description: "Redis instance {{ $labels.instance }} is not responding."
+          runbook_url: "https://runbooks.sih-platform.com/redis-down"
+
+      # Redis High Memory Usage
+      - alert: RedisHighMemoryUsage
+        expr: redis_memory_used_bytes / redis_memory_max_bytes * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+          team: cache
+        annotations:
+          summary: "Redis high memory usage"
+          description: "Redis memory usage is above 90% on {{ $labels.instance }}."
+          runbook_url: "https://runbooks.sih-platform.com/redis-memory"
+
+  # Security Alerts
+  - name: security_alerts
+    interval: 30s
+    rules:
+      # Suspicious Request Patterns
+      - alert: SuspiciousRequestPattern
+        expr: rate(http_requests_total{status="404"}[5m]) > 10
+        for: 2m
+        labels:
+          severity: warning
+          team: security
+        annotations:
+          summary: "High 404 error rate detected"
+          description: "Unusually high 404 error rate detected, possible scanning activity."
+          runbook_url: "https://runbooks.sih-platform.com/suspicious-requests"
+
+      # Failed Authentication Attempts
+      - alert: HighFailedAuthAttempts
+        expr: rate(auth_failed_attempts_total[5m]) > 5
+        for: 1m
+        labels:
+          severity: warning
+          team: security
+        annotations:
+          summary: "High failed authentication attempts"
+          description: "More than 5 failed authentication attempts per second detected."
+          runbook_url: "https://runbooks.sih-platform.com/failed-auth"
+
+      # SSL Certificate Expiry
+      - alert: SSLCertificateExpiry
+        expr: probe_ssl_earliest_cert_expiry - time() < 86400 * 7
+        for: 1h
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "SSL certificate expiring soon"
+          description: "SSL certificate for {{ $labels.instance }} expires in less than 7 days."
+          runbook_url: "https://runbooks.sih-platform.com/ssl-expiry"
+
+  # Business Logic Alerts
+  - name: business_alerts
+    interval: 60s
+    rules:
+      # High Patient Registration Rate
+      - alert: HighPatientRegistrationRate
+        expr: rate(patient_registrations_total[5m]) > 10
+        for: 5m
+        labels:
+          severity: info
+          team: business
+        annotations:
+          summary: "High patient registration rate"
+          description: "Patient registration rate is unusually high (>10/min)."
+          runbook_url: "https://runbooks.sih-platform.com/high-registration"
+
+      # Low Health Data Sync Rate
+      - alert: LowHealthDataSyncRate
+        expr: rate(health_data_synced_total[10m]) < 0.1
+        for: 10m
+        labels:
+          severity: warning
+          team: business
+        annotations:
+          summary: "Low health data sync rate"
+          description: "Health data sync rate is below normal levels."
+          runbook_url: "https://runbooks.sih-platform.com/low-sync-rate"
+
+      # Critical Health Alert Volume
+      - alert: HighCriticalHealthAlerts
+        expr: rate(critical_health_alerts_total[5m]) > 1
+        for: 1m
+        labels:
+          severity: critical
+          team: medical
+        annotations:
+          summary: "High volume of critical health alerts"
+          description: "More than 1 critical health alert per second detected."
+          runbook_url: "https://runbooks.sih-platform.com/critical-health-alerts"
+
+  # Infrastructure Alerts
+  - name: infrastructure_alerts
+    interval: 60s
+    rules:
+      # Container Restart Rate
+      - alert: HighContainerRestartRate
+        expr: rate(container_start_time_seconds[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High container restart rate"
+          description: "Container {{ $labels.name }} is restarting frequently."
+          runbook_url: "https://runbooks.sih-platform.com/container-restarts"
+
+      # Load Balancer Health
+      - alert: LoadBalancerUnhealthy
+        expr: nginx_upstream_server_health_checks_fails_total > 5
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Load balancer health check failures"
+          description: "Load balancer health checks failing for upstream {{ $labels.upstream }}."
+          runbook_url: "https://runbooks.sih-platform.com/lb-health"
+
+      # Network Connectivity
+      - alert: NetworkConnectivityIssue
+        expr: probe_success == 0
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Network connectivity issue"
+          description: "Cannot reach {{ $labels.instance }} from monitoring."
+          runbook_url: "https://runbooks.sih-platform.com/network-connectivity"

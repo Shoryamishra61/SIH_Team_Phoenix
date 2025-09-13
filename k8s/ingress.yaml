@@ -1,0 +1,552 @@
+# Ingress Configuration for External Traffic Routing
+# SIH Team Phoenix Health Management Platform
+
+---
+# Certificate Issuer for Let's Encrypt SSL
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+  labels:
+    app: cert-manager
+    component: issuer
+spec:
+  acme:
+    # Production Let's Encrypt server
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: admin@sih-phoenix.com
+    privateKeySecretRef:
+      name: letsencrypt-prod-private-key
+    solvers:
+    - http01:
+        ingress:
+          class: nginx
+          podTemplate:
+            spec:
+              nodeSelector:
+                kubernetes.io/os: linux
+    - dns01:
+        cloudflare:
+          email: admin@sih-phoenix.com
+          apiTokenSecretRef:
+            name: cloudflare-api-token
+            key: api-token
+      selector:
+        dnsNames:
+        - "*.sih-phoenix.com"
+        - "sih-phoenix.com"
+---
+# Staging Certificate Issuer for Testing
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-staging
+  labels:
+    app: cert-manager
+    component: issuer
+spec:
+  acme:
+    # Staging Let's Encrypt server
+    server: https://acme-staging-v02.api.letsencrypt.org/directory
+    email: admin@sih-phoenix.com
+    privateKeySecretRef:
+      name: letsencrypt-staging-private-key
+    solvers:
+    - http01:
+        ingress:
+          class: nginx
+          podTemplate:
+            spec:
+              nodeSelector:
+                kubernetes.io/os: linux
+---
+# Cloudflare API Token Secret
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cloudflare-api-token
+  namespace: cert-manager
+  labels:
+    app: cert-manager
+    component: dns-solver
+type: Opaque
+data:
+  # Base64 encoded Cloudflare API token - CHANGE THIS IN PRODUCTION
+  api-token: Q0hBTkdFX01FX0NMT1VERkxBUkVfQVBJX1RPS0VO  # CHANGE_ME_CLOUDFLARE_API_TOKEN
+---
+# Main Application Ingress
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sih-health-platform-ingress
+  namespace: sih-health-platform
+  labels:
+    app: ingress
+    component: routing
+  annotations:
+    # Ingress Controller
+    kubernetes.io/ingress.class: "nginx"
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    
+    # SSL Configuration
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/ssl-protocols: "TLSv1.2 TLSv1.3"
+    nginx.ingress.kubernetes.io/ssl-ciphers: "ECDHE-ECDSA-AES128-GCM-SHA256,ECDHE-RSA-AES128-GCM-SHA256,ECDHE-ECDSA-AES256-GCM-SHA384,ECDHE-RSA-AES256-GCM-SHA384"
+    nginx.ingress.kubernetes.io/ssl-prefer-server-ciphers: "true"
+    
+    # Security Headers
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      add_header X-Frame-Options "SAMEORIGIN" always;
+      add_header X-Content-Type-Options "nosniff" always;
+      add_header X-XSS-Protection "1; mode=block" always;
+      add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+      add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+      add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+      add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.sih-phoenix.com wss://api.sih-phoenix.com https://www.google-analytics.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" always;
+    
+    # Rate Limiting
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/rate-limit-window: "1m"
+    nginx.ingress.kubernetes.io/rate-limit-connections: "10"
+    
+    # CORS Configuration
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/cors-allow-origin: "https://health.sih-phoenix.com,https://www.sih-phoenix.com"
+    nginx.ingress.kubernetes.io/cors-allow-methods: "GET, POST, PUT, DELETE, OPTIONS"
+    nginx.ingress.kubernetes.io/cors-allow-headers: "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization"
+    nginx.ingress.kubernetes.io/cors-expose-headers: "Content-Length,Content-Range"
+    nginx.ingress.kubernetes.io/cors-allow-credentials: "true"
+    nginx.ingress.kubernetes.io/cors-max-age: "86400"
+    
+    # Performance Optimizations
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-buffering: "on"
+    nginx.ingress.kubernetes.io/proxy-buffer-size: "4k"
+    
+    # WebSocket Support
+    nginx.ingress.kubernetes.io/websocket-services: "backend-service"
+    nginx.ingress.kubernetes.io/proxy-http-version: "1.1"
+    
+    # Load Balancing
+    nginx.ingress.kubernetes.io/upstream-hash-by: "$remote_addr"
+    nginx.ingress.kubernetes.io/load-balance: "round_robin"
+    
+    # Monitoring
+    nginx.ingress.kubernetes.io/enable-access-log: "true"
+    nginx.ingress.kubernetes.io/access-log-path: "/var/log/nginx/access.log"
+    
+    # Custom Error Pages
+    nginx.ingress.kubernetes.io/custom-http-errors: "404,500,502,503,504"
+    nginx.ingress.kubernetes.io/default-backend: "error-pages-service"
+spec:
+  tls:
+  - hosts:
+    - health.sih-phoenix.com
+    - api.sih-phoenix.com
+    - www.sih-phoenix.com
+    - sih-phoenix.com
+    secretName: sih-health-platform-tls
+  
+  rules:
+  # Main Application Domain
+  - host: health.sih-phoenix.com
+    http:
+      paths:
+      # API Routes
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: backend-service
+            port:
+              number: 3000
+      
+      # WebSocket Routes
+      - path: /socket.io
+        pathType: Prefix
+        backend:
+          service:
+            name: backend-service
+            port:
+              number: 3000
+      
+      # Frontend Routes (SPA)
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend-service
+            port:
+              number: 80
+  
+  # API Subdomain
+  - host: api.sih-phoenix.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: backend-service
+            port:
+              number: 3000
+  
+  # WWW Redirect
+  - host: www.sih-phoenix.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend-service
+            port:
+              number: 80
+  
+  # Root Domain Redirect
+  - host: sih-phoenix.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend-service
+            port:
+              number: 80
+---
+# Admin/Monitoring Ingress
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sih-health-platform-admin-ingress
+  namespace: sih-health-platform
+  labels:
+    app: ingress
+    component: admin
+  annotations:
+    # Ingress Controller
+    kubernetes.io/ingress.class: "nginx"
+    
+    # SSL Configuration
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    
+    # Authentication (Basic Auth)
+    nginx.ingress.kubernetes.io/auth-type: "basic"
+    nginx.ingress.kubernetes.io/auth-secret: "admin-auth"
+    nginx.ingress.kubernetes.io/auth-realm: "SIH Health Platform Admin"
+    
+    # IP Whitelisting
+    nginx.ingress.kubernetes.io/whitelist-source-range: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+    
+    # Security Headers
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      add_header X-Frame-Options "DENY" always;
+      add_header X-Content-Type-Options "nosniff" always;
+      add_header X-XSS-Protection "1; mode=block" always;
+      add_header Referrer-Policy "no-referrer" always;
+      add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+spec:
+  tls:
+  - hosts:
+    - admin.sih-phoenix.com
+    - grafana.sih-phoenix.com
+    - prometheus.sih-phoenix.com
+    secretName: sih-health-platform-admin-tls
+  
+  rules:
+  # Admin Dashboard
+  - host: admin.sih-phoenix.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: admin-dashboard-service
+            port:
+              number: 80
+  
+  # Grafana Monitoring
+  - host: grafana.sih-phoenix.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: grafana-service
+            port:
+              number: 3000
+  
+  # Prometheus Metrics
+  - host: prometheus.sih-phoenix.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: prometheus-service
+            port:
+              number: 9090
+---
+# Basic Auth Secret for Admin Access
+apiVersion: v1
+kind: Secret
+metadata:
+  name: admin-auth
+  namespace: sih-health-platform
+  labels:
+    app: ingress
+    component: auth
+type: Opaque
+data:
+  # Generated with: htpasswd -nb admin password | base64
+  # Default: admin:admin123 - CHANGE THIS IN PRODUCTION
+  auth: YWRtaW46JGFwcjEkSDZ1c2g2Z1AkL0wvOGtkMGFtOGFqUWxhRjJlSzMuMAo=
+---
+# Error Pages Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: error-pages-service
+  namespace: sih-health-platform
+  labels:
+    app: error-pages
+    component: web
+spec:
+  type: ClusterIP
+  selector:
+    app: error-pages
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP
+---
+# Error Pages Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: error-pages-deployment
+  namespace: sih-health-platform
+  labels:
+    app: error-pages
+    component: web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: error-pages
+  template:
+    metadata:
+      labels:
+        app: error-pages
+        component: web
+    spec:
+      serviceAccountName: sih-health-platform-sa
+      priorityClassName: sih-health-platform-normal-priority
+      
+      # Security Context
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+      
+      containers:
+      - name: error-pages
+        image: ghcr.io/tarampampam/error-pages:2.24.0
+        imagePullPolicy: IfNotPresent
+        
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        
+        env:
+        - name: TEMPLATE_NAME
+          value: "ghost"
+        - name: SHOW_DETAILS
+          value: "false"
+        - name: DEFAULT_ERROR_PAGE
+          value: "404"
+        
+        resources:
+          requests:
+            memory: "32Mi"
+            cpu: "25m"
+          limits:
+            memory: "64Mi"
+            cpu: "50m"
+        
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 5
+        
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+        
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+      
+      # Node Selection
+      nodeSelector:
+        kubernetes.io/os: linux
+      
+      # Termination Grace Period
+      terminationGracePeriodSeconds: 30
+---
+# Ingress Network Policy
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ingress-network-policy
+  namespace: sih-health-platform
+  labels:
+    app: ingress
+    component: security
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: ingress-nginx
+  policyTypes:
+  - Ingress
+  - Egress
+  
+  ingress:
+  # Allow external traffic
+  - from: []
+    ports:
+    - protocol: TCP
+      port: 80
+    - protocol: TCP
+      port: 443
+  
+  egress:
+  # Allow DNS resolution
+  - to: []
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+  
+  # Allow traffic to backend services
+  - to:
+    - podSelector:
+        matchLabels:
+          app: backend
+    ports:
+    - protocol: TCP
+      port: 3000
+  
+  # Allow traffic to frontend services
+  - to:
+    - podSelector:
+        matchLabels:
+          app: frontend
+    ports:
+    - protocol: TCP
+      port: 80
+  
+  # Allow traffic to error pages
+  - to:
+    - podSelector:
+        matchLabels:
+          app: error-pages
+    ports:
+    - protocol: TCP
+      port: 8080
+  
+  # Allow ACME challenge traffic
+  - to: []
+    ports:
+    - protocol: TCP
+      port: 80
+    - protocol: TCP
+      port: 443
+---
+# Certificate for Main Domains
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: sih-health-platform-cert
+  namespace: sih-health-platform
+  labels:
+    app: cert-manager
+    component: certificate
+spec:
+  secretName: sih-health-platform-tls
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  dnsNames:
+  - health.sih-phoenix.com
+  - api.sih-phoenix.com
+  - www.sih-phoenix.com
+  - sih-phoenix.com
+  duration: 2160h # 90 days
+  renewBefore: 360h # 15 days
+  subject:
+    organizations:
+    - SIH Team Phoenix
+  privateKey:
+    algorithm: RSA
+    encoding: PKCS1
+    size: 2048
+  usages:
+  - digital signature
+  - key encipherment
+---
+# Certificate for Admin Domains
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: sih-health-platform-admin-cert
+  namespace: sih-health-platform
+  labels:
+    app: cert-manager
+    component: certificate
+spec:
+  secretName: sih-health-platform-admin-tls
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  dnsNames:
+  - admin.sih-phoenix.com
+  - grafana.sih-phoenix.com
+  - prometheus.sih-phoenix.com
+  duration: 2160h # 90 days
+  renewBefore: 360h # 15 days
+  subject:
+    organizations:
+    - SIH Team Phoenix
+  privateKey:
+    algorithm: RSA
+    encoding: PKCS1
+    size: 2048
+  usages:
+  - digital signature
+  - key encipherment

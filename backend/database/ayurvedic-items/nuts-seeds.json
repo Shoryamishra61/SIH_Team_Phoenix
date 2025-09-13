@@ -1,0 +1,340 @@
+{
+  "nuts_seeds": [
+    {
+      "id": "nut_001",
+      "name": "Almonds (Badam)",
+      "scientificName": "Prunus dulcis",
+      "category": "Tree Nut",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Rasayana", "Medhya", "Balya"],
+        "modernBenefits": ["Brain health", "Heart health", "Vitamin E rich"]
+      },
+      "nutritionalProfile": {
+        "calories": 579,
+        "protein": 21.2,
+        "carbs": 21.6,
+        "fiber": 12.5,
+        "vitamins": ["Vitamin E", "Magnesium", "Riboflavin", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "10-15 nuts daily",
+        "preparation": ["Soaked", "Raw", "Milk"],
+        "contraindications": ["Tree nut allergy"]
+      }
+    },
+    {
+      "id": "nut_002",
+      "name": "Walnuts (Akhrot)",
+      "scientificName": "Juglans regia",
+      "category": "Tree Nut",
+      "origin": "International",
+      "dosha": ["Vata"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Medhya", "Rasayana", "Balya"],
+        "modernBenefits": ["Omega-3 fatty acids", "Brain function", "Heart health"]
+      },
+      "nutritionalProfile": {
+        "calories": 654,
+        "protein": 15.2,
+        "carbs": 13.7,
+        "fiber": 6.7,
+        "vitamins": ["Omega-3", "Manganese", "Copper", "Magnesium"]
+      },
+      "usage": {
+        "dosage": "5-7 nuts daily",
+        "preparation": ["Raw", "Soaked", "Oil"],
+        "contraindications": ["Tree nut allergy", "Digestive weakness"]
+      }
+    },
+    {
+      "id": "nut_003",
+      "name": "Cashews (Kaju)",
+      "scientificName": "Anacardium occidentale",
+      "category": "Tree Nut",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Brinhana", "Hridya"],
+        "modernBenefits": ["Heart health", "Bone health", "Copper source"]
+      },
+      "nutritionalProfile": {
+        "calories": 553,
+        "protein": 18.2,
+        "carbs": 30.2,
+        "fiber": 3.3,
+        "vitamins": ["Copper", "Magnesium", "Phosphorus", "Zinc"]
+      },
+      "usage": {
+        "dosage": "10-12 nuts daily",
+        "preparation": ["Raw", "Roasted", "Milk"],
+        "contraindications": ["Tree nut allergy"]
+      }
+    },
+    {
+      "id": "nut_004",
+      "name": "Pistachios (Pista)",
+      "scientificName": "Pistacia vera",
+      "category": "Tree Nut",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Hridya", "Pittashamaka", "Balya"],
+        "modernBenefits": ["Heart health", "Eye health", "Protein source"]
+      },
+      "nutritionalProfile": {
+        "calories": 560,
+        "protein": 20.2,
+        "carbs": 27.2,
+        "fiber": 10.6,
+        "vitamins": ["Vitamin B6", "Thiamine", "Copper", "Manganese"]
+      },
+      "usage": {
+        "dosage": "15-20 nuts daily",
+        "preparation": ["Raw", "Roasted", "Shelled"],
+        "contraindications": ["Tree nut allergy"]
+      }
+    },
+    {
+      "id": "seed_001",
+      "name": "Sesame Seeds (Til)",
+      "scientificName": "Sesamum indicum",
+      "category": "Seed",
+      "origin": "Indian",
+      "dosha": ["Vata"],
+      "rasa": ["Sweet", "Bitter"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Rasayana", "Asthivardhaka"],
+        "modernBenefits": ["Calcium rich", "Healthy fats", "Bone health"]
+      },
+      "nutritionalProfile": {
+        "calories": 573,
+        "protein": 17.7,
+        "carbs": 23.4,
+        "fiber": 11.8,
+        "vitamins": ["Calcium", "Magnesium", "Phosphorus", "Zinc"]
+      },
+      "usage": {
+        "dosage": "1-2 tbsp daily",
+        "preparation": ["Raw", "Roasted", "Oil"],
+        "contraindications": ["Sesame allergy"]
+      }
+    },
+    {
+      "id": "seed_002",
+      "name": "Sunflower Seeds",
+      "scientificName": "Helianthus annuus",
+      "category": "Seed",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Hridya", "Twachya"],
+        "modernBenefits": ["Vitamin E rich", "Heart health", "Skin health"]
+      },
+      "nutritionalProfile": {
+        "calories": 584,
+        "protein": 20.8,
+        "carbs": 20,
+        "fiber": 8.6,
+        "vitamins": ["Vitamin E", "Magnesium", "Selenium", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "1-2 tbsp daily",
+        "preparation": ["Raw", "Roasted", "Oil"],
+        "contraindications": ["Sunflower allergy"]
+      }
+    },
+    {
+      "id": "seed_003",
+      "name": "Pumpkin Seeds (Kaddu ke Beej)",
+      "scientificName": "Cucurbita pepo",
+      "category": "Seed",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Krimighna", "Mutrala"],
+        "modernBenefits": ["Zinc rich", "Prostate health", "Immune support"]
+      },
+      "nutritionalProfile": {
+        "calories": 559,
+        "protein": 30.2,
+        "carbs": 10.7,
+        "fiber": 6,
+        "vitamins": ["Zinc", "Magnesium", "Phosphorus", "Manganese"]
+      },
+      "usage": {
+        "dosage": "1-2 tbsp daily",
+        "preparation": ["Raw", "Roasted", "Oil"],
+        "contraindications": ["None known"]
+      }
+    },
+    {
+      "id": "seed_004",
+      "name": "Flax Seeds (Alsi)",
+      "scientificName": "Linum usitatissimum",
+      "category": "Seed",
+      "origin": "International",
+      "dosha": ["Vata"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Anulomana", "Hridya", "Twachya"],
+        "modernBenefits": ["Omega-3 rich", "Fiber source", "Heart health"]
+      },
+      "nutritionalProfile": {
+        "calories": 534,
+        "protein": 18.3,
+        "carbs": 28.9,
+        "fiber": 27.3,
+        "vitamins": ["Omega-3", "Thiamine", "Magnesium", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "1-2 tbsp daily",
+        "preparation": ["Ground", "Soaked", "Oil"],
+        "contraindications": ["Bowel obstruction", "Hormone-sensitive conditions"]
+      }
+    },
+    {
+      "id": "seed_005",
+      "name": "Chia Seeds",
+      "scientificName": "Salvia hispanica",
+      "category": "Seed",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Balya", "Pittashamaka", "Hridya"],
+        "modernBenefits": ["Omega-3 rich", "Fiber source", "Sustained energy"]
+      },
+      "nutritionalProfile": {
+        "calories": 486,
+        "protein": 16.5,
+        "carbs": 42.1,
+        "fiber": 34.4,
+        "vitamins": ["Omega-3", "Calcium", "Phosphorus", "Manganese"]
+      },
+      "usage": {
+        "dosage": "1-2 tbsp daily",
+        "preparation": ["Soaked", "Pudding", "Smoothie"],
+        "contraindications": ["Swallowing disorders"]
+      }
+    },
+    {
+      "id": "nut_005",
+      "name": "Brazil Nuts",
+      "scientificName": "Bertholletia excelsa",
+      "category": "Tree Nut",
+      "origin": "International",
+      "dosha": ["Vata"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Rasayana", "Balya", "Ojakara"],
+        "modernBenefits": ["Selenium rich", "Thyroid support", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 656,
+        "protein": 14.3,
+        "carbs": 12.3,
+        "fiber": 7.5,
+        "vitamins": ["Selenium", "Magnesium", "Phosphorus", "Thiamine"]
+      },
+      "usage": {
+        "dosage": "2-3 nuts daily",
+        "preparation": ["Raw", "Roasted"],
+        "contraindications": ["Selenium toxicity (excess)", "Tree nut allergy"]
+      }
+    },
+    {
+      "id": "nut_006",
+      "name": "Hazelnuts",
+      "scientificName": "Corylus avellana",
+      "category": "Tree Nut",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Hridya", "Medhya"],
+        "modernBenefits": ["Heart health", "Brain function", "Vitamin E"]
+      },
+      "nutritionalProfile": {
+        "calories": 628,
+        "protein": 15,
+        "carbs": 16.7,
+        "fiber": 9.7,
+        "vitamins": ["Vitamin E", "Manganese", "Copper", "Magnesium"]
+      },
+      "usage": {
+        "dosage": "10-12 nuts daily",
+        "preparation": ["Raw", "Roasted", "Oil"],
+        "contraindications": ["Tree nut allergy"]
+      }
+    },
+    {
+      "id": "nut_007",
+      "name": "Pecans",
+      "scientificName": "Carya illinoinensis",
+      "category": "Tree Nut",
+      "origin": "International",
+      "dosha": ["Vata"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Rasayana", "Hridya"],
+        "modernBenefits": ["Antioxidant rich", "Heart health", "Brain function"]
+      },
+      "nutritionalProfile": {
+        "calories": 691,
+        "protein": 9.2,
+        "carbs": 13.9,
+        "fiber": 9.6,
+        "vitamins": ["Manganese", "Copper", "Thiamine", "Zinc"]
+      },
+      "usage": {
+        "dosage": "8-10 nuts daily",
+        "preparation": ["Raw", "Roasted"],
+        "contraindications": ["Tree nut allergy"]
+      }
+    }
+  ]
+}

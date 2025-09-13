@@ -1,0 +1,340 @@
+{
+  "vegetables": [
+    {
+      "id": "veg_001",
+      "name": "Spinach (Palak)",
+      "scientificName": "Spinacia oleracea",
+      "category": "Leafy Green",
+      "origin": "International",
+      "dosha": ["Pitta", "Vata"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Raktavardhaka", "Netrarogahara", "Pittashamaka"],
+        "modernBenefits": ["Iron rich", "Folate source", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 23,
+        "protein": 2.9,
+        "carbs": 3.6,
+        "fiber": 2.2,
+        "vitamins": ["Vitamin K", "Vitamin A", "Folate", "Iron"]
+      },
+      "usage": {
+        "dosage": "100-200g daily",
+        "preparation": ["Sautéed", "Curry", "Soup"],
+        "contraindications": ["Kidney stones", "Blood thinners"]
+      }
+    },
+    {
+      "id": "veg_002",
+      "name": "Bottle Gourd (Lauki)",
+      "scientificName": "Lagenaria siceraria",
+      "category": "Gourd",
+      "origin": "Indian",
+      "dosha": ["Pitta", "Vata"],
+      "rasa": ["Sweet", "Bitter"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Pittashamaka", "Mutrala", "Hridya"],
+        "modernBenefits": ["Hydrating", "Low calorie", "Heart healthy"]
+      },
+      "nutritionalProfile": {
+        "calories": 14,
+        "protein": 0.6,
+        "carbs": 3.4,
+        "fiber": 0.5,
+        "vitamins": ["Vitamin C", "Calcium", "Magnesium", "Potassium"]
+      },
+      "usage": {
+        "dosage": "100-200g daily",
+        "preparation": ["Curry", "Juice", "Soup"],
+        "contraindications": ["None known"]
+      }
+    },
+    {
+      "id": "veg_003",
+      "name": "Bitter Gourd (Karela)",
+      "scientificName": "Momordica charantia",
+      "category": "Gourd",
+      "origin": "Indian",
+      "dosha": ["Kapha", "Pitta"],
+      "rasa": ["Bitter"],
+      "virya": "Cooling",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Madhumehaghna", "Krimighna", "Raktashodhaka"],
+        "modernBenefits": ["Blood sugar control", "Liver health", "Weight management"]
+      },
+      "nutritionalProfile": {
+        "calories": 17,
+        "protein": 1,
+        "carbs": 3.7,
+        "fiber": 2.8,
+        "vitamins": ["Vitamin C", "Vitamin A", "Folate", "Potassium"]
+      },
+      "usage": {
+        "dosage": "50-100g daily",
+        "preparation": ["Stir-fry", "Juice", "Stuffed"],
+        "contraindications": ["Pregnancy", "Hypoglycemia"]
+      }
+    },
+    {
+      "id": "veg_004",
+      "name": "Okra (Bhindi)",
+      "scientificName": "Abelmoschus esculentus",
+      "category": "Pod Vegetable",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Pittashamaka", "Balya", "Grahi"],
+        "modernBenefits": ["Fiber rich", "Folate source", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 33,
+        "protein": 1.9,
+        "carbs": 7.5,
+        "fiber": 3.2,
+        "vitamins": ["Vitamin C", "Vitamin K", "Folate", "Magnesium"]
+      },
+      "usage": {
+        "dosage": "100-150g daily",
+        "preparation": ["Curry", "Fried", "Soup"],
+        "contraindications": ["Kidney stones"]
+      }
+    },
+    {
+      "id": "veg_005",
+      "name": "Eggplant (Baingan)",
+      "scientificName": "Solanum melongena",
+      "category": "Nightshade",
+      "origin": "Indian",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Pungent", "Bitter"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Kaphaghna", "Medoghna", "Krimighna"],
+        "modernBenefits": ["Antioxidant", "Heart health", "Brain function"]
+      },
+      "nutritionalProfile": {
+        "calories": 25,
+        "protein": 1,
+        "carbs": 6,
+        "fiber": 3,
+        "vitamins": ["Fiber", "Potassium", "Vitamin C", "Vitamin B6"]
+      },
+      "usage": {
+        "dosage": "100-150g daily",
+        "preparation": ["Roasted", "Curry", "Grilled"],
+        "contraindications": ["Arthritis", "Nightshade sensitivity"]
+      }
+    },
+    {
+      "id": "veg_006",
+      "name": "Cauliflower (Gobi)",
+      "scientificName": "Brassica oleracea",
+      "category": "Cruciferous",
+      "origin": "International",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Sweet", "Pungent"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Kaphaghna", "Deepana", "Lekhana"],
+        "modernBenefits": ["Vitamin C rich", "Anti-cancer", "Low carb"]
+      },
+      "nutritionalProfile": {
+        "calories": 25,
+        "protein": 1.9,
+        "carbs": 5,
+        "fiber": 2,
+        "vitamins": ["Vitamin C", "Vitamin K", "Folate", "Choline"]
+      },
+      "usage": {
+        "dosage": "100-200g daily",
+        "preparation": ["Curry", "Roasted", "Rice substitute"],
+        "contraindications": ["Thyroid issues", "Gas problems"]
+      }
+    },
+    {
+      "id": "veg_007",
+      "name": "Cabbage (Patta Gobi)",
+      "scientificName": "Brassica oleracea",
+      "category": "Cruciferous",
+      "origin": "International",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Sweet", "Pungent"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Kaphaghna", "Krimighna", "Raktashodhaka"],
+        "modernBenefits": ["Vitamin C", "Anti-inflammatory", "Digestive health"]
+      },
+      "nutritionalProfile": {
+        "calories": 25,
+        "protein": 1.3,
+        "carbs": 5.8,
+        "fiber": 2.5,
+        "vitamins": ["Vitamin C", "Vitamin K", "Folate", "Manganese"]
+      },
+      "usage": {
+        "dosage": "100-200g daily",
+        "preparation": ["Raw salad", "Cooked", "Fermented"],
+        "contraindications": ["Thyroid disorders", "IBS"]
+      }
+    },
+    {
+      "id": "veg_008",
+      "name": "Carrot (Gajar)",
+      "scientificName": "Daucus carota",
+      "category": "Root Vegetable",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Chakshushya", "Balya", "Grahi"],
+        "modernBenefits": ["Beta-carotene", "Eye health", "Immune support"]
+      },
+      "nutritionalProfile": {
+        "calories": 41,
+        "protein": 0.9,
+        "carbs": 9.6,
+        "fiber": 2.8,
+        "vitamins": ["Vitamin A", "Biotin", "Vitamin K", "Potassium"]
+      },
+      "usage": {
+        "dosage": "100-150g daily",
+        "preparation": ["Raw", "Cooked", "Juice"],
+        "contraindications": ["Diabetes (in excess)"]
+      }
+    },
+    {
+      "id": "veg_009",
+      "name": "Beetroot (Chukandar)",
+      "scientificName": "Beta vulgaris",
+      "category": "Root Vegetable",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Raktavardhaka", "Pittashamaka", "Balya"],
+        "modernBenefits": ["Nitrates", "Blood pressure", "Athletic performance"]
+      },
+      "nutritionalProfile": {
+        "calories": 43,
+        "protein": 1.6,
+        "carbs": 9.6,
+        "fiber": 2.8,
+        "vitamins": ["Folate", "Manganese", "Nitrates", "Vitamin C"]
+      },
+      "usage": {
+        "dosage": "100-150g daily",
+        "preparation": ["Juice", "Roasted", "Salad"],
+        "contraindications": ["Kidney stones", "Low blood pressure"]
+      }
+    },
+    {
+      "id": "veg_010",
+      "name": "Tomato (Tamatar)",
+      "scientificName": "Solanum lycopersicum",
+      "category": "Nightshade",
+      "origin": "International",
+      "dosha": ["Pitta", "Kapha"],
+      "rasa": ["Sweet", "Sour"],
+      "virya": "Heating",
+      "vipaka": "Sour",
+      "properties": {
+        "energetic": "Heating",
+        "therapeutic": ["Deepana", "Raktavardhaka", "Pittakara"],
+        "modernBenefits": ["Lycopene", "Heart health", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 18,
+        "protein": 0.9,
+        "carbs": 3.9,
+        "fiber": 1.2,
+        "vitamins": ["Vitamin C", "Lycopene", "Potassium", "Folate"]
+      },
+      "usage": {
+        "dosage": "100-200g daily",
+        "preparation": ["Raw", "Cooked", "Sauce"],
+        "contraindications": ["Acid reflux", "Kidney stones"]
+      }
+    },
+    {
+      "id": "veg_011",
+      "name": "Onion (Pyaz)",
+      "scientificName": "Allium cepa",
+      "category": "Bulb Vegetable",
+      "origin": "International",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Pungent", "Sweet"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Heating",
+        "therapeutic": ["Deepana", "Kaphaghna", "Krimighna"],
+        "modernBenefits": ["Quercetin", "Heart health", "Anti-inflammatory"]
+      },
+      "nutritionalProfile": {
+        "calories": 40,
+        "protein": 1.1,
+        "carbs": 9.3,
+        "fiber": 1.7,
+        "vitamins": ["Vitamin C", "Folate", "Potassium", "Manganese"]
+      },
+      "usage": {
+        "dosage": "50-100g daily",
+        "preparation": ["Raw", "Cooked", "Caramelized"],
+        "contraindications": ["Acid reflux", "Blood thinners"]
+      }
+    },
+    {
+      "id": "veg_012",
+      "name": "Garlic (Lahsun)",
+      "scientificName": "Allium sativum",
+      "category": "Bulb Vegetable",
+      "origin": "International",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Pungent"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Heating",
+        "therapeutic": ["Rasayana", "Krimighna", "Hridya"],
+        "modernBenefits": ["Allicin", "Immune support", "Cardiovascular health"]
+      },
+      "nutritionalProfile": {
+        "calories": 149,
+        "protein": 6.4,
+        "carbs": 33,
+        "fiber": 2.1,
+        "vitamins": ["Vitamin C", "Vitamin B6", "Manganese", "Selenium"]
+      },
+      "usage": {
+        "dosage": "2-4 cloves daily",
+        "preparation": ["Raw", "Cooked", "Roasted"],
+        "contraindications": ["Blood thinners", "Surgery"]
+      }
+    }
+  ]
+}

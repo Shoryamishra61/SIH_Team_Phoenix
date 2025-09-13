@@ -1,0 +1,347 @@
+# AlertManager configuration for SIH Health Platform
+# Handles alert routing, grouping, inhibition, and notifications
+
+global:
+  # SMTP configuration for email notifications
+  smtp_smarthost: 'smtp.gmail.com:587'
+  smtp_from: 'alerts@sih-platform.com'
+  smtp_auth_username: 'alerts@sih-platform.com'
+  smtp_auth_password: 'your-app-password'
+  smtp_require_tls: true
+
+  # Slack webhook URL (replace with actual webhook)
+  slack_api_url: 'https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK'
+
+  # PagerDuty integration key
+  pagerduty_url: 'https://events.pagerduty.com/v2/enqueue'
+
+# Templates for custom notification formatting
+templates:
+  - '/etc/alertmanager/templates/*.tmpl'
+
+# Route tree for alert routing
+route:
+  # Default grouping and timing
+  group_by: ['alertname', 'cluster', 'service']
+  group_wait: 10s
+  group_interval: 10s
+  repeat_interval: 1h
+  receiver: 'default-receiver'
+
+  # Routing rules
+  routes:
+    # Critical alerts - immediate notification
+    - match:
+        severity: critical
+      receiver: 'critical-alerts'
+      group_wait: 0s
+      group_interval: 5s
+      repeat_interval: 15m
+      routes:
+        # Database critical alerts
+        - match:
+            team: database
+          receiver: 'database-critical'
+        # Security critical alerts
+        - match:
+            team: security
+          receiver: 'security-critical'
+        # Medical critical alerts
+        - match:
+            team: medical
+          receiver: 'medical-critical'
+
+    # Warning alerts - grouped notifications
+    - match:
+        severity: warning
+      receiver: 'warning-alerts'
+      group_wait: 30s
+      group_interval: 5m
+      repeat_interval: 2h
+
+    # Info alerts - daily digest
+    - match:
+        severity: info
+      receiver: 'info-alerts'
+      group_wait: 5m
+      group_interval: 1h
+      repeat_interval: 24h
+
+    # Platform team alerts
+    - match:
+        team: platform
+      receiver: 'platform-team'
+      routes:
+        - match:
+            alertname: ServiceDown
+          receiver: 'service-down-alerts'
+
+    # Business alerts
+    - match:
+        team: business
+      receiver: 'business-team'
+
+    # Maintenance window - silence all alerts
+    - match:
+        maintenance: 'true'
+      receiver: 'null-receiver'
+
+# Alert inhibition rules
+inhibit_rules:
+  # Inhibit warning alerts when critical alerts are firing
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['alertname', 'instance']
+
+  # Inhibit individual service alerts when ServiceDown is firing
+  - source_match:
+      alertname: 'ServiceDown'
+    target_match_re:
+      alertname: '(HighCPUUsage|HighMemoryUsage|HighResponseTime)'
+    equal: ['instance']
+
+  # Inhibit database connection alerts when database is down
+  - source_match:
+      alertname: 'MongoDBDown'
+    target_match:
+      alertname: 'MongoDBHighConnections'
+    equal: ['instance']
+
+  - source_match:
+      alertname: 'RedisDown'
+    target_match:
+      alertname: 'RedisHighMemoryUsage'
+    equal: ['instance']
+
+# Notification receivers
+receivers:
+  # Default receiver (fallback)
+  - name: 'default-receiver'
+    email_configs:
+      - to: 'devops@sih-platform.com'
+        subject: '[SIH Platform] Alert: {{ .GroupLabels.alertname }}'
+        body: |
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          Labels: {{ range .Labels.SortedPairs }}{{ .Name }}={{ .Value }} {{ end }}
+          {{ end }}
+
+  # Critical alerts - multiple channels
+  - name: 'critical-alerts'
+    email_configs:
+      - to: 'oncall@sih-platform.com, devops@sih-platform.com'
+        subject: '[CRITICAL] SIH Platform Alert: {{ .GroupLabels.alertname }}'
+        body: |
+          🚨 CRITICAL ALERT 🚨
+          
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          Runbook: {{ .Annotations.runbook_url }}
+          Labels: {{ range .Labels.SortedPairs }}{{ .Name }}={{ .Value }} {{ end }}
+          Started: {{ .StartsAt.Format "2006-01-02 15:04:05" }}
+          {{ end }}
+        headers:
+          Priority: 'high'
+    
+    slack_configs:
+      - api_url: '{{ .slack_api_url }}'
+        channel: '#alerts-critical'
+        title: '🚨 Critical Alert: {{ .GroupLabels.alertname }}'
+        text: |
+          {{ range .Alerts }}
+          *Alert:* {{ .Annotations.summary }}
+          *Description:* {{ .Annotations.description }}
+          *Runbook:* {{ .Annotations.runbook_url }}
+          *Started:* {{ .StartsAt.Format "2006-01-02 15:04:05" }}
+          {{ end }}
+        color: 'danger'
+        send_resolved: true
+    
+    pagerduty_configs:
+      - routing_key: 'your-pagerduty-integration-key'
+        description: '{{ .GroupLabels.alertname }}: {{ .CommonAnnotations.summary }}'
+        severity: 'critical'
+        details:
+          alert_count: '{{ len .Alerts }}'
+          runbook_url: '{{ .CommonAnnotations.runbook_url }}'
+
+  # Database critical alerts
+  - name: 'database-critical'
+    email_configs:
+      - to: 'dba@sih-platform.com, oncall@sih-platform.com'
+        subject: '[DB CRITICAL] {{ .GroupLabels.alertname }}'
+        body: |
+          🔥 DATABASE CRITICAL ALERT 🔥
+          
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          Instance: {{ .Labels.instance }}
+          Runbook: {{ .Annotations.runbook_url }}
+          {{ end }}
+    
+    slack_configs:
+      - channel: '#db-alerts'
+        title: '🔥 Database Critical: {{ .GroupLabels.alertname }}'
+        color: 'danger'
+
+  # Security critical alerts
+  - name: 'security-critical'
+    email_configs:
+      - to: 'security@sih-platform.com, oncall@sih-platform.com'
+        subject: '[SECURITY CRITICAL] {{ .GroupLabels.alertname }}'
+        body: |
+          🛡️ SECURITY CRITICAL ALERT 🛡️
+          
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          Instance: {{ .Labels.instance }}
+          Immediate Action Required!
+          {{ end }}
+    
+    slack_configs:
+      - channel: '#security-alerts'
+        title: '🛡️ Security Critical: {{ .GroupLabels.alertname }}'
+        color: 'danger'
+
+  # Medical critical alerts
+  - name: 'medical-critical'
+    email_configs:
+      - to: 'medical-team@sih-platform.com, oncall@sih-platform.com'
+        subject: '[MEDICAL CRITICAL] {{ .GroupLabels.alertname }}'
+        body: |
+          ⚕️ MEDICAL CRITICAL ALERT ⚕️
+          
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          Patient Safety May Be Affected!
+          {{ end }}
+    
+    slack_configs:
+      - channel: '#medical-alerts'
+        title: '⚕️ Medical Critical: {{ .GroupLabels.alertname }}'
+        color: 'danger'
+
+  # Warning alerts
+  - name: 'warning-alerts'
+    email_configs:
+      - to: 'devops@sih-platform.com'
+        subject: '[WARNING] SIH Platform: {{ .GroupLabels.alertname }}'
+        body: |
+          ⚠️ Warning Alert
+          
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          {{ end }}
+    
+    slack_configs:
+      - channel: '#alerts-warning'
+        title: '⚠️ Warning: {{ .GroupLabels.alertname }}'
+        color: 'warning'
+        send_resolved: true
+
+  # Info alerts
+  - name: 'info-alerts'
+    email_configs:
+      - to: 'devops@sih-platform.com'
+        subject: '[INFO] SIH Platform Daily Digest'
+        body: |
+          ℹ️ Information Alerts Summary
+          
+          {{ range .Alerts }}
+          - {{ .Annotations.summary }}
+          {{ end }}
+    
+    slack_configs:
+      - channel: '#alerts-info'
+        title: 'ℹ️ Info Alerts Digest'
+        color: 'good'
+
+  # Platform team alerts
+  - name: 'platform-team'
+    email_configs:
+      - to: 'platform-team@sih-platform.com'
+        subject: '[PLATFORM] {{ .GroupLabels.alertname }}'
+    
+    slack_configs:
+      - channel: '#platform-team'
+        title: '🔧 Platform Alert: {{ .GroupLabels.alertname }}'
+
+  # Service down alerts
+  - name: 'service-down-alerts'
+    email_configs:
+      - to: 'oncall@sih-platform.com, platform-team@sih-platform.com'
+        subject: '[SERVICE DOWN] {{ .GroupLabels.alertname }}'
+        body: |
+          🔴 SERVICE DOWN ALERT 🔴
+          
+          {{ range .Alerts }}
+          Service: {{ .Labels.job }}
+          Instance: {{ .Labels.instance }}
+          Duration: {{ .StartsAt.Format "2006-01-02 15:04:05" }}
+          
+          Immediate investigation required!
+          {{ end }}
+    
+    slack_configs:
+      - channel: '#service-alerts'
+        title: '🔴 Service Down: {{ .GroupLabels.alertname }}'
+        color: 'danger'
+    
+    pagerduty_configs:
+      - routing_key: 'service-down-integration-key'
+        description: 'Service Down: {{ .CommonLabels.job }}'
+        severity: 'critical'
+
+  # Business team alerts
+  - name: 'business-team'
+    email_configs:
+      - to: 'business-team@sih-platform.com'
+        subject: '[BUSINESS] {{ .GroupLabels.alertname }}'
+    
+    slack_configs:
+      - channel: '#business-alerts'
+        title: '📊 Business Alert: {{ .GroupLabels.alertname }}'
+
+  # Null receiver for maintenance windows
+  - name: 'null-receiver'
+
+# Time intervals for notification timing
+time_intervals:
+  - name: 'business-hours'
+    time_intervals:
+      - times:
+          - start_time: '09:00'
+            end_time: '17:00'
+        weekdays: ['monday:friday']
+        location: 'UTC'
+
+  - name: 'weekends'
+    time_intervals:
+      - weekdays: ['saturday', 'sunday']
+        location: 'UTC'
+
+  - name: 'maintenance-window'
+    time_intervals:
+      - times:
+          - start_time: '02:00'
+            end_time: '04:00'
+        weekdays: ['sunday']
+        location: 'UTC'
+
+# Mute time intervals (optional)
+mute_time_intervals:
+  - name: 'maintenance'
+    time_intervals:
+      - times:
+          - start_time: '02:00'
+            end_time: '04:00'
+        weekdays: ['sunday']
+        location: 'UTC'

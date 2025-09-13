@@ -1,0 +1,691 @@
+94404e59219a155394b1209054e62c53
+/* istanbul ignore next */
+function cov_11f3m442a9() {
+  var path = "C:\\code shit\\SIH_Team_Phoenix\\backend\\src\\utils\\logger.js";
+  var hash = "d2b634c7eb3084db32e7713db89b14863d943312";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "C:\\code shit\\SIH_Team_Phoenix\\backend\\src\\utils\\logger.js",
+    statementMap: {
+      "0": {
+        start: {
+          line: 1,
+          column: 16
+        },
+        end: {
+          line: 1,
+          column: 34
+        }
+      },
+      "1": {
+        start: {
+          line: 2,
+          column: 13
+        },
+        end: {
+          line: 2,
+          column: 28
+        }
+      },
+      "2": {
+        start: {
+          line: 3,
+          column: 11
+        },
+        end: {
+          line: 3,
+          column: 24
+        }
+      },
+      "3": {
+        start: {
+          line: 6,
+          column: 16
+        },
+        end: {
+          line: 6,
+          column: 50
+        }
+      },
+      "4": {
+        start: {
+          line: 7,
+          column: 0
+        },
+        end: {
+          line: 9,
+          column: 1
+        }
+      },
+      "5": {
+        start: {
+          line: 8,
+          column: 2
+        },
+        end: {
+          line: 8,
+          column: 45
+        }
+      },
+      "6": {
+        start: {
+          line: 12,
+          column: 18
+        },
+        end: {
+          line: 16,
+          column: 1
+        }
+      },
+      "7": {
+        start: {
+          line: 19,
+          column: 15
+        },
+        end: {
+          line: 38,
+          column: 2
+        }
+      },
+      "8": {
+        start: {
+          line: 41,
+          column: 0
+        },
+        end: {
+          line: 48,
+          column: 1
+        }
+      },
+      "9": {
+        start: {
+          line: 42,
+          column: 2
+        },
+        end: {
+          line: 47,
+          column: 6
+        }
+      },
+      "10": {
+        start: {
+          line: 51,
+          column: 16
+        },
+        end: {
+          line: 89,
+          column: 1
+        }
+      },
+      "11": {
+        start: {
+          line: 53,
+          column: 27
+        },
+        end: {
+          line: 53,
+          column: 53
+        }
+      },
+      "12": {
+        start: {
+          line: 54,
+          column: 27
+        },
+        end: {
+          line: 54,
+          column: 53
+        }
+      },
+      "13": {
+        start: {
+          line: 55,
+          column: 28
+        },
+        end: {
+          line: 55,
+          column: 55
+        }
+      },
+      "14": {
+        start: {
+          line: 56,
+          column: 28
+        },
+        end: {
+          line: 56,
+          column: 55
+        }
+      },
+      "15": {
+        start: {
+          line: 60,
+          column: 4
+        },
+        end: {
+          line: 66,
+          column: 7
+        }
+      },
+      "16": {
+        start: {
+          line: 71,
+          column: 4
+        },
+        end: {
+          line: 76,
+          column: 7
+        }
+      },
+      "17": {
+        start: {
+          line: 81,
+          column: 4
+        },
+        end: {
+          line: 87,
+          column: 7
+        }
+      },
+      "18": {
+        start: {
+          line: 91,
+          column: 0
+        },
+        end: {
+          line: 101,
+          column: 2
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 53,
+            column: 8
+          },
+          end: {
+            line: 53,
+            column: 9
+          }
+        },
+        loc: {
+          start: {
+            line: 53,
+            column: 27
+          },
+          end: {
+            line: 53,
+            column: 53
+          }
+        },
+        line: 53
+      },
+      "1": {
+        name: "(anonymous_1)",
+        decl: {
+          start: {
+            line: 54,
+            column: 8
+          },
+          end: {
+            line: 54,
+            column: 9
+          }
+        },
+        loc: {
+          start: {
+            line: 54,
+            column: 27
+          },
+          end: {
+            line: 54,
+            column: 53
+          }
+        },
+        line: 54
+      },
+      "2": {
+        name: "(anonymous_2)",
+        decl: {
+          start: {
+            line: 55,
+            column: 9
+          },
+          end: {
+            line: 55,
+            column: 10
+          }
+        },
+        loc: {
+          start: {
+            line: 55,
+            column: 28
+          },
+          end: {
+            line: 55,
+            column: 55
+          }
+        },
+        line: 55
+      },
+      "3": {
+        name: "(anonymous_3)",
+        decl: {
+          start: {
+            line: 56,
+            column: 9
+          },
+          end: {
+            line: 56,
+            column: 10
+          }
+        },
+        loc: {
+          start: {
+            line: 56,
+            column: 28
+          },
+          end: {
+            line: 56,
+            column: 55
+          }
+        },
+        line: 56
+      },
+      "4": {
+        name: "(anonymous_4)",
+        decl: {
+          start: {
+            line: 59,
+            column: 9
+          },
+          end: {
+            line: 59,
+            column: 10
+          }
+        },
+        loc: {
+          start: {
+            line: 59,
+            column: 38
+          },
+          end: {
+            line: 67,
+            column: 3
+          }
+        },
+        line: 59
+      },
+      "5": {
+        name: "(anonymous_5)",
+        decl: {
+          start: {
+            line: 70,
+            column: 12
+          },
+          end: {
+            line: 70,
+            column: 13
+          }
+        },
+        loc: {
+          start: {
+            line: 70,
+            column: 32
+          },
+          end: {
+            line: 77,
+            column: 3
+          }
+        },
+        line: 70
+      },
+      "6": {
+        name: "(anonymous_6)",
+        decl: {
+          start: {
+            line: 80,
+            column: 15
+          },
+          end: {
+            line: 80,
+            column: 16
+          }
+        },
+        loc: {
+          start: {
+            line: 80,
+            column: 49
+          },
+          end: {
+            line: 88,
+            column: 3
+          }
+        },
+        line: 80
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 7,
+            column: 0
+          },
+          end: {
+            line: 9,
+            column: 1
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 7,
+            column: 0
+          },
+          end: {
+            line: 9,
+            column: 1
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 7
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 20,
+            column: 9
+          },
+          end: {
+            line: 20,
+            column: 40
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 20,
+            column: 9
+          },
+          end: {
+            line: 20,
+            column: 30
+          }
+        }, {
+          start: {
+            line: 20,
+            column: 34
+          },
+          end: {
+            line: 20,
+            column: 40
+          }
+        }],
+        line: 20
+      },
+      "2": {
+        loc: {
+          start: {
+            line: 41,
+            column: 0
+          },
+          end: {
+            line: 48,
+            column: 1
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 41,
+            column: 0
+          },
+          end: {
+            line: 48,
+            column: 1
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 41
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    b: {
+      "0": [0, 0],
+      "1": [0, 0],
+      "2": [0, 0]
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "d2b634c7eb3084db32e7713db89b14863d943312"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_11f3m442a9 = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_11f3m442a9();
+const winston =
+/* istanbul ignore next */
+(cov_11f3m442a9().s[0]++, require('winston'));
+const path =
+/* istanbul ignore next */
+(cov_11f3m442a9().s[1]++, require('path'));
+const fs =
+/* istanbul ignore next */
+(cov_11f3m442a9().s[2]++, require('fs'));
+
+// Create logs directory if it doesn't exist
+const logsDir =
+/* istanbul ignore next */
+(cov_11f3m442a9().s[3]++, path.join(__dirname, '../../logs'));
+/* istanbul ignore next */
+cov_11f3m442a9().s[4]++;
+if (!fs.existsSync(logsDir)) {
+  /* istanbul ignore next */
+  cov_11f3m442a9().b[0][0]++;
+  cov_11f3m442a9().s[5]++;
+  fs.mkdirSync(logsDir, {
+    recursive: true
+  });
+} else
+/* istanbul ignore next */
+{
+  cov_11f3m442a9().b[0][1]++;
+}
+
+// Define log format
+const logFormat =
+/* istanbul ignore next */
+(cov_11f3m442a9().s[6]++, winston.format.combine(winston.format.timestamp({
+  format: 'YYYY-MM-DD HH:mm:ss'
+}), winston.format.errors({
+  stack: true
+}), winston.format.json()));
+
+// Create logger instance
+const logger =
+/* istanbul ignore next */
+(cov_11f3m442a9().s[7]++, winston.createLogger({
+  level:
+  /* istanbul ignore next */
+  (cov_11f3m442a9().b[1][0]++, process.env.LOG_LEVEL) ||
+  /* istanbul ignore next */
+  (cov_11f3m442a9().b[1][1]++, 'info'),
+  format: logFormat,
+  defaultMeta: {
+    service: 'nutriveda-backend'
+  },
+  transports: [
+  // Write all logs with level 'error' and below to error.log
+  new winston.transports.File({
+    filename: path.join(logsDir, 'error.log'),
+    level: 'error',
+    maxsize: 5242880,
+    // 5MB
+    maxFiles: 5
+  }),
+  // Write all logs with level 'info' and below to combined.log
+  new winston.transports.File({
+    filename: path.join(logsDir, 'combined.log'),
+    maxsize: 5242880,
+    // 5MB
+    maxFiles: 5
+  })]
+}));
+
+// Add console transport for development
+/* istanbul ignore next */
+cov_11f3m442a9().s[8]++;
+if (process.env.NODE_ENV !== 'production') {
+  /* istanbul ignore next */
+  cov_11f3m442a9().b[2][0]++;
+  cov_11f3m442a9().s[9]++;
+  logger.add(new winston.transports.Console({
+    format: winston.format.combine(winston.format.colorize(), winston.format.simple())
+  }));
+} else
+/* istanbul ignore next */
+{
+  cov_11f3m442a9().b[2][1]++;
+}
+
+// Helper functions for structured logging
+const loggers =
+/* istanbul ignore next */
+(cov_11f3m442a9().s[10]++, {
+  // General application logging
+  info: (message, meta) => {
+    /* istanbul ignore next */
+    cov_11f3m442a9().f[0]++;
+    cov_11f3m442a9().s[11]++;
+    return logger.info(message, meta);
+  },
+  warn: (message, meta) => {
+    /* istanbul ignore next */
+    cov_11f3m442a9().f[1]++;
+    cov_11f3m442a9().s[12]++;
+    return logger.warn(message, meta);
+  },
+  error: (message, meta) => {
+    /* istanbul ignore next */
+    cov_11f3m442a9().f[2]++;
+    cov_11f3m442a9().s[13]++;
+    return logger.error(message, meta);
+  },
+  debug: (message, meta) => {
+    /* istanbul ignore next */
+    cov_11f3m442a9().f[3]++;
+    cov_11f3m442a9().s[14]++;
+    return logger.debug(message, meta);
+  },
+  // Audit logging for compliance
+  audit: (action, userId, details) => {
+    /* istanbul ignore next */
+    cov_11f3m442a9().f[4]++;
+    cov_11f3m442a9().s[15]++;
+    logger.info('AUDIT', {
+      action,
+      userId,
+      details,
+      timestamp: new Date().toISOString(),
+      type: 'audit'
+    });
+  },
+  // Security logging
+  security: (event, details) => {
+    /* istanbul ignore next */
+    cov_11f3m442a9().f[5]++;
+    cov_11f3m442a9().s[16]++;
+    logger.warn('SECURITY', {
+      event,
+      details,
+      timestamp: new Date().toISOString(),
+      type: 'security'
+    });
+  },
+  // Performance logging
+  performance: (operation, duration, details) => {
+    /* istanbul ignore next */
+    cov_11f3m442a9().f[6]++;
+    cov_11f3m442a9().s[17]++;
+    logger.info('PERFORMANCE', {
+      operation,
+      duration,
+      details,
+      timestamp: new Date().toISOString(),
+      type: 'performance'
+    });
+  }
+});
+/* istanbul ignore next */
+cov_11f3m442a9().s[18]++;
+module.exports = {
+  logger,
+  loggers,
+  info: loggers.info,
+  warn: loggers.warn,
+  error: loggers.error,
+  debug: loggers.debug,
+  audit: loggers.audit,
+  security: loggers.security,
+  performance: loggers.performance
+};
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJjb3ZfMTFmM200NDJhOSIsImFjdHVhbENvdmVyYWdlIiwid2luc3RvbiIsInMiLCJyZXF1aXJlIiwicGF0aCIsImZzIiwibG9nc0RpciIsImpvaW4iLCJfX2Rpcm5hbWUiLCJleGlzdHNTeW5jIiwiYiIsIm1rZGlyU3luYyIsInJlY3Vyc2l2ZSIsImxvZ0Zvcm1hdCIsImZvcm1hdCIsImNvbWJpbmUiLCJ0aW1lc3RhbXAiLCJlcnJvcnMiLCJzdGFjayIsImpzb24iLCJsb2dnZXIiLCJjcmVhdGVMb2dnZXIiLCJsZXZlbCIsInByb2Nlc3MiLCJlbnYiLCJMT0dfTEVWRUwiLCJkZWZhdWx0TWV0YSIsInNlcnZpY2UiLCJ0cmFuc3BvcnRzIiwiRmlsZSIsImZpbGVuYW1lIiwibWF4c2l6ZSIsIm1heEZpbGVzIiwiTk9ERV9FTlYiLCJhZGQiLCJDb25zb2xlIiwiY29sb3JpemUiLCJzaW1wbGUiLCJsb2dnZXJzIiwiaW5mbyIsIm1lc3NhZ2UiLCJtZXRhIiwiZiIsIndhcm4iLCJlcnJvciIsImRlYnVnIiwiYXVkaXQiLCJhY3Rpb24iLCJ1c2VySWQiLCJkZXRhaWxzIiwiRGF0ZSIsInRvSVNPU3RyaW5nIiwidHlwZSIsInNlY3VyaXR5IiwiZXZlbnQiLCJwZXJmb3JtYW5jZSIsIm9wZXJhdGlvbiIsImR1cmF0aW9uIiwibW9kdWxlIiwiZXhwb3J0cyJdLCJzb3VyY2VzIjpbImxvZ2dlci5qcyJdLCJzb3VyY2VzQ29udGVudCI6WyJjb25zdCB3aW5zdG9uID0gcmVxdWlyZSgnd2luc3RvbicpO1xuY29uc3QgcGF0aCA9IHJlcXVpcmUoJ3BhdGgnKTtcbmNvbnN0IGZzID0gcmVxdWlyZSgnZnMnKTtcblxuLy8gQ3JlYXRlIGxvZ3MgZGlyZWN0b3J5IGlmIGl0IGRvZXNuJ3QgZXhpc3RcbmNvbnN0IGxvZ3NEaXIgPSBwYXRoLmpvaW4oX19kaXJuYW1lLCAnLi4vLi4vbG9ncycpO1xuaWYgKCFmcy5leGlzdHNTeW5jKGxvZ3NEaXIpKSB7XG4gIGZzLm1rZGlyU3luYyhsb2dzRGlyLCB7IHJlY3Vyc2l2ZTogdHJ1ZSB9KTtcbn1cblxuLy8gRGVmaW5lIGxvZyBmb3JtYXRcbmNvbnN0IGxvZ0Zvcm1hdCA9IHdpbnN0b24uZm9ybWF0LmNvbWJpbmUoXG4gIHdpbnN0b24uZm9ybWF0LnRpbWVzdGFtcCh7IGZvcm1hdDogJ1lZWVktTU0tREQgSEg6bW06c3MnIH0pLFxuICB3aW5zdG9uLmZvcm1hdC5lcnJvcnMoeyBzdGFjazogdHJ1ZSB9KSxcbiAgd2luc3Rvbi5mb3JtYXQuanNvbigpXG4pO1xuXG4vLyBDcmVhdGUgbG9nZ2VyIGluc3RhbmNlXG5jb25zdCBsb2dnZXIgPSB3aW5zdG9uLmNyZWF0ZUxvZ2dlcih7XG4gIGxldmVsOiBwcm9jZXNzLmVudi5MT0dfTEVWRUwgfHwgJ2luZm8nLFxuICBmb3JtYXQ6IGxvZ0Zvcm1hdCxcbiAgZGVmYXVsdE1ldGE6IHsgc2VydmljZTogJ251dHJpdmVkYS1iYWNrZW5kJyB9LFxuICB0cmFuc3BvcnRzOiBbXG4gICAgLy8gV3JpdGUgYWxsIGxvZ3Mgd2l0aCBsZXZlbCAnZXJyb3InIGFuZCBiZWxvdyB0byBlcnJvci5sb2dcbiAgICBuZXcgd2luc3Rvbi50cmFuc3BvcnRzLkZpbGUoeyBcbiAgICAgIGZpbGVuYW1lOiBwYXRoLmpvaW4obG9nc0RpciwgJ2Vycm9yLmxvZycpLCBcbiAgICAgIGxldmVsOiAnZXJyb3InLFxuICAgICAgbWF4c2l6ZTogNTI0Mjg4MCwgLy8gNU1CXG4gICAgICBtYXhGaWxlczogNVxuICAgIH0pLFxuICAgIC8vIFdyaXRlIGFsbCBsb2dzIHdpdGggbGV2ZWwgJ2luZm8nIGFuZCBiZWxvdyB0byBjb21iaW5lZC5sb2dcbiAgICBuZXcgd2luc3Rvbi50cmFuc3BvcnRzLkZpbGUoeyBcbiAgICAgIGZpbGVuYW1lOiBwYXRoLmpvaW4obG9nc0RpciwgJ2NvbWJpbmVkLmxvZycpLFxuICAgICAgbWF4c2l6ZTogNTI0Mjg4MCwgLy8gNU1CXG4gICAgICBtYXhGaWxlczogNVxuICAgIH0pXG4gIF1cbn0pO1xuXG4vLyBBZGQgY29uc29sZSB0cmFuc3BvcnQgZm9yIGRldmVsb3BtZW50XG5pZiAocHJvY2Vzcy5lbnYuTk9ERV9FTlYgIT09ICdwcm9kdWN0aW9uJykge1xuICBsb2dnZXIuYWRkKG5ldyB3aW5zdG9uLnRyYW5zcG9ydHMuQ29uc29sZSh7XG4gICAgZm9ybWF0OiB3aW5zdG9uLmZvcm1hdC5jb21iaW5lKFxuICAgICAgd2luc3Rvbi5mb3JtYXQuY29sb3JpemUoKSxcbiAgICAgIHdpbnN0b24uZm9ybWF0LnNpbXBsZSgpXG4gICAgKVxuICB9KSk7XG59XG5cbi8vIEhlbHBlciBmdW5jdGlvbnMgZm9yIHN0cnVjdHVyZWQgbG9nZ2luZ1xuY29uc3QgbG9nZ2VycyA9IHtcbiAgLy8gR2VuZXJhbCBhcHBsaWNhdGlvbiBsb2dnaW5nXG4gIGluZm86IChtZXNzYWdlLCBtZXRhKSA9PiBsb2dnZXIuaW5mbyhtZXNzYWdlLCBtZXRhKSxcbiAgd2FybjogKG1lc3NhZ2UsIG1ldGEpID0+IGxvZ2dlci53YXJuKG1lc3NhZ2UsIG1ldGEpLFxuICBlcnJvcjogKG1lc3NhZ2UsIG1ldGEpID0+IGxvZ2dlci5lcnJvcihtZXNzYWdlLCBtZXRhKSxcbiAgZGVidWc6IChtZXNzYWdlLCBtZXRhKSA9PiBsb2dnZXIuZGVidWcobWVzc2FnZSwgbWV0YSksXG4gIFxuICAvLyBBdWRpdCBsb2dnaW5nIGZvciBjb21wbGlhbmNlXG4gIGF1ZGl0OiAoYWN0aW9uLCB1c2VySWQsIGRldGFpbHMpID0+IHtcbiAgICBsb2dnZXIuaW5mbygnQVVESVQnLCB7XG4gICAgICBhY3Rpb24sXG4gICAgICB1c2VySWQsXG4gICAgICBkZXRhaWxzLFxuICAgICAgdGltZXN0YW1wOiBuZXcgRGF0ZSgpLnRvSVNPU3RyaW5nKCksXG4gICAgICB0eXBlOiAnYXVkaXQnXG4gICAgfSk7XG4gIH0sXG4gIFxuICAvLyBTZWN1cml0eSBsb2dnaW5nXG4gIHNlY3VyaXR5OiAoZXZlbnQsIGRldGFpbHMpID0+IHtcbiAgICBsb2dnZXIud2FybignU0VDVVJJVFknLCB7XG4gICAgICBldmVudCxcbiAgICAgIGRldGFpbHMsXG4gICAgICB0aW1lc3RhbXA6IG5ldyBEYXRlKCkudG9JU09TdHJpbmcoKSxcbiAgICAgIHR5cGU6ICdzZWN1cml0eSdcbiAgICB9KTtcbiAgfSxcbiAgXG4gIC8vIFBlcmZvcm1hbmNlIGxvZ2dpbmdcbiAgcGVyZm9ybWFuY2U6IChvcGVyYXRpb24sIGR1cmF0aW9uLCBkZXRhaWxzKSA9PiB7XG4gICAgbG9nZ2VyLmluZm8oJ1BFUkZPUk1BTkNFJywge1xuICAgICAgb3BlcmF0aW9uLFxuICAgICAgZHVyYXRpb24sXG4gICAgICBkZXRhaWxzLFxuICAgICAgdGltZXN0YW1wOiBuZXcgRGF0ZSgpLnRvSVNPU3RyaW5nKCksXG4gICAgICB0eXBlOiAncGVyZm9ybWFuY2UnXG4gICAgfSk7XG4gIH1cbn07XG5cbm1vZHVsZS5leHBvcnRzID0ge1xuICBsb2dnZXIsXG4gIGxvZ2dlcnMsXG4gIGluZm86IGxvZ2dlcnMuaW5mbyxcbiAgd2FybjogbG9nZ2Vycy53YXJuLFxuICBlcnJvcjogbG9nZ2Vycy5lcnJvcixcbiAgZGVidWc6IGxvZ2dlcnMuZGVidWcsXG4gIGF1ZGl0OiBsb2dnZXJzLmF1ZGl0LFxuICBzZWN1cml0eTogbG9nZ2Vycy5zZWN1cml0eSxcbiAgcGVyZm9ybWFuY2U6IGxvZ2dlcnMucGVyZm9ybWFuY2Vcbn07Il0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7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

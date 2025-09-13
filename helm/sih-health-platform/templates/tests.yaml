@@ -1,0 +1,565 @@
+{{- if .Values.tests.enabled }}
+# Test ConfigMap with test scripts
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-test-scripts
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: tests
+data:
+  health-check.sh: |
+    #!/bin/bash
+    set -euo pipefail
+    
+    # Configuration
+    BACKEND_URL="http://{{ include "sih-health-platform.fullname" . }}-backend:{{ .Values.backend.service.port }}"
+    FRONTEND_URL="http://{{ include "sih-health-platform.fullname" . }}-frontend:{{ .Values.frontend.service.port }}"
+    TIMEOUT=30
+    
+    # Logging function
+    log() {
+        echo "[$(date +'%Y-%m-%d %H:%M:%S')] $1"
+    }
+    
+    # Test function
+    test_endpoint() {
+        local url=$1
+        local expected_status=${2:-200}
+        local description=$3
+        
+        log "Testing: $description"
+        log "URL: $url"
+        
+        response=$(curl -s -w "\n%{http_code}" --max-time $TIMEOUT "$url" || echo "000")
+        status_code=$(echo "$response" | tail -n1)
+        body=$(echo "$response" | head -n -1)
+        
+        if [ "$status_code" = "$expected_status" ]; then
+            log "✅ PASS: $description (Status: $status_code)"
+            return 0
+        else
+            log "❌ FAIL: $description (Expected: $expected_status, Got: $status_code)"
+            log "Response body: $body"
+            return 1
+        fi
+    }
+    
+    # Start tests
+    log "Starting health check tests..."
+    
+    # Backend health checks
+    test_endpoint "$BACKEND_URL/health" 200 "Backend health endpoint"
+    test_endpoint "$BACKEND_URL/api/v1/health" 200 "Backend API health endpoint"
+    test_endpoint "$BACKEND_URL/metrics" 200 "Backend metrics endpoint"
+    
+    # Frontend health checks
+    test_endpoint "$FRONTEND_URL/" 200 "Frontend root endpoint"
+    test_endpoint "$FRONTEND_URL/health" 200 "Frontend health endpoint"
+    
+    {{- if .Values.mongodb.enabled }}
+    # Database connectivity test
+    test_endpoint "$BACKEND_URL/api/v1/health/database" 200 "Database connectivity"
+    {{- end }}
+    
+    {{- if .Values.redis.enabled }}
+    # Redis connectivity test
+    test_endpoint "$BACKEND_URL/api/v1/health/cache" 200 "Redis connectivity"
+    {{- end }}
+    
+    log "All health check tests completed successfully!"
+  
+  api-tests.sh: |
+    #!/bin/bash
+    set -euo pipefail
+    
+    # Configuration
+    BACKEND_URL="http://{{ include "sih-health-platform.fullname" . }}-backend:{{ .Values.backend.service.port }}"
+    API_BASE="$BACKEND_URL/api/v1"
+    TIMEOUT=30
+    
+    # Logging function
+    log() {
+        echo "[$(date +'%Y-%m-%d %H:%M:%S')] $1"
+    }
+    
+    # API test function
+    test_api() {
+        local method=$1
+        local endpoint=$2
+        local expected_status=${3:-200}
+        local data=${4:-""}
+        local description=$5
+        
+        log "Testing: $description"
+        log "$method $API_BASE$endpoint"
+        
+        if [ -n "$data" ]; then
+            response=$(curl -s -w "\n%{http_code}" -X "$method" \
+                -H "Content-Type: application/json" \
+                -d "$data" \
+                --max-time $TIMEOUT \
+                "$API_BASE$endpoint" || echo "000")
+        else
+            response=$(curl -s -w "\n%{http_code}" -X "$method" \
+                --max-time $TIMEOUT \
+                "$API_BASE$endpoint" || echo "000")
+        fi
+        
+        status_code=$(echo "$response" | tail -n1)
+        body=$(echo "$response" | head -n -1)
+        
+        if [ "$status_code" = "$expected_status" ]; then
+            log "✅ PASS: $description (Status: $status_code)"
+            return 0
+        else
+            log "❌ FAIL: $description (Expected: $expected_status, Got: $status_code)"
+            log "Response body: $body"
+            return 1
+        fi
+    }
+    
+    # Start API tests
+    log "Starting API tests..."
+    
+    # Public endpoints (no auth required)
+    test_api "GET" "/health" 200 "" "API health check"
+    test_api "GET" "/docs" 200 "" "API documentation"
+    test_api "POST" "/auth/register" 400 "{}" "Registration with empty data (should fail)"
+    test_api "POST" "/auth/login" 400 "{}" "Login with empty data (should fail)"
+    
+    # Test user registration
+    register_data='{
+        "email": "test@example.com",
+        "password": "TestPassword123!",
+        "firstName": "Test",
+        "lastName": "User",
+        "phoneNumber": "+1234567890"
+    }'
+    
+    test_api "POST" "/auth/register" 201 "$register_data" "User registration"
+    
+    # Test user login
+    login_data='{
+        "email": "test@example.com",
+        "password": "TestPassword123!"
+    }'
+    
+    login_response=$(curl -s -X POST \
+        -H "Content-Type: application/json" \
+        -d "$login_data" \
+        --max-time $TIMEOUT \
+        "$API_BASE/auth/login")
+    
+    # Extract token for authenticated requests
+    token=$(echo "$login_response" | grep -o '"token":"[^"]*' | cut -d'"' -f4 || echo "")
+    
+    if [ -n "$token" ]; then
+        log "✅ Login successful, token obtained"
+        
+        # Test authenticated endpoints
+        test_api_auth() {
+            local method=$1
+            local endpoint=$2
+            local expected_status=${3:-200}
+            local data=${4:-""}
+            local description=$5
+            
+            log "Testing: $description (Authenticated)"
+            
+            if [ -n "$data" ]; then
+                response=$(curl -s -w "\n%{http_code}" -X "$method" \
+                    -H "Content-Type: application/json" \
+                    -H "Authorization: Bearer $token" \
+                    -d "$data" \
+                    --max-time $TIMEOUT \
+                    "$API_BASE$endpoint" || echo "000")
+            else
+                response=$(curl -s -w "\n%{http_code}" -X "$method" \
+                    -H "Authorization: Bearer $token" \
+                    --max-time $TIMEOUT \
+                    "$API_BASE$endpoint" || echo "000")
+            fi
+            
+            status_code=$(echo "$response" | tail -n1)
+            
+            if [ "$status_code" = "$expected_status" ]; then
+                log "✅ PASS: $description (Status: $status_code)"
+                return 0
+            else
+                log "❌ FAIL: $description (Expected: $expected_status, Got: $status_code)"
+                return 1
+            fi
+        }
+        
+        # Test authenticated endpoints
+        test_api_auth "GET" "/users/profile" 200 "" "Get user profile"
+        test_api_auth "GET" "/patients" 200 "" "Get patients list"
+        test_api_auth "GET" "/appointments" 200 "" "Get appointments list"
+        test_api_auth "GET" "/medical-records" 200 "" "Get medical records list"
+        
+    else
+        log "❌ Login failed, skipping authenticated tests"
+    fi
+    
+    log "API tests completed!"
+  
+  performance-test.sh: |
+    #!/bin/bash
+    set -euo pipefail
+    
+    # Configuration
+    BACKEND_URL="http://{{ include "sih-health-platform.fullname" . }}-backend:{{ .Values.backend.service.port }}"
+    FRONTEND_URL="http://{{ include "sih-health-platform.fullname" . }}-frontend:{{ .Values.frontend.service.port }}"
+    CONCURRENT_USERS=${CONCURRENT_USERS:-10}
+    DURATION=${DURATION:-30}
+    
+    # Logging function
+    log() {
+        echo "[$(date +'%Y-%m-%d %H:%M:%S')] $1"
+    }
+    
+    # Performance test function
+    performance_test() {
+        local url=$1
+        local description=$2
+        
+        log "Performance testing: $description"
+        log "URL: $url"
+        log "Concurrent users: $CONCURRENT_USERS, Duration: ${DURATION}s"
+        
+        # Use Apache Bench for performance testing
+        ab_result=$(ab -n $((CONCURRENT_USERS * 10)) -c $CONCURRENT_USERS -t $DURATION "$url" 2>/dev/null || echo "failed")
+        
+        if [ "$ab_result" != "failed" ]; then
+            requests_per_second=$(echo "$ab_result" | grep "Requests per second" | awk '{print $4}')
+            time_per_request=$(echo "$ab_result" | grep "Time per request" | head -1 | awk '{print $4}')
+            failed_requests=$(echo "$ab_result" | grep "Failed requests" | awk '{print $3}')
+            
+            log "✅ Results for $description:"
+            log "   - Requests per second: $requests_per_second"
+            log "   - Time per request: ${time_per_request}ms"
+            log "   - Failed requests: $failed_requests"
+            
+            # Check if performance is acceptable
+            if (( $(echo "$requests_per_second > 10" | bc -l) )) && [ "$failed_requests" = "0" ]; then
+                log "✅ PASS: Performance test for $description"
+                return 0
+            else
+                log "❌ FAIL: Performance test for $description (Low RPS or failed requests)"
+                return 1
+            fi
+        else
+            log "❌ FAIL: Performance test failed for $description"
+            return 1
+        fi
+    }
+    
+    # Start performance tests
+    log "Starting performance tests..."
+    
+    performance_test "$BACKEND_URL/health" "Backend health endpoint"
+    performance_test "$FRONTEND_URL/" "Frontend root endpoint"
+    
+    log "Performance tests completed!"
+  
+  security-test.sh: |
+    #!/bin/bash
+    set -euo pipefail
+    
+    # Configuration
+    BACKEND_URL="http://{{ include "sih-health-platform.fullname" . }}-backend:{{ .Values.backend.service.port }}"
+    FRONTEND_URL="http://{{ include "sih-health-platform.fullname" . }}-frontend:{{ .Values.frontend.service.port }}"
+    
+    # Logging function
+    log() {
+        echo "[$(date +'%Y-%m-%d %H:%M:%S')] $1"
+    }
+    
+    # Security test function
+    security_test() {
+        local url=$1
+        local expected_status=$2
+        local description=$3
+        local headers=${4:-""}
+        
+        log "Security testing: $description"
+        
+        if [ -n "$headers" ]; then
+            response=$(curl -s -w "\n%{http_code}" $headers "$url" || echo "000")
+        else
+            response=$(curl -s -w "\n%{http_code}" "$url" || echo "000")
+        fi
+        
+        status_code=$(echo "$response" | tail -n1)
+        headers_response=$(echo "$response" | head -n -1)
+        
+        if [ "$status_code" = "$expected_status" ]; then
+            log "✅ PASS: $description (Status: $status_code)"
+            return 0
+        else
+            log "❌ FAIL: $description (Expected: $expected_status, Got: $status_code)"
+            return 1
+        fi
+    }
+    
+    # Start security tests
+    log "Starting security tests..."
+    
+    # Test for security headers
+    log "Checking security headers..."
+    headers_response=$(curl -s -I "$FRONTEND_URL/" || echo "")
+    
+    if echo "$headers_response" | grep -i "x-frame-options" > /dev/null; then
+        log "✅ PASS: X-Frame-Options header present"
+    else
+        log "❌ FAIL: X-Frame-Options header missing"
+    fi
+    
+    if echo "$headers_response" | grep -i "x-content-type-options" > /dev/null; then
+        log "✅ PASS: X-Content-Type-Options header present"
+    else
+        log "❌ FAIL: X-Content-Type-Options header missing"
+    fi
+    
+    if echo "$headers_response" | grep -i "strict-transport-security" > /dev/null; then
+        log "✅ PASS: Strict-Transport-Security header present"
+    else
+        log "⚠️  WARN: Strict-Transport-Security header missing (may be handled by ingress)"
+    fi
+    
+    # Test unauthorized access to protected endpoints
+    security_test "$BACKEND_URL/api/v1/users/profile" 401 "Unauthorized access to profile endpoint"
+    security_test "$BACKEND_URL/api/v1/admin/users" 401 "Unauthorized access to admin endpoint"
+    
+    # Test SQL injection attempts (should be blocked)
+    security_test "$BACKEND_URL/api/v1/auth/login" 400 "SQL injection attempt" "-d '{\"email\": \"admin'; DROP TABLE users; --\", \"password\": \"test\"}' -H 'Content-Type: application/json'"
+    
+    # Test XSS attempts (should be sanitized)
+    security_test "$BACKEND_URL/api/v1/search?q=<script>alert('xss')</script>" 400 "XSS attempt in query parameter"
+    
+    log "Security tests completed!"
+---
+# Health Check Test Pod
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-test-health
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: test
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-weight": "1"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  {{- with .Values.tests.imagePullSecrets }}
+  imagePullSecrets:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  containers:
+    - name: health-test
+      image: {{ .Values.tests.image.repository }}:{{ .Values.tests.image.tag | default "latest" }}
+      imagePullPolicy: {{ .Values.tests.image.pullPolicy }}
+      command: ["/bin/bash", "/tests/health-check.sh"]
+      env:
+        - name: BACKEND_SERVICE
+          value: {{ include "sih-health-platform.fullname" . }}-backend
+        - name: FRONTEND_SERVICE
+          value: {{ include "sih-health-platform.fullname" . }}-frontend
+      resources:
+        {{- toYaml .Values.tests.resources | nindent 8 }}
+      volumeMounts:
+        - name: test-scripts
+          mountPath: /tests
+  volumes:
+    - name: test-scripts
+      configMap:
+        name: {{ include "sih-health-platform.fullname" . }}-test-scripts
+        defaultMode: 0755
+---
+# API Test Pod
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-test-api
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: test
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-weight": "2"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  {{- with .Values.tests.imagePullSecrets }}
+  imagePullSecrets:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  containers:
+    - name: api-test
+      image: {{ .Values.tests.image.repository }}:{{ .Values.tests.image.tag | default "latest" }}
+      imagePullPolicy: {{ .Values.tests.image.pullPolicy }}
+      command: ["/bin/bash", "/tests/api-tests.sh"]
+      env:
+        - name: BACKEND_SERVICE
+          value: {{ include "sih-health-platform.fullname" . }}-backend
+      resources:
+        {{- toYaml .Values.tests.resources | nindent 8 }}
+      volumeMounts:
+        - name: test-scripts
+          mountPath: /tests
+  volumes:
+    - name: test-scripts
+      configMap:
+        name: {{ include "sih-health-platform.fullname" . }}-test-scripts
+        defaultMode: 0755
+---
+{{- if .Values.tests.performance.enabled }}
+# Performance Test Pod
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-test-performance
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: test
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-weight": "3"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  {{- with .Values.tests.imagePullSecrets }}
+  imagePullSecrets:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  containers:
+    - name: performance-test
+      image: {{ .Values.tests.performance.image.repository }}:{{ .Values.tests.performance.image.tag | default "latest" }}
+      imagePullPolicy: {{ .Values.tests.performance.image.pullPolicy }}
+      command: ["/bin/bash", "/tests/performance-test.sh"]
+      env:
+        - name: CONCURRENT_USERS
+          value: {{ .Values.tests.performance.concurrentUsers | quote }}
+        - name: DURATION
+          value: {{ .Values.tests.performance.duration | quote }}
+      resources:
+        {{- toYaml .Values.tests.performance.resources | nindent 8 }}
+      volumeMounts:
+        - name: test-scripts
+          mountPath: /tests
+  volumes:
+    - name: test-scripts
+      configMap:
+        name: {{ include "sih-health-platform.fullname" . }}-test-scripts
+        defaultMode: 0755
+---
+{{- end }}
+
+{{- if .Values.tests.security.enabled }}
+# Security Test Pod
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-test-security
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: test
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-weight": "4"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  {{- with .Values.tests.imagePullSecrets }}
+  imagePullSecrets:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  containers:
+    - name: security-test
+      image: {{ .Values.tests.security.image.repository }}:{{ .Values.tests.security.image.tag | default "latest" }}
+      imagePullPolicy: {{ .Values.tests.security.image.pullPolicy }}
+      command: ["/bin/bash", "/tests/security-test.sh"]
+      resources:
+        {{- toYaml .Values.tests.security.resources | nindent 8 }}
+      volumeMounts:
+        - name: test-scripts
+          mountPath: /tests
+  volumes:
+    - name: test-scripts
+      configMap:
+        name: {{ include "sih-health-platform.fullname" . }}-test-scripts
+        defaultMode: 0755
+---
+{{- end }}
+
+{{- if .Values.tests.integration.enabled }}
+# Integration Test Job
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-integration-test
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: test
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-weight": "5"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: {{ .Values.tests.integration.backoffLimit | default 2 }}
+  activeDeadlineSeconds: {{ .Values.tests.integration.activeDeadlineSeconds | default 600 }}
+  template:
+    metadata:
+      labels:
+        {{- include "sih-health-platform.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: test
+    spec:
+      restartPolicy: OnFailure
+      {{- with .Values.tests.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: integration-test
+          image: {{ .Values.tests.integration.image.repository }}:{{ .Values.tests.integration.image.tag | default "latest" }}
+          imagePullPolicy: {{ .Values.tests.integration.image.pullPolicy }}
+          command: {{ .Values.tests.integration.command }}
+          args: {{ .Values.tests.integration.args }}
+          env:
+            - name: BACKEND_URL
+              value: "http://{{ include "sih-health-platform.fullname" . }}-backend:{{ .Values.backend.service.port }}"
+            - name: FRONTEND_URL
+              value: "http://{{ include "sih-health-platform.fullname" . }}-frontend:{{ .Values.frontend.service.port }}"
+            {{- if .Values.mongodb.enabled }}
+            - name: MONGODB_URL
+              value: {{ include "sih-health-platform.mongodb.connectionString" . }}
+            {{- end }}
+            {{- if .Values.redis.enabled }}
+            - name: REDIS_URL
+              value: {{ include "sih-health-platform.redis.connectionString" . }}
+            {{- end }}
+            {{- with .Values.tests.integration.env }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          resources:
+            {{- toYaml .Values.tests.integration.resources | nindent 12 }}
+          {{- with .Values.tests.integration.volumeMounts }}
+          volumeMounts:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+      {{- with .Values.tests.integration.volumes }}
+      volumes:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+---
+{{- end }}
+{{- end }}

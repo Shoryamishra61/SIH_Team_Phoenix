@@ -1,0 +1,794 @@
+# Default values for SIH Health Management Platform
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Global configuration
+global:
+  # Image registry
+  imageRegistry: ""
+  # Image pull secrets
+  imagePullSecrets: []
+  # Storage class for persistent volumes
+  storageClass: "fast-ssd"
+  # Timezone
+  timezone: "UTC"
+  # Environment
+  environment: "production"
+  # Domain configuration
+  domain: "sih-phoenix.com"
+  # Namespace
+  namespace: "sih-health-platform"
+
+# Application metadata
+app:
+  name: "sih-health-platform"
+  version: "1.0.0"
+  labels:
+    app: "sih-health-platform"
+    version: "1.0.0"
+    component: "health-management"
+    part-of: "sih-platform"
+    managed-by: "helm"
+
+# Backend application configuration
+backend:
+  enabled: true
+  
+  # Image configuration
+  image:
+    registry: "ghcr.io"
+    repository: "sih-team-phoenix/health-platform-backend"
+    tag: "1.0.0"
+    pullPolicy: "IfNotPresent"
+  
+  # Replica configuration
+  replicaCount: 3
+  
+  # Service configuration
+  service:
+    type: "ClusterIP"
+    port: 3000
+    targetPort: 3000
+    annotations: {}
+  
+  # Resource limits and requests
+  resources:
+    requests:
+      memory: "512Mi"
+      cpu: "250m"
+    limits:
+      memory: "1Gi"
+      cpu: "500m"
+  
+  # Environment variables
+  env:
+    NODE_ENV: "production"
+    PORT: "3000"
+    LOG_LEVEL: "info"
+    CORS_ORIGIN: "https://health.sih-phoenix.com"
+    SESSION_SECRET: "CHANGE_ME_SESSION_SECRET"
+    JWT_SECRET: "CHANGE_ME_JWT_SECRET"
+    BCRYPT_ROUNDS: "12"
+    RATE_LIMIT_WINDOW: "900000"
+    RATE_LIMIT_MAX: "100"
+    FILE_UPLOAD_MAX_SIZE: "10485760"
+    WEBSOCKET_ENABLED: "true"
+    METRICS_ENABLED: "true"
+    HEALTH_CHECK_ENABLED: "true"
+  
+  # Health checks
+  livenessProbe:
+    httpGet:
+      path: "/health"
+      port: 3000
+    initialDelaySeconds: 30
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 3
+  
+  readinessProbe:
+    httpGet:
+      path: "/ready"
+      port: 3000
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  
+  # Security context
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop:
+        - ALL
+  
+  # Node selector
+  nodeSelector: {}
+  
+  # Tolerations
+  tolerations: []
+  
+  # Affinity
+  affinity: {}
+  
+  # Autoscaling
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+  
+  # Pod disruption budget
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 2
+
+# Frontend application configuration
+frontend:
+  enabled: true
+  
+  # Image configuration
+  image:
+    registry: "ghcr.io"
+    repository: "sih-team-phoenix/health-platform-frontend"
+    tag: "1.0.0"
+    pullPolicy: "IfNotPresent"
+  
+  # Replica configuration
+  replicaCount: 2
+  
+  # Service configuration
+  service:
+    type: "ClusterIP"
+    port: 80
+    targetPort: 80
+    annotations: {}
+  
+  # Resource limits and requests
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "50m"
+    limits:
+      memory: "256Mi"
+      cpu: "100m"
+  
+  # Environment variables
+  env:
+    REACT_APP_API_URL: "https://api.sih-phoenix.com"
+    REACT_APP_WS_URL: "wss://api.sih-phoenix.com"
+    REACT_APP_ENVIRONMENT: "production"
+    REACT_APP_VERSION: "1.0.0"
+    REACT_APP_SENTRY_DSN: ""
+    REACT_APP_GA_TRACKING_ID: ""
+  
+  # Health checks
+  livenessProbe:
+    httpGet:
+      path: "/"
+      port: 80
+    initialDelaySeconds: 30
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 3
+  
+  readinessProbe:
+    httpGet:
+      path: "/"
+      port: 80
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  
+  # Security context
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+    fsGroup: 101
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop:
+        - ALL
+  
+  # Node selector
+  nodeSelector: {}
+  
+  # Tolerations
+  tolerations: []
+  
+  # Affinity
+  affinity: {}
+  
+  # Autoscaling
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+  
+  # Pod disruption budget
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+
+# MongoDB configuration
+mongodb:
+  enabled: true
+  
+  # Use external MongoDB (set to false to use included MongoDB)
+  external: false
+  
+  # External MongoDB configuration (when external: true)
+  externalConfig:
+    host: "mongodb.example.com"
+    port: 27017
+    database: "sih_health_platform"
+    username: "sih_user"
+    password: "CHANGE_ME_MONGODB_PASSWORD"
+    authDatabase: "admin"
+    ssl: true
+    replicaSet: ""
+  
+  # Internal MongoDB configuration (when external: false)
+  auth:
+    enabled: true
+    rootUser: "root"
+    rootPassword: "CHANGE_ME_MONGODB_ROOT_PASSWORD"
+    username: "sih_user"
+    password: "CHANGE_ME_MONGODB_PASSWORD"
+    database: "sih_health_platform"
+  
+  # Architecture
+  architecture: "replicaset"
+  replicaCount: 3
+  
+  # Persistence
+  persistence:
+    enabled: true
+    storageClass: "fast-ssd"
+    size: "20Gi"
+    accessModes:
+      - "ReadWriteOnce"
+  
+  # Resources
+  resources:
+    requests:
+      memory: "1Gi"
+      cpu: "500m"
+    limits:
+      memory: "2Gi"
+      cpu: "1000m"
+  
+  # Metrics
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+  
+  # Backup
+  backup:
+    enabled: true
+    schedule: "0 2 * * *"
+    retention: "7d"
+
+# Redis configuration
+redis:
+  enabled: true
+  
+  # Use external Redis (set to false to use included Redis)
+  external: false
+  
+  # External Redis configuration (when external: true)
+  externalConfig:
+    host: "redis.example.com"
+    port: 6379
+    password: "CHANGE_ME_REDIS_PASSWORD"
+    database: 0
+    ssl: true
+  
+  # Internal Redis configuration (when external: false)
+  auth:
+    enabled: true
+    password: "CHANGE_ME_REDIS_PASSWORD"
+  
+  # Architecture
+  architecture: "replication"
+  
+  # Master configuration
+  master:
+    count: 1
+    persistence:
+      enabled: true
+      storageClass: "fast-ssd"
+      size: "5Gi"
+    resources:
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+      limits:
+        memory: "512Mi"
+        cpu: "200m"
+  
+  # Replica configuration
+  replica:
+    replicaCount: 2
+    persistence:
+      enabled: true
+      storageClass: "fast-ssd"
+      size: "5Gi"
+    resources:
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+      limits:
+        memory: "512Mi"
+        cpu: "200m"
+  
+  # Sentinel configuration
+  sentinel:
+    enabled: true
+    masterSet: "sih-redis"
+  
+  # Metrics
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+
+# Ingress configuration
+ingress:
+  enabled: true
+  
+  # Ingress class
+  className: "nginx"
+  
+  # Annotations
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/rate-limit-window: "1m"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/websocket-services: "backend-service"
+  
+  # Hosts configuration
+  hosts:
+    - host: "health.sih-phoenix.com"
+      paths:
+        - path: "/api"
+          pathType: "Prefix"
+          service: "backend"
+          port: 3000
+        - path: "/socket.io"
+          pathType: "Prefix"
+          service: "backend"
+          port: 3000
+        - path: "/"
+          pathType: "Prefix"
+          service: "frontend"
+          port: 80
+    - host: "api.sih-phoenix.com"
+      paths:
+        - path: "/"
+          pathType: "Prefix"
+          service: "backend"
+          port: 3000
+  
+  # TLS configuration
+  tls:
+    - secretName: "sih-health-platform-tls"
+      hosts:
+        - "health.sih-phoenix.com"
+        - "api.sih-phoenix.com"
+
+# SSL/TLS Certificate configuration
+certManager:
+  enabled: true
+  
+  # Cluster issuer
+  clusterIssuer:
+    name: "letsencrypt-prod"
+    email: "admin@sih-phoenix.com"
+    server: "https://acme-v02.api.letsencrypt.org/directory"
+  
+  # DNS solver (optional)
+  dnsSolver:
+    enabled: false
+    provider: "cloudflare"
+    apiToken: "CHANGE_ME_CLOUDFLARE_API_TOKEN"
+
+# Monitoring configuration
+monitoring:
+  enabled: true
+  
+  # Prometheus configuration
+  prometheus:
+    enabled: true
+    
+    # Storage
+    persistence:
+      enabled: true
+      storageClass: "fast-ssd"
+      size: "20Gi"
+    
+    # Resources
+    resources:
+      requests:
+        memory: "1Gi"
+        cpu: "500m"
+      limits:
+        memory: "2Gi"
+        cpu: "1000m"
+    
+    # Retention
+    retention: "30d"
+    retentionSize: "10GB"
+    
+    # External URL
+    externalUrl: "https://prometheus.sih-phoenix.com"
+  
+  # Grafana configuration
+  grafana:
+    enabled: true
+    
+    # Admin credentials
+    adminUser: "admin"
+    adminPassword: "CHANGE_ME_GRAFANA_PASSWORD"
+    
+    # Storage
+    persistence:
+      enabled: true
+      storageClass: "fast-ssd"
+      size: "5Gi"
+    
+    # Resources
+    resources:
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+      limits:
+        memory: "512Mi"
+        cpu: "200m"
+    
+    # External URL
+    externalUrl: "https://grafana.sih-phoenix.com"
+    
+    # Plugins
+    plugins:
+      - "grafana-piechart-panel"
+      - "grafana-worldmap-panel"
+      - "grafana-clock-panel"
+  
+  # Jaeger configuration
+  jaeger:
+    enabled: true
+    
+    # Storage type
+    storage:
+      type: "memory"
+    
+    # Resources
+    resources:
+      requests:
+        memory: "256Mi"
+        cpu: "100m"
+      limits:
+        memory: "512Mi"
+        cpu: "200m"
+  
+  # AlertManager configuration
+  alertmanager:
+    enabled: true
+    
+    # SMTP configuration
+    smtp:
+      smarthost: "localhost:587"
+      from: "alerts@sih-phoenix.com"
+      username: "alerts@sih-phoenix.com"
+      password: "CHANGE_ME_SMTP_PASSWORD"
+    
+    # Slack configuration
+    slack:
+      apiUrl: "CHANGE_ME_SLACK_WEBHOOK_URL"
+      channel: "#alerts"
+    
+    # Email recipients
+    email:
+      critical: "admin@sih-phoenix.com"
+      warning: "team@sih-phoenix.com"
+
+# Logging configuration
+logging:
+  enabled: true
+  
+  # Log level
+  level: "info"
+  
+  # Log format
+  format: "json"
+  
+  # Centralized logging
+  centralized:
+    enabled: true
+    endpoint: "https://logs.sih-phoenix.com"
+
+# Security configuration
+security:
+  # Pod Security Standards
+  podSecurityStandards:
+    enabled: true
+    enforce: "restricted"
+    audit: "restricted"
+    warn: "restricted"
+  
+  # Network Policies
+  networkPolicies:
+    enabled: true
+    
+    # Default deny all
+    defaultDenyAll: true
+    
+    # Allow specific traffic
+    allowIngress: true
+    allowEgress: true
+    allowDNS: true
+  
+  # Service Mesh (Istio)
+  serviceMesh:
+    enabled: false
+    mtls: "STRICT"
+  
+  # Image scanning
+  imageScanning:
+    enabled: true
+    policy: "high"
+
+# Backup configuration
+backup:
+  enabled: true
+  
+  # Schedule (cron format)
+  schedule: "0 2 * * *"
+  
+  # Retention policy
+  retention:
+    daily: 7
+    weekly: 4
+    monthly: 12
+  
+  # Storage configuration
+  storage:
+    type: "s3"
+    bucket: "sih-health-platform-backups"
+    region: "us-east-1"
+    accessKey: "CHANGE_ME_S3_ACCESS_KEY"
+    secretKey: "CHANGE_ME_S3_SECRET_KEY"
+  
+  # Encryption
+  encryption:
+    enabled: true
+    key: "CHANGE_ME_BACKUP_ENCRYPTION_KEY"
+
+# Disaster Recovery configuration
+disasterRecovery:
+  enabled: false
+  
+  # Multi-region setup
+  multiRegion:
+    enabled: false
+    regions:
+      - "us-east-1"
+      - "us-west-2"
+  
+  # Cross-region replication
+  replication:
+    enabled: false
+    schedule: "0 */6 * * *"
+
+# Performance configuration
+performance:
+  # CDN configuration
+  cdn:
+    enabled: false
+    provider: "cloudflare"
+    zone: "sih-phoenix.com"
+  
+  # Caching
+  caching:
+    enabled: true
+    ttl: 3600
+    
+    # Redis cache
+    redis:
+      enabled: true
+      keyPrefix: "sih:cache:"
+  
+  # Database optimization
+  database:
+    # Connection pooling
+    connectionPool:
+      min: 5
+      max: 20
+    
+    # Query optimization
+    queryOptimization:
+      enabled: true
+      slowQueryThreshold: 1000
+
+# Development configuration
+development:
+  enabled: false
+  
+  # Debug mode
+  debug: false
+  
+  # Hot reload
+  hotReload: false
+  
+  # Development tools
+  tools:
+    enabled: false
+    
+    # Database admin
+    mongoExpress:
+      enabled: false
+    
+    # Redis admin
+    redisCommander:
+      enabled: false
+
+# Testing configuration
+testing:
+  enabled: false
+  
+  # Test databases
+  testDatabases:
+    enabled: false
+  
+  # Load testing
+  loadTesting:
+    enabled: false
+    users: 100
+    duration: "5m"
+
+# Feature flags
+featureFlags:
+  # Real-time features
+  realTime:
+    enabled: true
+    websockets: true
+    notifications: true
+  
+  # AI/ML features
+  aiFeatures:
+    enabled: false
+    healthPrediction: false
+    chatbot: false
+  
+  # Analytics
+  analytics:
+    enabled: true
+    userTracking: true
+    performanceTracking: true
+  
+  # Social features
+  social:
+    enabled: false
+    sharing: false
+    comments: false
+
+# External services configuration
+externalServices:
+  # Email service
+  email:
+    provider: "sendgrid"
+    apiKey: "CHANGE_ME_SENDGRID_API_KEY"
+    fromEmail: "noreply@sih-phoenix.com"
+    fromName: "SIH Health Platform"
+  
+  # SMS service
+  sms:
+    provider: "twilio"
+    accountSid: "CHANGE_ME_TWILIO_ACCOUNT_SID"
+    authToken: "CHANGE_ME_TWILIO_AUTH_TOKEN"
+    fromNumber: "+1234567890"
+  
+  # File storage
+  fileStorage:
+    provider: "s3"
+    bucket: "sih-health-platform-files"
+    region: "us-east-1"
+    accessKey: "CHANGE_ME_S3_ACCESS_KEY"
+    secretKey: "CHANGE_ME_S3_SECRET_KEY"
+  
+  # Payment gateway
+  payment:
+    enabled: false
+    provider: "stripe"
+    publicKey: "CHANGE_ME_STRIPE_PUBLIC_KEY"
+    secretKey: "CHANGE_ME_STRIPE_SECRET_KEY"
+  
+  # Maps service
+  maps:
+    provider: "google"
+    apiKey: "CHANGE_ME_GOOGLE_MAPS_API_KEY"
+  
+  # Analytics
+  analytics:
+    google:
+      trackingId: "CHANGE_ME_GA_TRACKING_ID"
+    
+    mixpanel:
+      token: "CHANGE_ME_MIXPANEL_TOKEN"
+
+# Compliance configuration
+compliance:
+  # HIPAA compliance
+  hipaa:
+    enabled: true
+    auditLogging: true
+    dataEncryption: true
+  
+  # GDPR compliance
+  gdpr:
+    enabled: true
+    dataRetention: "7y"
+    rightToErasure: true
+  
+  # SOC 2 compliance
+  soc2:
+    enabled: true
+    accessControls: true
+    changeManagement: true
+
+# Resource quotas
+resourceQuotas:
+  enabled: true
+  
+  # CPU limits
+  cpu:
+    requests: "2000m"
+    limits: "4000m"
+  
+  # Memory limits
+  memory:
+    requests: "4Gi"
+    limits: "8Gi"
+  
+  # Storage limits
+  storage:
+    requests: "100Gi"
+  
+  # Pod limits
+  pods: 50
+  
+  # Service limits
+  services: 20
+
+# Priority classes
+priorityClasses:
+  high:
+    name: "sih-health-platform-high-priority"
+    value: 1000
+    description: "High priority class for critical components"
+  
+  normal:
+    name: "sih-health-platform-normal-priority"
+    value: 500
+    description: "Normal priority class for standard components"
+  
+  low:
+    name: "sih-health-platform-low-priority"
+    value: 100
+    description: "Low priority class for background tasks"

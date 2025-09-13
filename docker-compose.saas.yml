@@ -1,0 +1,541 @@
+# NutriVeda SaaS Multi-Tenant Docker Compose Configuration
+# Local development environment for multi-hospital architecture
+
+version: '3.8'
+
+networks:
+  nutriveda-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  postgres_data:
+  redis_data:
+  mongodb_data:
+  elasticsearch_data:
+  grafana_data:
+  prometheus_data:
+  hospital_uploads:
+
+services:
+  # Reverse Proxy / Load Balancer
+  traefik:
+    image: traefik:v3.0
+    container_name: nutriveda-traefik
+    command:
+      - --api.insecure=true
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.myresolver.acme.httpchallenge=true
+      - --certificatesresolvers.myresolver.acme.httpchallenge.entrypoint=web
+      - --certificatesresolvers.myresolver.acme.email=admin@nutriveda.local
+      - --certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"  # Traefik dashboard
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./letsencrypt:/letsencrypt
+    networks:
+      - nutriveda-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.traefik.rule=Host(`traefik.nutriveda.local`)"
+      - "traefik.http.services.traefik.loadbalancer.server.port=8080"
+
+  # PostgreSQL Database (Shared)
+  postgres:
+    image: postgres:15-alpine
+    container_name: nutriveda-postgres
+    environment:
+      POSTGRES_DB: nutriveda
+      POSTGRES_USER: nutriveda_admin
+      POSTGRES_PASSWORD: nutriveda_secure_password
+      POSTGRES_MULTIPLE_DATABASES: hospital_apollo,hospital_fortis,hospital_max,hospital_aiims,hospital_manipal
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-postgres.sh:/docker-entrypoint-initdb.d/init-postgres.sh
+    ports:
+      - "5432:5432"
+    networks:
+      - nutriveda-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nutriveda_admin -d nutriveda"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Redis Cache (Shared)
+  redis:
+    image: redis:7-alpine
+    container_name: nutriveda-redis
+    command: redis-server --appendonly yes --requirepass nutriveda_redis_password
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - nutriveda-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # MongoDB (For analytics and logs)
+  mongodb:
+    image: mongo:7
+    container_name: nutriveda-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: nutriveda_admin
+      MONGO_INITDB_ROOT_PASSWORD: nutriveda_mongo_password
+    volumes:
+      - mongodb_data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - nutriveda-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Elasticsearch (For search and analytics)
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+    container_name: nutriveda-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+    networks:
+      - nutriveda-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Prometheus (Monitoring)
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: nutriveda-prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - nutriveda-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.prometheus.rule=Host(`prometheus.nutriveda.local`)"
+      - "traefik.http.services.prometheus.loadbalancer.server.port=9090"
+
+  # Grafana (Dashboards)
+  grafana:
+    image: grafana/grafana:latest
+    container_name: nutriveda-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin123
+      GF_USERS_ALLOW_SIGN_UP: false
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana-dashboard.json:/etc/grafana/provisioning/dashboards/nutriveda.json
+    ports:
+      - "3001:3000"
+    networks:
+      - nutriveda-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.grafana.rule=Host(`grafana.nutriveda.local`)"
+      - "traefik.http.services.grafana.loadbalancer.server.port=3000"
+    depends_on:
+      - prometheus
+
+  # Shared Backend Service
+  nutriveda-backend-shared:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nutriveda-backend-shared
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://nutriveda_admin:nutriveda_secure_password@postgres:5432/nutriveda
+      REDIS_URL: redis://:nutriveda_redis_password@redis:6379
+      MONGODB_URL: mongodb://nutriveda_admin:nutriveda_mongo_password@mongodb:27017/nutriveda
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      JWT_SECRET: nutriveda_jwt_secret_key_for_development
+      ENCRYPTION_KEY: nutriveda_encryption_key_32_chars
+      LOG_LEVEL: info
+      ENABLE_METRICS: true
+      METRICS_PORT: 8080
+    volumes:
+      - hospital_uploads:/app/uploads
+      - ./backend/logs:/app/logs
+    networks:
+      - nutriveda-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Apollo Hospital Delhi (Premium Tier)
+  apollo-delhi-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: apollo-delhi-backend
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSPITAL_ID: apollo-delhi
+      HOSPITAL_NAME: "Apollo Hospitals Delhi"
+      HOSPITAL_TIER: premium
+      DATABASE_URL: postgresql://nutriveda_admin:nutriveda_secure_password@postgres:5432/hospital_apollo
+      REDIS_URL: redis://:nutriveda_redis_password@redis:6379
+      REDIS_PREFIX: "hospital:apollo-delhi:"
+      JWT_SECRET: apollo_delhi_jwt_secret_key
+      ENCRYPTION_KEY: apollo_delhi_encryption_key_32
+      ENABLE_AI_FEATURES: true
+      ENABLE_ADVANCED_ANALYTICS: true
+      ENABLE_MULTI_LANGUAGE: true
+      MAX_PATIENTS: 2000
+      MAX_PRACTITIONERS: 50
+    volumes:
+      - hospital_uploads:/app/uploads/apollo-delhi
+    networks:
+      - nutriveda-network
+    depends_on:
+      nutriveda-backend-shared:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.apollo-delhi-api.rule=Host(`apollo-delhi.nutriveda.local`) && PathPrefix(`/api`)"
+      - "traefik.http.services.apollo-delhi-api.loadbalancer.server.port=3000"
+
+  apollo-delhi-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: apollo-delhi-frontend
+    environment:
+      HOSPITAL_ID: apollo-delhi
+      HOSPITAL_NAME: "Apollo Hospitals Delhi"
+      HOSPITAL_LOGO_URL: "/assets/hospitals/apollo-logo.png"
+      HOSPITAL_THEME_COLOR: "#1e40af"
+      BACKEND_URL: http://apollo-delhi-backend:3000
+    networks:
+      - nutriveda-network
+    depends_on:
+      - apollo-delhi-backend
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.apollo-delhi.rule=Host(`apollo-delhi.nutriveda.local`)"
+      - "traefik.http.services.apollo-delhi.loadbalancer.server.port=80"
+
+  # Fortis Healthcare Mumbai (Enterprise Tier)
+  fortis-mumbai-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: fortis-mumbai-backend
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSPITAL_ID: fortis-mumbai
+      HOSPITAL_NAME: "Fortis Healthcare Mumbai"
+      HOSPITAL_TIER: enterprise
+      DATABASE_URL: postgresql://nutriveda_admin:nutriveda_secure_password@postgres:5432/hospital_fortis
+      REDIS_URL: redis://:nutriveda_redis_password@redis:6379
+      REDIS_PREFIX: "hospital:fortis-mumbai:"
+      JWT_SECRET: fortis_mumbai_jwt_secret_key
+      ENCRYPTION_KEY: fortis_mumbai_encryption_key_32
+      ENABLE_AI_FEATURES: true
+      ENABLE_ADVANCED_ANALYTICS: true
+      ENABLE_MULTI_LANGUAGE: true
+      ENABLE_TELEMEDICINE: true
+      MAX_PATIENTS: 10000
+      MAX_PRACTITIONERS: 200
+    volumes:
+      - hospital_uploads:/app/uploads/fortis-mumbai
+    networks:
+      - nutriveda-network
+    depends_on:
+      nutriveda-backend-shared:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.fortis-mumbai-api.rule=Host(`fortis-mumbai.nutriveda.local`) && PathPrefix(`/api`)"
+      - "traefik.http.services.fortis-mumbai-api.loadbalancer.server.port=3000"
+
+  fortis-mumbai-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: fortis-mumbai-frontend
+    environment:
+      HOSPITAL_ID: fortis-mumbai
+      HOSPITAL_NAME: "Fortis Healthcare Mumbai"
+      HOSPITAL_LOGO_URL: "/assets/hospitals/fortis-logo.png"
+      HOSPITAL_THEME_COLOR: "#dc2626"
+      BACKEND_URL: http://fortis-mumbai-backend:3000
+    networks:
+      - nutriveda-network
+    depends_on:
+      - fortis-mumbai-backend
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.fortis-mumbai.rule=Host(`fortis-mumbai.nutriveda.local`)"
+      - "traefik.http.services.fortis-mumbai.loadbalancer.server.port=80"
+
+  # Max Healthcare Bangalore (Premium Tier)
+  max-bangalore-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: max-bangalore-backend
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSPITAL_ID: max-bangalore
+      HOSPITAL_NAME: "Max Healthcare Bangalore"
+      HOSPITAL_TIER: premium
+      DATABASE_URL: postgresql://nutriveda_admin:nutriveda_secure_password@postgres:5432/hospital_max
+      REDIS_URL: redis://:nutriveda_redis_password@redis:6379
+      REDIS_PREFIX: "hospital:max-bangalore:"
+      JWT_SECRET: max_bangalore_jwt_secret_key
+      ENCRYPTION_KEY: max_bangalore_encryption_key_32
+      ENABLE_AI_FEATURES: true
+      ENABLE_ADVANCED_ANALYTICS: true
+      ENABLE_MULTI_LANGUAGE: false
+      MAX_PATIENTS: 2000
+      MAX_PRACTITIONERS: 75
+    volumes:
+      - hospital_uploads:/app/uploads/max-bangalore
+    networks:
+      - nutriveda-network
+    depends_on:
+      nutriveda-backend-shared:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.max-bangalore-api.rule=Host(`max-bangalore.nutriveda.local`) && PathPrefix(`/api`)"
+      - "traefik.http.services.max-bangalore-api.loadbalancer.server.port=3000"
+
+  max-bangalore-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: max-bangalore-frontend
+    environment:
+      HOSPITAL_ID: max-bangalore
+      HOSPITAL_NAME: "Max Healthcare Bangalore"
+      HOSPITAL_LOGO_URL: "/assets/hospitals/max-logo.png"
+      HOSPITAL_THEME_COLOR: "#059669"
+      BACKEND_URL: http://max-bangalore-backend:3000
+    networks:
+      - nutriveda-network
+    depends_on:
+      - max-bangalore-backend
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.max-bangalore.rule=Host(`max-bangalore.nutriveda.local`)"
+      - "traefik.http.services.max-bangalore.loadbalancer.server.port=80"
+
+  # AIIMS Delhi (Enterprise Tier)
+  aiims-delhi-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aiims-delhi-backend
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSPITAL_ID: aiims-delhi
+      HOSPITAL_NAME: "AIIMS Delhi"
+      HOSPITAL_TIER: enterprise
+      DATABASE_URL: postgresql://nutriveda_admin:nutriveda_secure_password@postgres:5432/hospital_aiims
+      REDIS_URL: redis://:nutriveda_redis_password@redis:6379
+      REDIS_PREFIX: "hospital:aiims-delhi:"
+      JWT_SECRET: aiims_delhi_jwt_secret_key
+      ENCRYPTION_KEY: aiims_delhi_encryption_key_32
+      ENABLE_AI_FEATURES: true
+      ENABLE_ADVANCED_ANALYTICS: true
+      ENABLE_MULTI_LANGUAGE: true
+      ENABLE_TELEMEDICINE: true
+      ENABLE_RESEARCH_MODE: true
+      MAX_PATIENTS: 50000
+      MAX_PRACTITIONERS: 500
+    volumes:
+      - hospital_uploads:/app/uploads/aiims-delhi
+    networks:
+      - nutriveda-network
+    depends_on:
+      nutriveda-backend-shared:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.aiims-delhi-api.rule=Host(`aiims-delhi.nutriveda.local`) && PathPrefix(`/api`)"
+      - "traefik.http.services.aiims-delhi-api.loadbalancer.server.port=3000"
+
+  aiims-delhi-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: aiims-delhi-frontend
+    environment:
+      HOSPITAL_ID: aiims-delhi
+      HOSPITAL_NAME: "AIIMS Delhi"
+      HOSPITAL_LOGO_URL: "/assets/hospitals/aiims-logo.png"
+      HOSPITAL_THEME_COLOR: "#7c3aed"
+      BACKEND_URL: http://aiims-delhi-backend:3000
+    networks:
+      - nutriveda-network
+    depends_on:
+      - aiims-delhi-backend
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.aiims-delhi.rule=Host(`aiims-delhi.nutriveda.local`)"
+      - "traefik.http.services.aiims-delhi.loadbalancer.server.port=80"
+
+  # Manipal Hospital Udupi (Basic Tier)
+  manipal-udupi-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: manipal-udupi-backend
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSPITAL_ID: manipal-udupi
+      HOSPITAL_NAME: "Manipal Hospital Udupi"
+      HOSPITAL_TIER: basic
+      DATABASE_URL: postgresql://nutriveda_admin:nutriveda_secure_password@postgres:5432/hospital_manipal
+      REDIS_URL: redis://:nutriveda_redis_password@redis:6379
+      REDIS_PREFIX: "hospital:manipal-udupi:"
+      JWT_SECRET: manipal_udupi_jwt_secret_key
+      ENCRYPTION_KEY: manipal_udupi_encryption_key_32
+      ENABLE_AI_FEATURES: false
+      ENABLE_ADVANCED_ANALYTICS: false
+      ENABLE_MULTI_LANGUAGE: false
+      MAX_PATIENTS: 500
+      MAX_PRACTITIONERS: 20
+    volumes:
+      - hospital_uploads:/app/uploads/manipal-udupi
+    networks:
+      - nutriveda-network
+    depends_on:
+      nutriveda-backend-shared:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.manipal-udupi-api.rule=Host(`manipal-udupi.nutriveda.local`) && PathPrefix(`/api`)"
+      - "traefik.http.services.manipal-udupi-api.loadbalancer.server.port=3000"
+
+  manipal-udupi-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: manipal-udupi-frontend
+    environment:
+      HOSPITAL_ID: manipal-udupi
+      HOSPITAL_NAME: "Manipal Hospital Udupi"
+      HOSPITAL_LOGO_URL: "/assets/hospitals/manipal-logo.png"
+      HOSPITAL_THEME_COLOR: "#f59e0b"
+      BACKEND_URL: http://manipal-udupi-backend:3000
+    networks:
+      - nutriveda-network
+    depends_on:
+      - manipal-udupi-backend
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.manipal-udupi.rule=Host(`manipal-udupi.nutriveda.local`)"
+      - "traefik.http.services.manipal-udupi.loadbalancer.server.port=80"
+
+  # Main NutriVeda Landing Page
+  nutriveda-main:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nutriveda-main
+    environment:
+      HOSPITAL_ID: main
+      HOSPITAL_NAME: "NutriVeda Platform"
+      HOSPITAL_THEME_COLOR: "#059669"
+      BACKEND_URL: http://nutriveda-backend-shared:3000
+      SHOW_LANDING_PAGE: true
+    networks:
+      - nutriveda-network
+    depends_on:
+      - nutriveda-backend-shared
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.nutriveda-main.rule=Host(`nutriveda.local`) || Host(`www.nutriveda.local`)"
+      - "traefik.http.services.nutriveda-main.loadbalancer.server.port=80"
+
+  # Log Aggregation (Fluentd)
+  fluentd:
+    image: fluent/fluentd:v1.16-debian-1
+    container_name: nutriveda-fluentd
+    volumes:
+      - ./monitoring/fluentd.conf:/fluentd/etc/fluent.conf
+      - hospital_uploads:/var/log/nutriveda
+    ports:
+      - "24224:24224"
+    networks:
+      - nutriveda-network
+    depends_on:
+      - elasticsearch
+
+  # Health Check Service
+  healthcheck:
+    image: alpine/curl:latest
+    container_name: nutriveda-healthcheck
+    command: >
+      sh -c '
+        while true; do
+          echo "Health check at $$(date)"
+          curl -f http://apollo-delhi-backend:3000/health || echo "Apollo Delhi: UNHEALTHY"
+          curl -f http://fortis-mumbai-backend:3000/health || echo "Fortis Mumbai: UNHEALTHY"
+          curl -f http://max-bangalore-backend:3000/health || echo "Max Bangalore: UNHEALTHY"
+          curl -f http://aiims-delhi-backend:3000/health || echo "AIIMS Delhi: UNHEALTHY"
+          curl -f http://manipal-udupi-backend:3000/health || echo "Manipal Udupi: UNHEALTHY"
+          sleep 60
+        done
+      '
+    networks:
+      - nutriveda-network
+    depends_on:
+      - apollo-delhi-backend
+      - fortis-mumbai-backend
+      - max-bangalore-backend
+      - aiims-delhi-backend
+      - manipal-udupi-backend

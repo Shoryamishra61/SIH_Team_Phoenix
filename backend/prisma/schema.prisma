@@ -1,0 +1,293 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Food Database Models
+model Food {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  nameHindi   String?
+  nameSanskrit String?
+  category    String
+  subcategory String?
+  description String?
+  
+  // Modern Nutritional Data (per 100g)
+  calories    Float
+  protein     Float
+  carbs       Float
+  fats        Float
+  fiber       Float?
+  sugar       Float?
+  sodium      Float?
+  potassium   Float?
+  calcium     Float?
+  iron        Float?
+  vitaminA    Float?
+  vitaminC    Float?
+  vitaminD    Float?
+  vitaminE    Float?
+  vitaminK    Float?
+  thiamine    Float?
+  riboflavin  Float?
+  niacin      Float?
+  vitaminB6   Float?
+  folate      Float?
+  vitaminB12  Float?
+  
+  // Ayurvedic Properties
+  rasa        Rasa[]   // Taste (can have multiple)
+  guna        Guna[]   // Qualities (can have multiple)
+  virya       Virya    // Potency
+  vipaka      Vipaka   // Post-digestive effect
+  prabhava    String?  // Special effect
+  
+  // Dosha Effects (JSON for complex scoring)
+  doshaImpact Json     // {vata: {increase: 0.2, decrease: 0.8}, pitta: {...}, kapha: {...}}
+  
+  // Additional Ayurvedic Classifications
+  season      Season[] // Suitable seasons
+  timeOfDay   TimeOfDay[] // Suitable times
+  constitution Constitution[] // Suitable for constitutions
+  
+  // Contraindications and Interactions
+  contraindications String[] // Medical conditions to avoid
+  interactions      String[] // Drug/food interactions
+  allergies         String[] // Common allergens
+  
+  // Preparation and Usage
+  preparationMethods String[] // Cooking methods
+  servingSize        Float?   // Recommended serving in grams
+  shelfLife          Int?     // Days
+  storageInstructions String?
+  
+  // Metadata
+  isActive    Boolean  @default(true)
+  isVerified  Boolean  @default(false)
+  verifiedBy  String?  // Expert who verified
+  verifiedAt  DateTime?
+  source      String?  // Data source reference
+  references  String[] // Scientific references
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  dietPlans   DietPlanFood[]
+  
+  @@map("foods")
+}
+
+// Enums for Ayurvedic Properties
+enum Rasa {
+  MADHURA  // Sweet
+  AMLA     // Sour
+  LAVANA   // Salty
+  KATU     // Pungent
+  TIKTA    // Bitter
+  KASHAYA  // Astringent
+}
+
+enum Guna {
+  LAGHU    // Light
+  GURU     // Heavy
+  SHEETA   // Cold
+  USHNA    // Hot
+  SNIGDHA  // Oily
+  RUKSHA   // Dry
+  MANDA    // Slow
+  TIKSHNA  // Sharp
+  STHIRA   // Stable
+  SARA     // Mobile
+  MRIDU    // Soft
+  KATHINA  // Hard
+  VISHADA  // Clear
+  PICCHILA // Sticky
+  SANDRA   // Dense
+  DRAVA    // Liquid
+  SUKSHMA  // Subtle
+  STHULA   // Gross
+}
+
+enum Virya {
+  SHEETA   // Cold
+  USHNA    // Hot
+}
+
+enum Vipaka {
+  MADHURA  // Sweet
+  AMLA     // Sour
+  KATU     // Pungent
+}
+
+enum Season {
+  VASANTA  // Spring
+  GRISHMA  // Summer
+  VARSHA   // Monsoon
+  SHARAD   // Autumn
+  SHISHIRA // Winter
+  HEMANTA  // Late Winter
+}
+
+enum TimeOfDay {
+  MORNING
+  NOON
+  EVENING
+  NIGHT
+}
+
+enum Constitution {
+  VATA
+  PITTA
+  KAPHA
+  VATA_PITTA
+  PITTA_KAPHA
+  VATA_KAPHA
+  TRIDOSHA
+}
+
+// Diet Plan Models
+model DietPlan {
+  id          String   @id @default(cuid())
+  patientId   String   // Reference to MongoDB patient
+  practitionerId String // Reference to MongoDB practitioner
+  
+  name        String
+  description String?
+  duration    Int      // Duration in days
+  startDate   DateTime
+  endDate     DateTime?
+  
+  // Plan Configuration
+  mealsPerDay Int      @default(3)
+  totalCalories Float?
+  
+  // Ayurvedic Goals
+  primaryDosha String  // Target dosha to balance
+  goals       String[] // Health goals
+  restrictions String[] // Dietary restrictions
+  
+  // Status
+  status      DietPlanStatus @default(DRAFT)
+  isActive    Boolean  @default(true)
+  
+  // Metadata
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  foods       DietPlanFood[]
+  meals       Meal[]
+  
+  @@map("diet_plans")
+}
+
+enum DietPlanStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  PAUSED
+}
+
+model DietPlanFood {
+  id         String   @id @default(cuid())
+  dietPlanId String
+  foodId     String
+  
+  quantity   Float    // Quantity in grams
+  frequency  String   // Daily, Weekly, etc.
+  mealType   MealType
+  
+  // Practitioner notes
+  notes      String?
+  
+  createdAt  DateTime @default(now())
+  
+  // Relations
+  dietPlan   DietPlan @relation(fields: [dietPlanId], references: [id], onDelete: Cascade)
+  food       Food     @relation(fields: [foodId], references: [id])
+  
+  @@unique([dietPlanId, foodId, mealType])
+  @@map("diet_plan_foods")
+}
+
+model Meal {
+  id         String   @id @default(cuid())
+  dietPlanId String
+  
+  name       String
+  mealType   MealType
+  timeSlot   String   // e.g., "8:00 AM - 9:00 AM"
+  
+  // Nutritional totals
+  totalCalories Float?
+  totalProtein  Float?
+  totalCarbs    Float?
+  totalFats     Float?
+  
+  // Ayurvedic balance
+  doshaBalance Json?   // Calculated dosha impact
+  
+  instructions String?
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  // Relations
+  dietPlan     DietPlan @relation(fields: [dietPlanId], references: [id], onDelete: Cascade)
+  
+  @@map("meals")
+}
+
+enum MealType {
+  BREAKFAST
+  MID_MORNING
+  LUNCH
+  AFTERNOON
+  DINNER
+  BEDTIME
+}
+
+// Audit and Compliance Models
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  userRole  String
+  action    String
+  resource  String
+  resourceId String?
+  
+  oldValues Json?
+  newValues Json?
+  
+  ipAddress String?
+  userAgent String?
+  
+  createdAt DateTime @default(now())
+  
+  @@map("audit_logs")
+}
+
+// System Configuration
+model SystemConfig {
+  id    String @id @default(cuid())
+  key   String @unique
+  value Json
+  
+  description String?
+  category    String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("system_config")
+}

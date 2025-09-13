@@ -1,0 +1,284 @@
+{
+  "spices": [
+    {
+      "id": "spice_001",
+      "name": "Cumin",
+      "scientificName": "Cuminum cyminum",
+      "category": "Digestive Spice",
+      "origin": "Indian",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Pungent", "Bitter"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Deepana", "Pachana", "Vatanulomana"],
+        "modernBenefits": ["Digestive aid", "Iron source", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 375,
+        "protein": 17.8,
+        "carbs": 44.2,
+        "fiber": 10.5,
+        "vitamins": ["Iron", "Manganese", "Calcium", "Magnesium"]
+      },
+      "usage": {
+        "dosage": "1-2g daily",
+        "preparation": ["Whole seeds", "Ground powder", "Roasted"],
+        "contraindications": ["Excessive heat conditions"]
+      }
+    },
+    {
+      "id": "spice_002",
+      "name": "Coriander",
+      "scientificName": "Coriandrum sativum",
+      "category": "Cooling Spice",
+      "origin": "Indian",
+      "dosha": ["Pitta", "Vata"],
+      "rasa": ["Sweet", "Pungent"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Deepana", "Pittashamaka", "Mutrala"],
+        "modernBenefits": ["Digestive support", "Anti-inflammatory", "Cholesterol management"]
+      },
+      "nutritionalProfile": {
+        "calories": 298,
+        "protein": 12.4,
+        "carbs": 54.9,
+        "fiber": 41.9,
+        "vitamins": ["Vitamin C", "Vitamin K", "Iron", "Manganese"]
+      },
+      "usage": {
+        "dosage": "2-3g daily",
+        "preparation": ["Seeds", "Powder", "Fresh leaves"],
+        "contraindications": ["None known"]
+      }
+    },
+    {
+      "id": "spice_003",
+      "name": "Cardamom",
+      "scientificName": "Elettaria cardamomum",
+      "category": "Aromatic Spice",
+      "origin": "Indian",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet", "Pungent"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Slightly cooling",
+        "therapeutic": ["Hridya", "Kanthya", "Mukharoga"],
+        "modernBenefits": ["Breath freshener", "Digestive aid", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 311,
+        "protein": 10.8,
+        "carbs": 68.5,
+        "fiber": 28,
+        "vitamins": ["Manganese", "Vitamin C", "Iron", "Magnesium"]
+      },
+      "usage": {
+        "dosage": "0.5-1g daily",
+        "preparation": ["Whole pods", "Ground seeds", "Tea"],
+        "contraindications": ["Gallstones"]
+      }
+    },
+    {
+      "id": "spice_004",
+      "name": "Cinnamon",
+      "scientificName": "Cinnamomum verum",
+      "category": "Warming Spice",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet", "Pungent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Deepana", "Hridya", "Krimighna"],
+        "modernBenefits": ["Blood sugar control", "Anti-inflammatory", "Antimicrobial"]
+      },
+      "nutritionalProfile": {
+        "calories": 247,
+        "protein": 4,
+        "carbs": 80.6,
+        "fiber": 53.1,
+        "vitamins": ["Manganese", "Calcium", "Iron", "Vitamin K"]
+      },
+      "usage": {
+        "dosage": "1-2g daily",
+        "preparation": ["Bark powder", "Sticks", "Essential oil"],
+        "contraindications": ["Liver disease", "Blood thinners"]
+      }
+    },
+    {
+      "id": "spice_005",
+      "name": "Cloves",
+      "scientificName": "Syzygium aromaticum",
+      "category": "Antimicrobial Spice",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Pungent", "Bitter"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Heating",
+        "therapeutic": ["Krimighna", "Vedanasthapana", "Kanthya"],
+        "modernBenefits": ["Antimicrobial", "Pain relief", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 274,
+        "protein": 6,
+        "carbs": 65.5,
+        "fiber": 33.9,
+        "vitamins": ["Manganese", "Vitamin K", "Vitamin C", "Magnesium"]
+      },
+      "usage": {
+        "dosage": "0.5-1g daily",
+        "preparation": ["Whole buds", "Powder", "Oil"],
+        "contraindications": ["Bleeding disorders", "Surgery"]
+      }
+    },
+    {
+      "id": "spice_006",
+      "name": "Fenugreek",
+      "scientificName": "Trigonella foenum-graecum",
+      "category": "Nutritive Spice",
+      "origin": "Indian",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Bitter", "Pungent"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Stanyajanana", "Madhumehaghna"],
+        "modernBenefits": ["Blood sugar control", "Lactation support", "Digestive aid"]
+      },
+      "nutritionalProfile": {
+        "calories": 323,
+        "protein": 23,
+        "carbs": 58.4,
+        "fiber": 24.6,
+        "vitamins": ["Iron", "Manganese", "Magnesium", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "2-5g daily",
+        "preparation": ["Seeds", "Powder", "Sprouted"],
+        "contraindications": ["Pregnancy", "Diabetes medication"]
+      }
+    },
+    {
+      "id": "spice_007",
+      "name": "Black Pepper",
+      "scientificName": "Piper nigrum",
+      "category": "Digestive Spice",
+      "origin": "Indian",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Pungent"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Heating",
+        "therapeutic": ["Deepana", "Pachana", "Krimighna"],
+        "modernBenefits": ["Bioavailability enhancer", "Digestive stimulant", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 251,
+        "protein": 10.4,
+        "carbs": 63.9,
+        "fiber": 25.3,
+        "vitamins": ["Manganese", "Vitamin K", "Iron", "Chromium"]
+      },
+      "usage": {
+        "dosage": "0.5-1g daily",
+        "preparation": ["Whole peppercorns", "Ground powder", "Essential oil"],
+        "contraindications": ["Gastric ulcers", "Hyperacidity"]
+      }
+    },
+    {
+      "id": "spice_008",
+      "name": "Ginger",
+      "scientificName": "Zingiber officinale",
+      "category": "Digestive Spice",
+      "origin": "Indian",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Pungent", "Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Deepana", "Pachana", "Shwasahara"],
+        "modernBenefits": ["Anti-nausea", "Anti-inflammatory", "Digestive aid"]
+      },
+      "nutritionalProfile": {
+        "calories": 80,
+        "protein": 1.8,
+        "carbs": 17.8,
+        "fiber": 2,
+        "vitamins": ["Manganese", "Magnesium", "Vitamin C", "Potassium"]
+      },
+      "usage": {
+        "dosage": "1-3g daily",
+        "preparation": ["Fresh root", "Dried powder", "Tea"],
+        "contraindications": ["Gallstones", "Blood thinners"]
+      }
+    },
+    {
+      "id": "spice_009",
+      "name": "Nutmeg",
+      "scientificName": "Myristica fragrans",
+      "category": "Aromatic Spice",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Pungent", "Bitter"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Grahi", "Nidrajanana", "Vedanasthapana"],
+        "modernBenefits": ["Sleep aid", "Digestive support", "Anti-inflammatory"]
+      },
+      "nutritionalProfile": {
+        "calories": 525,
+        "protein": 5.8,
+        "carbs": 49.3,
+        "fiber": 20.8,
+        "vitamins": ["Manganese", "Copper", "Magnesium", "Vitamin B6"]
+      },
+      "usage": {
+        "dosage": "0.2-0.5g daily",
+        "preparation": ["Ground powder", "Whole seed", "Essential oil"],
+        "contraindications": ["Pregnancy", "High doses toxic"]
+      }
+    },
+    {
+      "id": "spice_010",
+      "name": "Star Anise",
+      "scientificName": "Illicium verum",
+      "category": "Aromatic Spice",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet", "Pungent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Kasahara", "Shwasahara", "Deepana"],
+        "modernBenefits": ["Respiratory support", "Antimicrobial", "Digestive aid"]
+      },
+      "nutritionalProfile": {
+        "calories": 337,
+        "protein": 17.6,
+        "carbs": 35.4,
+        "fiber": 14.1,
+        "vitamins": ["Manganese", "Iron", "Magnesium", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "0.5-1g daily",
+        "preparation": ["Whole pods", "Ground powder", "Tea"],
+        "contraindications": ["Pregnancy", "Hormone-sensitive conditions"]
+      }
+    }
+  ]
+}

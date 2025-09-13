@@ -1,0 +1,212 @@
+{{- if .Values.podDisruptionBudget.enabled }}
+# Backend PodDisruptionBudget
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backend
+spec:
+  {{- if .Values.podDisruptionBudget.backend.minAvailable }}
+  minAvailable: {{ .Values.podDisruptionBudget.backend.minAvailable }}
+  {{- else if .Values.podDisruptionBudget.backend.maxUnavailable }}
+  maxUnavailable: {{ .Values.podDisruptionBudget.backend.maxUnavailable }}
+  {{- else }}
+  minAvailable: {{ .Values.podDisruptionBudget.backend.minAvailable | default "50%" }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: backend
+---
+# Frontend PodDisruptionBudget
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-frontend
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+spec:
+  {{- if .Values.podDisruptionBudget.frontend.minAvailable }}
+  minAvailable: {{ .Values.podDisruptionBudget.frontend.minAvailable }}
+  {{- else if .Values.podDisruptionBudget.frontend.maxUnavailable }}
+  maxUnavailable: {{ .Values.podDisruptionBudget.frontend.maxUnavailable }}
+  {{- else }}
+  minAvailable: {{ .Values.podDisruptionBudget.frontend.minAvailable | default "50%" }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: frontend
+---
+{{- if .Values.mongodb.enabled }}
+# MongoDB PodDisruptionBudget
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-mongodb
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: mongodb
+spec:
+  {{- if .Values.podDisruptionBudget.mongodb.minAvailable }}
+  minAvailable: {{ .Values.podDisruptionBudget.mongodb.minAvailable }}
+  {{- else if .Values.podDisruptionBudget.mongodb.maxUnavailable }}
+  maxUnavailable: {{ .Values.podDisruptionBudget.mongodb.maxUnavailable }}
+  {{- else }}
+  minAvailable: {{ .Values.podDisruptionBudget.mongodb.minAvailable | default 1 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: mongodb
+---
+{{- end }}
+{{- if .Values.redis.enabled }}
+# Redis Master PodDisruptionBudget
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-redis-master
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis-master
+spec:
+  {{- if .Values.podDisruptionBudget.redis.master.minAvailable }}
+  minAvailable: {{ .Values.podDisruptionBudget.redis.master.minAvailable }}
+  {{- else if .Values.podDisruptionBudget.redis.master.maxUnavailable }}
+  maxUnavailable: {{ .Values.podDisruptionBudget.redis.master.maxUnavailable }}
+  {{- else }}
+  minAvailable: {{ .Values.podDisruptionBudget.redis.master.minAvailable | default 1 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: redis-master
+---
+# Redis Replica PodDisruptionBudget
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-redis-replica
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis-replica
+spec:
+  {{- if .Values.podDisruptionBudget.redis.replica.minAvailable }}
+  minAvailable: {{ .Values.podDisruptionBudget.redis.replica.minAvailable }}
+  {{- else if .Values.podDisruptionBudget.redis.replica.maxUnavailable }}
+  maxUnavailable: {{ .Values.podDisruptionBudget.redis.replica.maxUnavailable }}
+  {{- else }}
+  minAvailable: {{ .Values.podDisruptionBudget.redis.replica.minAvailable | default "50%" }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: redis-replica
+---
+# Redis Sentinel PodDisruptionBudget
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-redis-sentinel
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis-sentinel
+spec:
+  {{- if .Values.podDisruptionBudget.redis.sentinel.minAvailable }}
+  minAvailable: {{ .Values.podDisruptionBudget.redis.sentinel.minAvailable }}
+  {{- else if .Values.podDisruptionBudget.redis.sentinel.maxUnavailable }}
+  maxUnavailable: {{ .Values.podDisruptionBudget.redis.sentinel.maxUnavailable }}
+  {{- else }}
+  minAvailable: {{ .Values.podDisruptionBudget.redis.sentinel.minAvailable | default 2 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: redis-sentinel
+---
+{{- end }}
+{{- if .Values.monitoring.enabled }}
+{{- if .Values.monitoring.prometheus.enabled }}
+# Prometheus PodDisruptionBudget
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-prometheus
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: prometheus
+spec:
+  {{- if .Values.podDisruptionBudget.prometheus.minAvailable }}
+  minAvailable: {{ .Values.podDisruptionBudget.prometheus.minAvailable }}
+  {{- else if .Values.podDisruptionBudget.prometheus.maxUnavailable }}
+  maxUnavailable: {{ .Values.podDisruptionBudget.prometheus.maxUnavailable }}
+  {{- else }}
+  minAvailable: {{ .Values.podDisruptionBudget.prometheus.minAvailable | default 1 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: prometheus
+---
+{{- end }}
+{{- if .Values.monitoring.grafana.enabled }}
+# Grafana PodDisruptionBudget
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-grafana
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: grafana
+spec:
+  {{- if .Values.podDisruptionBudget.grafana.minAvailable }}
+  minAvailable: {{ .Values.podDisruptionBudget.grafana.minAvailable }}
+  {{- else if .Values.podDisruptionBudget.grafana.maxUnavailable }}
+  maxUnavailable: {{ .Values.podDisruptionBudget.grafana.maxUnavailable }}
+  {{- else }}
+  minAvailable: {{ .Values.podDisruptionBudget.grafana.minAvailable | default 1 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: grafana
+---
+{{- end }}
+{{- if .Values.monitoring.alertmanager.enabled }}
+# AlertManager PodDisruptionBudget
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-alertmanager
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: alertmanager
+spec:
+  {{- if .Values.podDisruptionBudget.alertmanager.minAvailable }}
+  minAvailable: {{ .Values.podDisruptionBudget.alertmanager.minAvailable }}
+  {{- else if .Values.podDisruptionBudget.alertmanager.maxUnavailable }}
+  maxUnavailable: {{ .Values.podDisruptionBudget.alertmanager.maxUnavailable }}
+  {{- else }}
+  minAvailable: {{ .Values.podDisruptionBudget.alertmanager.minAvailable | default 1 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "sih-health-platform.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: alertmanager
+---
+{{- end }}
+{{- end }}
+{{- end }}

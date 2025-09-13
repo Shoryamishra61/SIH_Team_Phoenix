@@ -1,0 +1,115 @@
+# Helm Chart for SIH Team Phoenix Health Management Platform
+apiVersion: v2
+name: sih-health-platform
+description: A comprehensive health management platform for Smart India Hackathon
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+
+# Chart Metadata
+home: https://github.com/sih-team-phoenix/health-platform
+sources:
+  - https://github.com/sih-team-phoenix/health-platform
+maintainers:
+  - name: SIH Team Phoenix
+    email: team@sih-phoenix.com
+    url: https://sih-phoenix.com
+
+# Keywords for chart discovery
+keywords:
+  - health
+  - healthcare
+  - management
+  - platform
+  - sih
+  - smart-india-hackathon
+  - nodejs
+  - react
+  - mongodb
+  - redis
+  - kubernetes
+
+# Chart annotations
+annotations:
+  category: Healthcare
+  licenses: MIT
+  images: |
+    - name: backend
+      image: sih-phoenix/health-platform-backend:1.0.0
+    - name: frontend
+      image: sih-phoenix/health-platform-frontend:1.0.0
+    - name: mongodb
+      image: mongo:7.0
+    - name: redis
+      image: redis:7.2-alpine
+    - name: nginx
+      image: nginx:1.25-alpine
+    - name: prometheus
+      image: prom/prometheus:v2.45.0
+    - name: grafana
+      image: grafana/grafana:10.0.3
+    - name: jaeger
+      image: jaegertracing/all-in-one:1.47.0
+
+# Dependencies
+dependencies:
+  - name: mongodb
+    version: "13.15.1"
+    repository: https://charts.bitnami.com/bitnami
+    condition: mongodb.enabled
+    tags:
+      - database
+  
+  - name: redis
+    version: "17.11.3"
+    repository: https://charts.bitnami.com/bitnami
+    condition: redis.enabled
+    tags:
+      - cache
+  
+  - name: nginx-ingress
+    version: "4.7.1"
+    repository: https://kubernetes.github.io/ingress-nginx
+    condition: ingress.enabled
+    tags:
+      - ingress
+  
+  - name: cert-manager
+    version: "1.12.2"
+    repository: https://charts.jetstack.io
+    condition: certManager.enabled
+    tags:
+      - ssl
+  
+  - name: prometheus
+    version: "23.1.0"
+    repository: https://prometheus-community.github.io/helm-charts
+    condition: monitoring.prometheus.enabled
+    tags:
+      - monitoring
+  
+  - name: grafana
+    version: "6.57.4"
+    repository: https://grafana.github.io/helm-charts
+    condition: monitoring.grafana.enabled
+    tags:
+      - monitoring
+  
+  - name: jaeger
+    version: "0.71.2"
+    repository: https://jaegertracing.github.io/helm-charts
+    condition: monitoring.jaeger.enabled
+    tags:
+      - tracing
+
+# Minimum Kubernetes version
+kubeVersion: ">=1.20.0-0"
+
+# Chart engine (default is Helm)
+engine: gotpl
+
+# Chart icon
+icon: https://raw.githubusercontent.com/sih-team-phoenix/health-platform/main/assets/logo.png
+
+# Deprecated flag
+deprecated: false

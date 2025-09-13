@@ -1,0 +1,546 @@
+{{- if .Values.backup.enabled }}
+# Backup ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backup-config
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backup
+data:
+  backup.sh: |
+    #!/bin/bash
+    set -euo pipefail
+    
+    # Configuration
+    BACKUP_TYPE="${BACKUP_TYPE:-full}"
+    TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+    BACKUP_DIR="/tmp/backup_${TIMESTAMP}"
+    RETENTION_DAYS="${RETENTION_DAYS:-{{ .Values.backup.retention.days }}}"
+    
+    # Logging function
+    log() {
+        echo "[$(date +'%Y-%m-%d %H:%M:%S')] $1" | tee -a /var/log/backup.log
+    }
+    
+    # Error handling
+    cleanup() {
+        log "Cleaning up temporary files..."
+        rm -rf "$BACKUP_DIR" || true
+    }
+    trap cleanup EXIT
+    
+    # Create backup directory
+    mkdir -p "$BACKUP_DIR"
+    
+    log "Starting backup process - Type: $BACKUP_TYPE"
+    
+    {{- if .Values.mongodb.enabled }}
+    # MongoDB Backup
+    if [ "$BACKUP_TYPE" = "full" ] || [ "$BACKUP_TYPE" = "mongodb" ]; then
+        log "Backing up MongoDB..."
+        
+        MONGODB_HOST="{{ include "sih-health-platform.fullname" . }}-mongodb"
+        MONGODB_PORT="27017"
+        MONGODB_DATABASE="{{ .Values.mongodb.database }}"
+        
+        # Create MongoDB backup
+        mongodump \
+            --host "$MONGODB_HOST:$MONGODB_PORT" \
+            --username "$MONGODB_USERNAME" \
+            --password "$MONGODB_PASSWORD" \
+            --authenticationDatabase admin \
+            --db "$MONGODB_DATABASE" \
+            --out "$BACKUP_DIR/mongodb" \
+            --gzip
+        
+        # Create archive
+        tar -czf "$BACKUP_DIR/mongodb_${TIMESTAMP}.tar.gz" -C "$BACKUP_DIR" mongodb/
+        rm -rf "$BACKUP_DIR/mongodb"
+        
+        log "MongoDB backup completed: mongodb_${TIMESTAMP}.tar.gz"
+    fi
+    {{- end }}
+    
+    {{- if .Values.redis.enabled }}
+    # Redis Backup
+    if [ "$BACKUP_TYPE" = "full" ] || [ "$BACKUP_TYPE" = "redis" ]; then
+        log "Backing up Redis..."
+        
+        REDIS_HOST="{{ include "sih-health-platform.fullname" . }}-redis-master"
+        REDIS_PORT="6379"
+        
+        # Create Redis backup using BGSAVE
+        redis-cli -h "$REDIS_HOST" -p "$REDIS_PORT" -a "$REDIS_PASSWORD" BGSAVE
+        
+        # Wait for backup to complete
+        while [ "$(redis-cli -h "$REDIS_HOST" -p "$REDIS_PORT" -a "$REDIS_PASSWORD" LASTSAVE)" = "$(redis-cli -h "$REDIS_HOST" -p "$REDIS_PORT" -a "$REDIS_PASSWORD" LASTSAVE)" ]; do
+            sleep 1
+        done
+        
+        # Copy RDB file
+        kubectl cp "$(kubectl get pods -l app.kubernetes.io/name={{ include "sih-health-platform.name" . }},app.kubernetes.io/component=redis-master -o jsonpath='{.items[0].metadata.name}'):/data/dump.rdb" "$BACKUP_DIR/redis_${TIMESTAMP}.rdb"
+        
+        # Compress
+        gzip "$BACKUP_DIR/redis_${TIMESTAMP}.rdb"
+        
+        log "Redis backup completed: redis_${TIMESTAMP}.rdb.gz"
+    fi
+    {{- end }}
+    
+    # Application data backup (if configured)
+    {{- if .Values.backup.applicationData.enabled }}
+    if [ "$BACKUP_TYPE" = "full" ] || [ "$BACKUP_TYPE" = "app-data" ]; then
+        log "Backing up application data..."
+        
+        # Backup uploaded files, logs, etc.
+        {{- range .Values.backup.applicationData.paths }}
+        if [ -d "{{ . }}" ]; then
+            tar -czf "$BACKUP_DIR/app-data-$(basename {{ . }})_${TIMESTAMP}.tar.gz" -C "$(dirname {{ . }})" "$(basename {{ . }})"
+            log "Backed up {{ . }}"
+        fi
+        {{- end }}
+    fi
+    {{- end }}
+    
+    # Upload to storage
+    log "Uploading backups to storage..."
+    
+    {{- if .Values.backup.s3.enabled }}
+    # Upload to S3
+    aws configure set aws_access_key_id "$AWS_ACCESS_KEY_ID"
+    aws configure set aws_secret_access_key "$AWS_SECRET_ACCESS_KEY"
+    aws configure set default.region "{{ .Values.backup.s3.region }}"
+    
+    for file in "$BACKUP_DIR"/*; do
+        if [ -f "$file" ]; then
+            aws s3 cp "$file" "s3://{{ .Values.backup.s3.bucket }}/{{ .Values.backup.s3.prefix }}$(basename "$file")"
+            log "Uploaded $(basename "$file") to S3"
+        fi
+    done
+    {{- end }}
+    
+    {{- if .Values.backup.gcs.enabled }}
+    # Upload to Google Cloud Storage
+    echo "$GCS_SERVICE_ACCOUNT_KEY" > /tmp/gcs-key.json
+    gcloud auth activate-service-account --key-file=/tmp/gcs-key.json
+    
+    for file in "$BACKUP_DIR"/*; do
+        if [ -f "$file" ]; then
+            gsutil cp "$file" "gs://{{ .Values.backup.gcs.bucket }}/{{ .Values.backup.gcs.prefix }}$(basename "$file")"
+            log "Uploaded $(basename "$file") to GCS"
+        fi
+    done
+    
+    rm -f /tmp/gcs-key.json
+    {{- end }}
+    
+    {{- if .Values.backup.azure.enabled }}
+    # Upload to Azure Blob Storage
+    for file in "$BACKUP_DIR"/*; do
+        if [ -f "$file" ]; then
+            az storage blob upload \
+                --account-name "$AZURE_STORAGE_ACCOUNT_NAME" \
+                --account-key "$AZURE_STORAGE_ACCOUNT_KEY" \
+                --container-name "{{ .Values.backup.azure.container }}" \
+                --name "{{ .Values.backup.azure.prefix }}$(basename "$file")" \
+                --file "$file"
+            log "Uploaded $(basename "$file") to Azure"
+        fi
+    done
+    {{- end }}
+    
+    # Cleanup old backups
+    log "Cleaning up old backups (older than $RETENTION_DAYS days)..."
+    
+    {{- if .Values.backup.s3.enabled }}
+    # Cleanup S3
+    aws s3 ls "s3://{{ .Values.backup.s3.bucket }}/{{ .Values.backup.s3.prefix }}" | while read -r line; do
+        createDate=$(echo "$line" | awk '{print $1" "$2}')
+        createDate=$(date -d "$createDate" +%s)
+        olderThan=$(date -d "$RETENTION_DAYS days ago" +%s)
+        if [[ $createDate -lt $olderThan ]]; then
+            fileName=$(echo "$line" | awk '{print $4}')
+            if [[ $fileName != "" ]]; then
+                aws s3 rm "s3://{{ .Values.backup.s3.bucket }}/{{ .Values.backup.s3.prefix }}$fileName"
+                log "Deleted old backup: $fileName"
+            fi
+        fi
+    done
+    {{- end }}
+    
+    log "Backup process completed successfully"
+  
+  restore.sh: |
+    #!/bin/bash
+    set -euo pipefail
+    
+    # Configuration
+    RESTORE_TYPE="${RESTORE_TYPE:-full}"
+    BACKUP_FILE="${BACKUP_FILE:-}"
+    RESTORE_DIR="/tmp/restore_$(date +"%Y%m%d_%H%M%S")"
+    
+    # Logging function
+    log() {
+        echo "[$(date +'%Y-%m-%d %H:%M:%S')] $1" | tee -a /var/log/restore.log
+    }
+    
+    # Error handling
+    cleanup() {
+        log "Cleaning up temporary files..."
+        rm -rf "$RESTORE_DIR" || true
+    }
+    trap cleanup EXIT
+    
+    if [ -z "$BACKUP_FILE" ]; then
+        log "ERROR: BACKUP_FILE environment variable is required"
+        exit 1
+    fi
+    
+    # Create restore directory
+    mkdir -p "$RESTORE_DIR"
+    
+    log "Starting restore process - Type: $RESTORE_TYPE, File: $BACKUP_FILE"
+    
+    # Download backup file
+    log "Downloading backup file..."
+    
+    {{- if .Values.backup.s3.enabled }}
+    # Download from S3
+    aws configure set aws_access_key_id "$AWS_ACCESS_KEY_ID"
+    aws configure set aws_secret_access_key "$AWS_SECRET_ACCESS_KEY"
+    aws configure set default.region "{{ .Values.backup.s3.region }}"
+    
+    aws s3 cp "s3://{{ .Values.backup.s3.bucket }}/{{ .Values.backup.s3.prefix }}$BACKUP_FILE" "$RESTORE_DIR/$BACKUP_FILE"
+    {{- end }}
+    
+    # Extract and restore based on type
+    if [[ "$BACKUP_FILE" == *"mongodb"* ]]; then
+        log "Restoring MongoDB..."
+        
+        cd "$RESTORE_DIR"
+        tar -xzf "$BACKUP_FILE"
+        
+        MONGODB_HOST="{{ include "sih-health-platform.fullname" . }}-mongodb"
+        MONGODB_PORT="27017"
+        MONGODB_DATABASE="{{ .Values.mongodb.database }}"
+        
+        mongorestore \
+            --host "$MONGODB_HOST:$MONGODB_PORT" \
+            --username "$MONGODB_USERNAME" \
+            --password "$MONGODB_PASSWORD" \
+            --authenticationDatabase admin \
+            --db "$MONGODB_DATABASE" \
+            --drop \
+            --gzip \
+            mongodb/"$MONGODB_DATABASE"
+        
+        log "MongoDB restore completed"
+    fi
+    
+    if [[ "$BACKUP_FILE" == *"redis"* ]]; then
+        log "Restoring Redis..."
+        
+        # Stop Redis temporarily
+        kubectl scale deployment "{{ include "sih-health-platform.fullname" . }}-redis-master" --replicas=0
+        sleep 10
+        
+        # Copy RDB file
+        gunzip -c "$RESTORE_DIR/$BACKUP_FILE" > "$RESTORE_DIR/dump.rdb"
+        kubectl cp "$RESTORE_DIR/dump.rdb" "$(kubectl get pods -l app.kubernetes.io/name={{ include "sih-health-platform.name" . }},app.kubernetes.io/component=redis-master -o jsonpath='{.items[0].metadata.name}'):/data/dump.rdb"
+        
+        # Restart Redis
+        kubectl scale deployment "{{ include "sih-health-platform.fullname" . }}-redis-master" --replicas=1
+        
+        log "Redis restore completed"
+    fi
+    
+    log "Restore process completed successfully"
+---
+# Backup CronJob
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backup
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backup
+spec:
+  schedule: {{ .Values.backup.schedule | quote }}
+  timeZone: {{ .Values.backup.timeZone | default "UTC" }}
+  concurrencyPolicy: {{ .Values.backup.concurrencyPolicy | default "Forbid" }}
+  successfulJobsHistoryLimit: {{ .Values.backup.successfulJobsHistoryLimit | default 3 }}
+  failedJobsHistoryLimit: {{ .Values.backup.failedJobsHistoryLimit | default 1 }}
+  startingDeadlineSeconds: {{ .Values.backup.startingDeadlineSeconds | default 300 }}
+  jobTemplate:
+    spec:
+      backoffLimit: {{ .Values.backup.backoffLimit | default 2 }}
+      activeDeadlineSeconds: {{ .Values.backup.activeDeadlineSeconds | default 3600 }}
+      template:
+        metadata:
+          labels:
+            {{- include "sih-health-platform.selectorLabels" . | nindent 12 }}
+            app.kubernetes.io/component: backup
+          {{- with .Values.backup.podAnnotations }}
+          annotations:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+        spec:
+          serviceAccountName: {{ include "sih-health-platform.fullname" . }}-backup
+          restartPolicy: OnFailure
+          {{- with .Values.backup.imagePullSecrets }}
+          imagePullSecrets:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.backup.nodeSelector }}
+          nodeSelector:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.backup.affinity }}
+          affinity:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.backup.tolerations }}
+          tolerations:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          securityContext:
+            {{- toYaml .Values.backup.podSecurityContext | nindent 12 }}
+          containers:
+            - name: backup
+              image: {{ .Values.backup.image.repository }}:{{ .Values.backup.image.tag | default .Chart.AppVersion }}
+              imagePullPolicy: {{ .Values.backup.image.pullPolicy }}
+              command: ["/bin/bash", "/scripts/backup.sh"]
+              env:
+                - name: BACKUP_TYPE
+                  value: {{ .Values.backup.type | default "full" | quote }}
+                - name: RETENTION_DAYS
+                  value: {{ .Values.backup.retention.days | quote }}
+                {{- if .Values.mongodb.enabled }}
+                - name: MONGODB_USERNAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ include "sih-health-platform.fullname" . }}-mongodb
+                      key: mongodb-username
+                - name: MONGODB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ include "sih-health-platform.fullname" . }}-mongodb
+                      key: mongodb-password
+                {{- end }}
+                {{- if .Values.redis.enabled }}
+                - name: REDIS_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ include "sih-health-platform.fullname" . }}-redis
+                      key: redis-password
+                {{- end }}
+                {{- if .Values.backup.s3.enabled }}
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ include "sih-health-platform.fullname" . }}-backup
+                      key: s3-access-key-id
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ include "sih-health-platform.fullname" . }}-backup
+                      key: s3-secret-access-key
+                {{- end }}
+                {{- if .Values.backup.gcs.enabled }}
+                - name: GCS_SERVICE_ACCOUNT_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ include "sih-health-platform.fullname" . }}-backup
+                      key: gcs-service-account-key
+                {{- end }}
+                {{- if .Values.backup.azure.enabled }}
+                - name: AZURE_STORAGE_ACCOUNT_NAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ include "sih-health-platform.fullname" . }}-backup
+                      key: azure-storage-account-name
+                - name: AZURE_STORAGE_ACCOUNT_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ include "sih-health-platform.fullname" . }}-backup
+                      key: azure-storage-account-key
+                {{- end }}
+                {{- with .Values.backup.env }}
+                {{- toYaml . | nindent 16 }}
+                {{- end }}
+              resources:
+                {{- toYaml .Values.backup.resources | nindent 16 }}
+              securityContext:
+                {{- toYaml .Values.backup.securityContext | nindent 16 }}
+              volumeMounts:
+                - name: backup-scripts
+                  mountPath: /scripts
+                - name: backup-storage
+                  mountPath: /backup
+                {{- if .Values.backup.applicationData.enabled }}
+                {{- range .Values.backup.applicationData.volumes }}
+                - name: {{ .name }}
+                  mountPath: {{ .mountPath }}
+                  {{- if .readOnly }}
+                  readOnly: true
+                  {{- end }}
+                {{- end }}
+                {{- end }}
+          volumes:
+            - name: backup-scripts
+              configMap:
+                name: {{ include "sih-health-platform.fullname" . }}-backup-config
+                defaultMode: 0755
+            - name: backup-storage
+              {{- if .Values.backup.persistence.enabled }}
+              persistentVolumeClaim:
+                claimName: {{ include "sih-health-platform.fullname" . }}-backup-storage
+              {{- else }}
+              emptyDir: {}
+              {{- end }}
+            {{- if .Values.backup.applicationData.enabled }}
+            {{- range .Values.backup.applicationData.volumes }}
+            - name: {{ .name }}
+              {{- if .persistentVolumeClaim }}
+              persistentVolumeClaim:
+                claimName: {{ .persistentVolumeClaim.claimName }}
+              {{- else if .configMap }}
+              configMap:
+                name: {{ .configMap.name }}
+              {{- else if .secret }}
+              secret:
+                secretName: {{ .secret.secretName }}
+              {{- else }}
+              emptyDir: {}
+              {{- end }}
+            {{- end }}
+            {{- end }}
+---
+{{- if .Values.backup.persistence.enabled }}
+# Backup Storage PVC
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-backup-storage
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backup
+  {{- with .Values.backup.persistence.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  accessModes:
+    {{- range .Values.backup.persistence.accessModes }}
+    - {{ . | quote }}
+    {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.backup.persistence.size | quote }}
+  {{- if .Values.backup.persistence.storageClass }}
+  {{- if (eq "-" .Values.backup.persistence.storageClass) }}
+  storageClassName: ""
+  {{- else }}
+  storageClassName: {{ .Values.backup.persistence.storageClass | quote }}
+  {{- end }}
+  {{- end }}
+  {{- with .Values.backup.persistence.selector }}
+  selector:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+---
+{{- end }}
+
+{{- if .Values.backup.restore.enabled }}
+# Restore Job Template (for manual restoration)
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "sih-health-platform.fullname" . }}-restore-{{ .Values.backup.restore.timestamp | default "manual" }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "sih-health-platform.labels" . | nindent 4 }}
+    app.kubernetes.io/component: restore
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: "10"
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  backoffLimit: {{ .Values.backup.restore.backoffLimit | default 2 }}
+  activeDeadlineSeconds: {{ .Values.backup.restore.activeDeadlineSeconds | default 3600 }}
+  template:
+    metadata:
+      labels:
+        {{- include "sih-health-platform.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: restore
+    spec:
+      serviceAccountName: {{ include "sih-health-platform.fullname" . }}-backup
+      restartPolicy: OnFailure
+      {{- with .Values.backup.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.backup.podSecurityContext | nindent 8 }}
+      containers:
+        - name: restore
+          image: {{ .Values.backup.image.repository }}:{{ .Values.backup.image.tag | default .Chart.AppVersion }}
+          imagePullPolicy: {{ .Values.backup.image.pullPolicy }}
+          command: ["/bin/bash", "/scripts/restore.sh"]
+          env:
+            - name: RESTORE_TYPE
+              value: {{ .Values.backup.restore.type | default "full" | quote }}
+            - name: BACKUP_FILE
+              value: {{ .Values.backup.restore.backupFile | quote }}
+            {{- if .Values.mongodb.enabled }}
+            - name: MONGODB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "sih-health-platform.fullname" . }}-mongodb
+                  key: mongodb-username
+            - name: MONGODB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "sih-health-platform.fullname" . }}-mongodb
+                  key: mongodb-password
+            {{- end }}
+            {{- if .Values.backup.s3.enabled }}
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "sih-health-platform.fullname" . }}-backup
+                  key: s3-access-key-id
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "sih-health-platform.fullname" . }}-backup
+                  key: s3-secret-access-key
+            {{- end }}
+          resources:
+            {{- toYaml .Values.backup.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.backup.securityContext | nindent 12 }}
+          volumeMounts:
+            - name: backup-scripts
+              mountPath: /scripts
+            - name: backup-storage
+              mountPath: /backup
+      volumes:
+        - name: backup-scripts
+          configMap:
+            name: {{ include "sih-health-platform.fullname" . }}-backup-config
+            defaultMode: 0755
+        - name: backup-storage
+          {{- if .Values.backup.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ include "sih-health-platform.fullname" . }}-backup-storage
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+---
+{{- end }}
+{{- end }}

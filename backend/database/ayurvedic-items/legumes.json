@@ -1,0 +1,284 @@
+{
+  "legumes": [
+    {
+      "id": "legume_001",
+      "name": "Moong Dal (Green Gram)",
+      "scientificName": "Vigna radiata",
+      "category": "Pulse",
+      "origin": "Indian",
+      "dosha": ["Pitta", "Vata"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Laghu", "Pittashamaka", "Balya"],
+        "modernBenefits": ["Easy digestion", "Protein rich", "Detoxifying"]
+      },
+      "nutritionalProfile": {
+        "calories": 347,
+        "protein": 24.5,
+        "carbs": 59,
+        "fiber": 16.3,
+        "vitamins": ["Folate", "Manganese", "Magnesium", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "30-50g daily",
+        "preparation": ["Dal", "Khichdi", "Sprouted"],
+        "contraindications": ["None known"]
+      }
+    },
+    {
+      "id": "legume_002",
+      "name": "Masoor Dal (Red Lentil)",
+      "scientificName": "Lens culinaris",
+      "category": "Pulse",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Slightly warming",
+        "therapeutic": ["Balya", "Raktavardhaka", "Grahi"],
+        "modernBenefits": ["Iron rich", "Quick cooking", "Heart healthy"]
+      },
+      "nutritionalProfile": {
+        "calories": 352,
+        "protein": 25.8,
+        "carbs": 60.1,
+        "fiber": 11.5,
+        "vitamins": ["Folate", "Iron", "Manganese", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "30-50g daily",
+        "preparation": ["Dal", "Soup", "Curry"],
+        "contraindications": ["Gout (high purines)"]
+      }
+    },
+    {
+      "id": "legume_003",
+      "name": "Chana Dal (Bengal Gram)",
+      "scientificName": "Cicer arietinum",
+      "category": "Pulse",
+      "origin": "Indian",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Guru", "Kaphaghna"],
+        "modernBenefits": ["Protein rich", "Fiber source", "Blood sugar control"]
+      },
+      "nutritionalProfile": {
+        "calories": 364,
+        "protein": 19.3,
+        "carbs": 60.9,
+        "fiber": 17.4,
+        "vitamins": ["Folate", "Manganese", "Copper", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "30-50g daily",
+        "preparation": ["Dal", "Roasted snack", "Flour"],
+        "contraindications": ["Digestive weakness"]
+      }
+    },
+    {
+      "id": "legume_004",
+      "name": "Toor Dal (Pigeon Pea)",
+      "scientificName": "Cajanus cajan",
+      "category": "Pulse",
+      "origin": "Indian",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Guru", "Raktavardhaka"],
+        "modernBenefits": ["Protein source", "Folate rich", "Heart healthy"]
+      },
+      "nutritionalProfile": {
+        "calories": 343,
+        "protein": 22.3,
+        "carbs": 57.2,
+        "fiber": 15,
+        "vitamins": ["Folate", "Manganese", "Copper", "Thiamine"]
+      },
+      "usage": {
+        "dosage": "30-50g daily",
+        "preparation": ["Dal", "Sambar", "Rasam"],
+        "contraindications": ["Weak digestion"]
+      }
+    },
+    {
+      "id": "legume_005",
+      "name": "Urad Dal (Black Gram)",
+      "scientificName": "Vigna mungo",
+      "category": "Pulse",
+      "origin": "Indian",
+      "dosha": ["Vata"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Heating",
+        "therapeutic": ["Balya", "Brinhana", "Vajikara"],
+        "modernBenefits": ["Muscle building", "Energy dense", "Calcium source"]
+      },
+      "nutritionalProfile": {
+        "calories": 341,
+        "protein": 25.2,
+        "carbs": 58.9,
+        "fiber": 18.3,
+        "vitamins": ["Iron", "Magnesium", "Potassium", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "20-40g daily",
+        "preparation": ["Dal", "Dosa", "Vada"],
+        "contraindications": ["Kapha excess", "Obesity"]
+      }
+    },
+    {
+      "id": "legume_006",
+      "name": "Kidney Beans (Rajma)",
+      "scientificName": "Phaseolus vulgaris",
+      "category": "Bean",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Guru", "Raktavardhaka"],
+        "modernBenefits": ["Protein rich", "Fiber source", "Iron content"]
+      },
+      "nutritionalProfile": {
+        "calories": 333,
+        "protein": 23.6,
+        "carbs": 60.3,
+        "fiber": 24.9,
+        "vitamins": ["Folate", "Iron", "Manganese", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "40-60g daily",
+        "preparation": ["Curry", "Salad", "Soup"],
+        "contraindications": ["Raw consumption toxic"]
+      }
+    },
+    {
+      "id": "legume_007",
+      "name": "Black Beans",
+      "scientificName": "Phaseolus vulgaris",
+      "category": "Bean",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Raktavardhaka", "Ojakara"],
+        "modernBenefits": ["Antioxidant rich", "Heart healthy", "Blood sugar control"]
+      },
+      "nutritionalProfile": {
+        "calories": 341,
+        "protein": 21.6,
+        "carbs": 62.4,
+        "fiber": 16.6,
+        "vitamins": ["Folate", "Magnesium", "Iron", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "40-60g daily",
+        "preparation": ["Cooked beans", "Salads", "Soups"],
+        "contraindications": ["Digestive sensitivity"]
+      }
+    },
+    {
+      "id": "legume_008",
+      "name": "Chickpeas (Kabuli Chana)",
+      "scientificName": "Cicer arietinum",
+      "category": "Pulse",
+      "origin": "Indian",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Sweet", "Astringent"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Balya", "Guru", "Kaphaghna"],
+        "modernBenefits": ["Protein complete", "Fiber rich", "Versatile"]
+      },
+      "nutritionalProfile": {
+        "calories": 364,
+        "protein": 19.3,
+        "carbs": 60.9,
+        "fiber": 17.4,
+        "vitamins": ["Folate", "Manganese", "Copper", "Iron"]
+      },
+      "usage": {
+        "dosage": "40-60g daily",
+        "preparation": ["Hummus", "Curry", "Roasted"],
+        "contraindications": ["Gout", "Digestive issues"]
+      }
+    },
+    {
+      "id": "legume_009",
+      "name": "Peas (Matar)",
+      "scientificName": "Pisum sativum",
+      "category": "Legume",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Balya", "Pittashamaka", "Hridya"],
+        "modernBenefits": ["Vitamin rich", "Antioxidants", "Heart healthy"]
+      },
+      "nutritionalProfile": {
+        "calories": 81,
+        "protein": 5.4,
+        "carbs": 14.5,
+        "fiber": 5.7,
+        "vitamins": ["Vitamin K", "Vitamin C", "Thiamine", "Folate"]
+      },
+      "usage": {
+        "dosage": "50-100g daily",
+        "preparation": ["Fresh", "Curry", "Soup"],
+        "contraindications": ["None known"]
+      }
+    },
+    {
+      "id": "legume_010",
+      "name": "Soybeans",
+      "scientificName": "Glycine max",
+      "category": "Bean",
+      "origin": "International",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Neutral",
+        "therapeutic": ["Balya", "Rasayana", "Stanyajanana"],
+        "modernBenefits": ["Complete protein", "Isoflavones", "Heart health"]
+      },
+      "nutritionalProfile": {
+        "calories": 446,
+        "protein": 36.5,
+        "carbs": 30.2,
+        "fiber": 9.3,
+        "vitamins": ["Folate", "Vitamin K", "Manganese", "Phosphorus"]
+      },
+      "usage": {
+        "dosage": "30-50g daily",
+        "preparation": ["Tofu", "Tempeh", "Edamame"],
+        "contraindications": ["Thyroid issues", "Hormone-sensitive conditions"]
+      }
+    }
+  ]
+}

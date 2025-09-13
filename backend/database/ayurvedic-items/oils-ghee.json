@@ -1,0 +1,340 @@
+{
+  "oils_ghee": [
+    {
+      "id": "oil_001",
+      "name": "Ghee (Clarified Butter)",
+      "scientificName": "Butyrum clarificatum",
+      "category": "Medicated Fat",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Rasayana", "Medhya", "Chakshushya"],
+        "modernBenefits": ["Brain health", "Digestive fire", "Nutrient absorption"]
+      },
+      "nutritionalProfile": {
+        "calories": 900,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Vitamin A", "Vitamin E", "Vitamin K", "Butyric acid"]
+      },
+      "usage": {
+        "dosage": "1-2 tsp daily",
+        "preparation": ["Cooking medium", "Direct consumption", "Medicated ghee"],
+        "contraindications": ["High cholesterol", "Obesity"]
+      }
+    },
+    {
+      "id": "oil_002",
+      "name": "Coconut Oil",
+      "scientificName": "Cocos nucifera oil",
+      "category": "Plant Oil",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Pittashamaka", "Twachya", "Keshya"],
+        "modernBenefits": ["MCT oils", "Antimicrobial", "Skin health"]
+      },
+      "nutritionalProfile": {
+        "calories": 862,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Lauric acid", "Caprylic acid", "Vitamin E"]
+      },
+      "usage": {
+        "dosage": "1-2 tbsp daily",
+        "preparation": ["Cooking", "Hair oil", "Skin application"],
+        "contraindications": ["Coconut allergy"]
+      }
+    },
+    {
+      "id": "oil_003",
+      "name": "Sesame Oil (Til Oil)",
+      "scientificName": "Sesamum indicum oil",
+      "category": "Plant Oil",
+      "origin": "Indian",
+      "dosha": ["Vata"],
+      "rasa": ["Sweet", "Bitter"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Vatahara", "Balya", "Twachya"],
+        "modernBenefits": ["Joint health", "Skin nourishment", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Vitamin E", "Sesamol", "Sesamin", "Lignans"]
+      },
+      "usage": {
+        "dosage": "1-2 tbsp daily",
+        "preparation": ["Cooking", "Massage oil", "Oil pulling"],
+        "contraindications": ["Sesame allergy"]
+      }
+    },
+    {
+      "id": "oil_004",
+      "name": "Mustard Oil (Sarson Oil)",
+      "scientificName": "Brassica nigra oil",
+      "category": "Plant Oil",
+      "origin": "Indian",
+      "dosha": ["Kapha", "Vata"],
+      "rasa": ["Pungent"],
+      "virya": "Heating",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Heating",
+        "therapeutic": ["Kaphaghna", "Krimighna", "Vedanasthapana"],
+        "modernBenefits": ["Antimicrobial", "Circulation", "Joint pain relief"]
+      },
+      "nutritionalProfile": {
+        "calories": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Omega-3", "Omega-6", "Vitamin E", "Allyl isothiocyanate"]
+      },
+      "usage": {
+        "dosage": "1-2 tsp daily",
+        "preparation": ["Cooking", "Massage", "Hair oil"],
+        "contraindications": ["Heart disease", "Erucic acid sensitivity"]
+      }
+    },
+    {
+      "id": "oil_005",
+      "name": "Olive Oil",
+      "scientificName": "Olea europaea oil",
+      "category": "Plant Oil",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet", "Bitter"],
+      "virya": "Neutral",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Neutral",
+        "therapeutic": ["Hridya", "Twachya", "Pittashamaka"],
+        "modernBenefits": ["Heart health", "Anti-inflammatory", "Antioxidant"]
+      },
+      "nutritionalProfile": {
+        "calories": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Vitamin E", "Vitamin K", "Oleic acid", "Polyphenols"]
+      },
+      "usage": {
+        "dosage": "1-2 tbsp daily",
+        "preparation": ["Salad dressing", "Light cooking", "Skin care"],
+        "contraindications": ["None known"]
+      }
+    },
+    {
+      "id": "oil_006",
+      "name": "Sunflower Oil",
+      "scientificName": "Helianthus annuus oil",
+      "category": "Plant Oil",
+      "origin": "International",
+      "dosha": ["Vata", "Kapha"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Twachya", "Balya", "Hridya"],
+        "modernBenefits": ["Vitamin E rich", "Heart health", "Skin protection"]
+      },
+      "nutritionalProfile": {
+        "calories": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Vitamin E", "Linoleic acid", "Oleic acid"]
+      },
+      "usage": {
+        "dosage": "1-2 tbsp daily",
+        "preparation": ["Cooking", "Baking", "Salad dressing"],
+        "contraindications": ["Sunflower allergy"]
+      }
+    },
+    {
+      "id": "oil_007",
+      "name": "Almond Oil",
+      "scientificName": "Prunus dulcis oil",
+      "category": "Nut Oil",
+      "origin": "International",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Medhya", "Twachya", "Balya"],
+        "modernBenefits": ["Brain health", "Skin nourishment", "Hair care"]
+      },
+      "nutritionalProfile": {
+        "calories": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Vitamin E", "Oleic acid", "Linoleic acid"]
+      },
+      "usage": {
+        "dosage": "1-2 tsp daily",
+        "preparation": ["Massage oil", "Hair oil", "Skin care"],
+        "contraindications": ["Tree nut allergy"]
+      }
+    },
+    {
+      "id": "oil_008",
+      "name": "Castor Oil (Eranda Oil)",
+      "scientificName": "Ricinus communis oil",
+      "category": "Plant Oil",
+      "origin": "Indian",
+      "dosha": ["Vata"],
+      "rasa": ["Sweet"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Heating",
+        "therapeutic": ["Vatahara", "Anulomana", "Vedanasthapana"],
+        "modernBenefits": ["Joint health", "Hair growth", "Laxative"]
+      },
+      "nutritionalProfile": {
+        "calories": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Ricinoleic acid", "Vitamin E", "Omega-6"]
+      },
+      "usage": {
+        "dosage": "1-2 tsp (external)",
+        "preparation": ["Hair oil", "Massage", "Packs"],
+        "contraindications": ["Pregnancy", "Intestinal obstruction"]
+      }
+    },
+    {
+      "id": "oil_009",
+      "name": "Neem Oil",
+      "scientificName": "Azadirachta indica oil",
+      "category": "Medicated Oil",
+      "origin": "Indian",
+      "dosha": ["Pitta", "Kapha"],
+      "rasa": ["Bitter"],
+      "virya": "Cooling",
+      "vipaka": "Pungent",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Krimighna", "Kushtaghna", "Raktashodhaka"],
+        "modernBenefits": ["Antimicrobial", "Skin conditions", "Pest control"]
+      },
+      "nutritionalProfile": {
+        "calories": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Azadirachtin", "Nimbin", "Vitamin E"]
+      },
+      "usage": {
+        "dosage": "External use only",
+        "preparation": ["Skin application", "Hair treatment", "Diluted form"],
+        "contraindications": ["Internal consumption", "Pregnancy"]
+      }
+    },
+    {
+      "id": "oil_010",
+      "name": "Brahmi Oil",
+      "scientificName": "Bacopa monnieri oil",
+      "category": "Medicated Oil",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Bitter", "Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Medhya", "Rasayana", "Nidrajanana"],
+        "modernBenefits": ["Memory enhancement", "Stress relief", "Hair growth"]
+      },
+      "nutritionalProfile": {
+        "calories": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Bacosides", "Brahmine", "Vitamin E"]
+      },
+      "usage": {
+        "dosage": "2-3 drops (head massage)",
+        "preparation": ["Head massage", "Hair oil", "Nasal drops"],
+        "contraindications": ["Bradycardia"]
+      }
+    },
+    {
+      "id": "oil_011",
+      "name": "Bhringraj Oil",
+      "scientificName": "Eclipta prostrata oil",
+      "category": "Medicated Oil",
+      "origin": "Indian",
+      "dosha": ["Vata", "Pitta"],
+      "rasa": ["Bitter", "Sweet"],
+      "virya": "Cooling",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Cooling",
+        "therapeutic": ["Keshya", "Rasayana", "Netrarogahara"],
+        "modernBenefits": ["Hair growth", "Premature graying", "Liver health"]
+      },
+      "nutritionalProfile": {
+        "calories": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Wedelolactone", "Ecliptin", "Vitamin E"]
+      },
+      "usage": {
+        "dosage": "2-3 ml (hair massage)",
+        "preparation": ["Hair oil", "Scalp massage", "Hair pack"],
+        "contraindications": ["None known"]
+      }
+    },
+    {
+      "id": "oil_012",
+      "name": "Mahanarayan Oil",
+      "scientificName": "Polyherbal medicated oil",
+      "category": "Classical Medicated Oil",
+      "origin": "Indian",
+      "dosha": ["Vata"],
+      "rasa": ["Sweet", "Bitter"],
+      "virya": "Heating",
+      "vipaka": "Sweet",
+      "properties": {
+        "energetic": "Warming",
+        "therapeutic": ["Vatahara", "Balya", "Vedanasthapana"],
+        "modernBenefits": ["Joint pain relief", "Muscle strength", "Nerve health"]
+      },
+      "nutritionalProfile": {
+        "calories": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fiber": 0,
+        "vitamins": ["Multiple herbs", "Sesame oil base", "Ashwagandha"]
+      },
+      "usage": {
+        "dosage": "5-10 ml (massage)",
+        "preparation": ["Body massage", "Joint application", "Warm oil therapy"],
+        "contraindications": ["Open wounds", "Skin infections"]
+      }
+    }
+  ]
+}
